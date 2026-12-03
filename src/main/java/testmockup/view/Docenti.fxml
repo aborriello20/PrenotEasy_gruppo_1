@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiController">
+   
+<top>
+    <HBox alignment="CENTER_LEFT" spacing="15.0">
+        <padding>
+            <Insets bottom="10" left="15" right="15" top="5" />
+        </padding>
+
+        <children>
+
+            <ImageView fitHeight="75.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../../images/home.png" />
+                </image>
+            </ImageView>
+
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                <children>
+
+                    <!-- Prima riga: titolo e filtri -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <children>
+                            <Label text="Docenti">
+                                <font>
+                                    <Font size="36.0" />
+                                </font>
+                            </Label>
+
+                            <Separator orientation="VERTICAL" prefHeight="35.0" />
+
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <children>
+                                    <RadioButton text="Email" />
+                                    <RadioButton text="Cognome" />
+                                    <RadioButton text="Nome" />
+                                </children>
+                            </HBox>
+                        </children>
+                    </HBox>
+
+                    <!-- Seconda riga: ricerca e pulsanti -->
+                    <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
+                        <children>
+
+                            <TextField maxWidth="Infinity" prefWidth="515.0" promptText="Cerca docente..." HBox.hgrow="ALWAYS" />
+
+                            <MenuButton text="Ordina per">
+                                <items>
+                                    <MenuItem text="Nome" />
+                                    <MenuItem text="Cognome" />
+                                </items>
+                            </MenuButton>
+
+                        </children>
+                    </HBox>
+
+                </children>
+            </VBox>
+            <VBox alignment="CENTER" prefHeight="38.0" prefWidth="136.0">
+               <children>
+                  <Button fx:id="cardPopButton" mnemonicParsing="false" onAction="#aggiungiCards" text="ProvaCard" />
+               </children></VBox>
+            <Button fx:id="aggiungiButton" onAction="#aggiungiButtonPressed" prefHeight="38.0" prefWidth="136.0" text="+ Aggiungi">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Button>
+
+        </children>
+    </HBox>
+</top>
+   <center>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="468.0" prefWidth="624.0" HBox.hgrow="ALWAYS">
+               <content>
+                  <TilePane fx:id="tileDocenti" hgap="15.0" prefTileHeight="170.0" prefTileWidth="362.0" vgap="15.0">
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </TilePane>
+               </content>
+            </ScrollPane>
+            <VBox fx:id="separatoreLaterale" alignment="CENTER" prefHeight="468.0" prefWidth="14.0">
+               <children>
+                  <Separator orientation="VERTICAL" prefHeight="438.0" prefWidth="0.0" />
+               </children></VBox>
+            <VBox fx:id="pannelloLaterale" alignment="TOP_CENTER" maxWidth="-Infinity" prefHeight="468.0" prefWidth="350.0" spacing="10.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="78.0" prefWidth="268.0">
+                     <children>
+                        <ImageView fitHeight="54.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <Label fx:id="titoloPannelloLaterale" text="Aggiungi docente">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <Separator maxWidth="-Infinity" prefHeight="14.0" prefWidth="240.0" />
+                  <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                     <children>
+                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
+                           <children>
+                              <Label text="Nome">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <TextField promptText="Mario" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                     <children>
+                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
+                           <children>
+                              <Label text="Cognome">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <TextField promptText="Rossi" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox fx:id="campoEmail" alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                     <children>
+                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
+                           <children>
+                              <Label text="Email">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                              <TextField promptText="mario@example.com" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <Separator maxWidth="-Infinity" prefHeight="14.0" prefWidth="240.0" />
+                  <HBox alignment="CENTER" prefHeight="86.0" prefWidth="314.0" spacing="10.0">
+                     <children>
+                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="44.0" prefWidth="88.0" text="Annulla" />
+                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="44.0" prefWidth="88.0" text="Aggiungi" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

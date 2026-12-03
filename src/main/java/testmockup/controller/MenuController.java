@@ -1,0 +1,89 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package testmockup.controller;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+/**
+ * FXML Controller class
+ *
+ * @author Renyl
+ */
+public class MenuController implements Initializable {
+
+    private ToolBarController toolBarController;
+
+    @FXML
+    private Button prenotazioniButton;
+    @FXML
+    private Button docentiButton;
+    @FXML
+    private Button auleButton;
+    @FXML
+    private Button creditiButton;
+
+    public void setToolBarController(ToolBarController toolBarController) {
+        this.toolBarController = toolBarController;
+    }
+
+    /**
+     * Initializes the controller class.
+     */
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // TODO
+    }    
+
+    @FXML
+    private void apriPrenotazioni(ActionEvent event) {
+        if (toolBarController != null) {
+            toolBarController.apriPrenotazioni(event);     //chiama il metodo definito nel controller della toolbar
+        }
+    }
+
+    @FXML
+    private void apriDocenti(ActionEvent event) {
+        if(toolBarController!=null){
+            toolBarController.apriDocenti(event);
+        }
+    }
+
+    @FXML
+    private void apriAule(ActionEvent event) {
+        if(toolBarController!=null){
+            toolBarController.apriAule(event);
+        }
+    }
+
+    @FXML
+    private void apriCrediti(ActionEvent event) {
+        try {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/Crediti.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+        stage.setTitle("Crediti");
+        stage.setScene(new Scene(root));
+        
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.show();
+    } catch (IOException ex) {
+        ex.printStackTrace();
+    }
+    }
+    
+}
