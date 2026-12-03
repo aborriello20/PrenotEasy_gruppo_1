@@ -69,6 +69,9 @@ public class AuleController implements Initializable {
         pannelloLaterale.setVisible(false);
     }
     
+    
+    
+    
     private void mostraAggiuntaAule() {
         modalitaModifica=false;
         pannelloLaterale.setVisible(true);
