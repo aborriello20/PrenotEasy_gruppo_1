@@ -93,7 +93,6 @@ public class PrenotazioniController implements Initializable {
     private RadioButton aulaRadioButton;
     @FXML
     private RadioButton dataRadioButton;
-    private TextField ricercaPerAula;
     @FXML
     private HBox ricercaPerDataBox;
     @FXML
@@ -119,8 +118,8 @@ public class PrenotazioniController implements Initializable {
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
         pannelloLaterale.setVisible(false);
         
-        ricercaPerAula.managedProperty().bind(ricercaPerAula.visibleProperty());
-        ricercaPerAula.setVisible(true);
+        searchbar.managedProperty().bind(searchbar.visibleProperty());
+        searchbar.setVisible(true);
         
         
         modalitaModifica=false;
@@ -170,19 +169,19 @@ public class PrenotazioniController implements Initializable {
     
     @FXML
     private void dataRadioButtonPressed(ActionEvent event) {
-        ricercaPerAula.setVisible(false);
+        searchbar.setVisible(false);
         ricercaPerDataBox.setVisible(true);
     }
 
     @FXML
     private void docenteRadioButtonPressed(ActionEvent event) {
-        ricercaPerAula.setVisible(true);
+        searchbar.setVisible(true);
         ricercaPerDataBox.setVisible(false);
     }
 
     @FXML
     private void aulaRadioButtonPressed(ActionEvent event) {
-        ricercaPerAula.setVisible(true);
+        searchbar.setVisible(true);
         ricercaPerDataBox.setVisible(false);
     }
 
