@@ -65,43 +65,53 @@ public class AuleController implements Initializable {
     private Button searchButton;
     @FXML
     private TextField cercaAulaInput;
+    @FXML
+    private Label errorLabelRicercaPerData;
+    @FXML
+    private Label errorLabelCodiceUnivoco;
+    @FXML
+    private Label errorLabelNome;
+    @FXML
+    private Label errorLabelEdificio;
+    @FXML
+    private Label errorLabelPiano;
+    @FXML
+    private Label errorLabelCapienza;
+    
+
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        initErrorLabels();
+        
         cercaAulaInput.managedProperty().bind(cercaAulaInput.visibleProperty());
         cercaAulaInput.setVisible(true);
-        
-        
+         
         separatoreLaterale.managedProperty().bind(separatoreLaterale.visibleProperty());
-        pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
-        
         separatoreLaterale.setVisible(false);
+        
+        pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
         pannelloLaterale.setVisible(false);
-        
-        modalitaModifica=false;
-        
-        popolaAlberoTest();
         
         ricercaPerDataBox.managedProperty().bind(ricercaPerDataBox.visibleProperty());
         ricercaPerDataBox.setVisible(false);
+        
+        modalitaModifica=false;
+        
+        
+        
+        popolaAlberoTest();
     }    
 
+    
     @FXML
     private void aggiungiButtonPressed(ActionEvent event) {
         mostraAggiuntaAule();
     }
 
-    @FXML
-    private void annullaButtonPressed(ActionEvent event) {
-        separatoreLaterale.setVisible(false);
-        pannelloLaterale.setVisible(false);
-    }
-    
-    
-    
     
     private void mostraAggiuntaAule() {
         modalitaModifica=false;
@@ -124,30 +134,60 @@ public class AuleController implements Initializable {
 
         campoPianoEdificio.setVisible(false);
     }
+     
 
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
         if(modalitaModifica){
-        
+        //Implementazione per la modifica
         }else{
-        
+        //Implementazione per l'aggiunta
         }
+    }
+    
+    @FXML
+    private void annullaButtonPressed(ActionEvent event) {
+        separatoreLaterale.setVisible(false);
+        pannelloLaterale.setVisible(false);
+    }
+
+    
+    
+    @FXML
+    private void aulaRadioButtonPressed(ActionEvent event) {
+        cercaAulaInput.setVisible(true);
+        ricercaPerDataBox.setVisible(false);    
+    }
+    @FXML
+    private void capienzaRadioButtonPressed(ActionEvent event) {
+        cercaAulaInput.setVisible(true);
+        ricercaPerDataBox.setVisible(false);
+    }
+    @FXML
+    private void dataRadioButtonPressed(ActionEvent event) {
+        ricercaPerDataBox.setVisible(true);
+        cercaAulaInput.setVisible(false);
     }
 
     @FXML
-    private void provaCard(ActionEvent event) {
+    private void searchButtonPressed(ActionEvent event) {
     }
+
+
+
+    private void initErrorLabels(){
+        errorLabelRicercaPerData.setVisible(false);
+        errorLabelCodiceUnivoco.setVisible(false);
+        errorLabelNome.setVisible(false);
+        errorLabelEdificio.setVisible(false);
+        errorLabelPiano.setVisible(false);
+        errorLabelCapienza.setVisible(false);
+    }
+
+        /*METODI TEMPORANEI DI TEST*/
     
     
-
-/*
-    Metodo di test.
-    L'albero qui viene popolato manualmente inserendo esempi.
-    Serve metodo per la popolazione automatica dell'albero partendo dall'elenco degli edifici e delle aule.
-    Nel nostro modello è presente un'interfaccia adatta a questo scopo.
-*/  
-
-private void popolaAlberoTest() {        
+    private void popolaAlberoTest() {        
 
     // Nodo principale (non visibile)
     TreeItem<String> root = new TreeItem<>("Edifici");
@@ -185,34 +225,8 @@ private void popolaAlberoTest() {
     // Espande automaticamente gli edifici
     root.getChildren().forEach(edificio -> edificio.setExpanded(true));
 }
-
-    @FXML
-    private void aulaRadioButtonPressed(ActionEvent event) {
-        cercaAulaInput.setVisible(true);
-        ricercaPerDataBox.setVisible(false);
-        
-    }
-
-    @FXML
-    private void capienzaRadioButtonPressed(ActionEvent event) {
-        cercaAulaInput.setVisible(true);
-        ricercaPerDataBox.setVisible(false);
-    }
-
-    @FXML
-    private void dataRadioButtonPressed(ActionEvent event) {
-        ricercaPerDataBox.setVisible(true);
-        cercaAulaInput.setVisible(false);
-    }
-
-    @FXML
-    private void searchButtonPressed(ActionEvent event) {
-    }
-
-
-
-
-
-
     
+    @FXML
+    private void provaCard(ActionEvent event) {
+    }
 }

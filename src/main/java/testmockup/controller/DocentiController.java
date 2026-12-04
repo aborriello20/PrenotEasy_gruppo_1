@@ -15,6 +15,9 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
@@ -46,24 +49,80 @@ public class DocentiController implements Initializable {
     private HBox campoEmail;
     @FXML
     private Button confermaButton;
+    @FXML
+    private RadioButton emailRadioButton;
+    @FXML
+    private ToggleGroup ricercaRadio;
+    @FXML
+    private RadioButton cognomeRadioButton;
+    @FXML
+    private RadioButton nomeRadioButton;
+    @FXML
+    private TextField searchbar;
+    @FXML
+    private Label errorLabelNome;
+    @FXML
+    private Label errorLabelCognome;
+    @FXML
+    private Label errorLabelEmail;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        modalitaModifica=false;
+        initErrorLabels();
+        
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
-
+        pannelloLaterale.setVisible(false);
+        
         separatoreLaterale.managedProperty().bind(separatoreLaterale.visibleProperty());
-
+        separatoreLaterale.setVisible(false);
+        
         campoEmail.managedProperty().bind(campoEmail.visibleProperty());
         
-        pannelloLaterale.setVisible(false);
-        separatoreLaterale.setVisible(false);
+        modalitaModifica=false;
     }    
 
+    @FXML
+    public void aggiungiButtonPressed(ActionEvent event) {
+        mostraAggiuntaDocente();   
+    }
+    
+    private void mostraAggiuntaDocente() {
+        modalitaModifica=false;
+        pannelloLaterale.setVisible(true);
+        separatoreLaterale.setVisible(true);
 
+        titoloPannelloLaterale.setText("Aggiungi docente");
+        confermaButton.setText("Aggiungi");
+
+        campoEmail.setVisible(true);
+    }
+    
+    
+    //Public perché la modifica si apre tramite bottone presente sulle card.
+    public void mostraModificaDocente() {
+        modalitaModifica=true;
+        pannelloLaterale.setVisible(true);
+        separatoreLaterale.setVisible(true);
+
+        titoloPannelloLaterale.setText("Modifica docente");
+        confermaButton.setText("Salva");
+
+        campoEmail.setVisible(false);
+    }
+
+    
+    @FXML
+    private void confermaButtonPressed(ActionEvent event) {
+        if(modalitaModifica){
+        //logica per salvare le modifiche sull'elemento della list
+        }else{
+        //logica per aggiungere un elemento alla list
+        }
+    }
+    
     @FXML
     private void annullaButtonPressed(ActionEvent event) {
         pannelloLaterale.setVisible(false);
@@ -71,11 +130,29 @@ public class DocentiController implements Initializable {
     }
 
     @FXML
-    public void aggiungiButtonPressed(ActionEvent event) {
-        mostraAggiuntaDocente();
-       
+    private void emailRadioButtonPressed(ActionEvent event) {
     }
 
+    @FXML
+    private void cognomeRadioButtonPressed(ActionEvent event) {
+    }
+
+    @FXML
+    private void nomeRadioButtonPressed(ActionEvent event) {
+    }
+    
+    
+    
+    
+    
+    private void initErrorLabels(){
+        errorLabelCognome.setVisible(false);
+        errorLabelNome.setVisible(false);
+        errorLabelEmail.setVisible(false);
+    }
+    
+    /*METODI TEMPORANEI DI TEST*/
+   
     @FXML
     private void aggiungiCards(ActionEvent event) {
         for(int i=0;i<30;i++){
@@ -94,40 +171,5 @@ public class DocentiController implements Initializable {
         
         }
     }
-    
-    
-    private void mostraAggiuntaDocente() {
-        modalitaModifica=false;
-        pannelloLaterale.setVisible(true);
-        separatoreLaterale.setVisible(true);
-
-        titoloPannelloLaterale.setText("Aggiungi docente");
-        confermaButton.setText("Aggiungi");
-
-        campoEmail.setVisible(true);
-    }
-    
-    public void mostraModificaDocente() {
-        modalitaModifica=true;
-        pannelloLaterale.setVisible(true);
-        separatoreLaterale.setVisible(true);
-
-        titoloPannelloLaterale.setText("Modifica docente");
-        confermaButton.setText("Salva");
-
-        campoEmail.setVisible(false);
-    }
-
-    @FXML
-    private void confermaButtonPressed(ActionEvent event) {
-        if(modalitaModifica){
-        //logica per salvare le modifiche sull'elemento della list
-        }else{
-        //logica per aggiungere un elemento alla list
-        }
-    }
-    
-    
-    
     
 }

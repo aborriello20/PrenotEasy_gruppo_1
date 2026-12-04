@@ -93,7 +93,6 @@ public class PrenotazioniController implements Initializable {
     private RadioButton aulaRadioButton;
     @FXML
     private RadioButton dataRadioButton;
-    @FXML
     private TextField ricercaPerAula;
     @FXML
     private HBox ricercaPerDataBox;
@@ -101,26 +100,15 @@ public class PrenotazioniController implements Initializable {
     private ToggleGroup ricercaRadio;
     @FXML
     private Button searchButton;
+    @FXML
+    private TextField searchbar;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-        
-        
-        
-        
-        
-        errorLabelsBindings();
-        errorLabelName.setVisible(false);
-        errorLabelDocente.setVisible(false);
-        errorLabelAula.setVisible(false);
-        errorLabelGiorno.setVisible(false);
-        errorLabelFineRicorrenza.setVisible(false);
-        errorLabelOraInizio.setVisible(false);
-        errorLabelOraFine.setVisible(false);
+        initErrorLabels();
         
         ricercaPerDataBox.managedProperty().bind(ricercaPerDataBox.visibleProperty());
         ricercaPerDataBox.setVisible(false);
@@ -142,21 +130,7 @@ public class PrenotazioniController implements Initializable {
     private void aggiungiButtonPressed(ActionEvent event) {
         mostraAggiuntaPrenotazioni();
     }
-
-    @FXML
-    private void annullaButtonPressed(ActionEvent event) {
-        separatoreLaterale.setVisible(false);
-        pannelloLaterale.setVisible(false);
-    }
-
-    @FXML
-    private void confermaButtonPressed(ActionEvent event) {
-        if(modalitaModifica){
-        
-        }else{
-        
-        }
-    }
+    
     
      private void mostraAggiuntaPrenotazioni() {
         modalitaModifica=false;
@@ -164,9 +138,7 @@ public class PrenotazioniController implements Initializable {
         separatoreLaterale.setVisible(true);
 
         titoloPannelloLaterale.setText("Aggiungi Prenotazione");
-        confermaButton.setText("Aggiungi");
-
-        
+        confermaButton.setText("Aggiungi");    
     }
     
     public void mostraModificaPrenotazioni() {
@@ -175,27 +147,27 @@ public class PrenotazioniController implements Initializable {
         separatoreLaterale.setVisible(true);
 
         titoloPannelloLaterale.setText("Modifica Prenotazione");
-        confermaButton.setText("Salva");
-
-        
+        confermaButton.setText("Salva");   
     }
-
+    
+    
     @FXML
-    private void provaCardButtonPressed(ActionEvent event) {
+    private void confermaButtonPressed(ActionEvent event) {
+        if(modalitaModifica){
+        //Implementazione modifica Prenotazione
+        }else{
+        //Implementazione aggiunta prenotazione
+        }
     }
     
-    
-    private void errorLabelsBindings(){
-        errorLabelName.managedProperty().bind(errorLabelName.visibleProperty());
-        errorLabelDocente.managedProperty().bind(errorLabelDocente.visibleProperty());
-        errorLabelAula.managedProperty().bind(errorLabelAula.visibleProperty());
-        errorLabelGiorno.managedProperty().bind(errorLabelGiorno.visibleProperty());
-        errorLabelFineRicorrenza.managedProperty().bind(errorLabelFineRicorrenza.visibleProperty());
-        errorLabelOraInizio.managedProperty().bind(errorLabelOraInizio.visibleProperty());
-        errorLabelOraFine.managedProperty().bind(errorLabelOraFine.visibleProperty());
-    
+    @FXML
+    private void annullaButtonPressed(ActionEvent event) {
+        separatoreLaterale.setVisible(false);
+        pannelloLaterale.setVisible(false);
     }
 
+    
+    
     @FXML
     private void dataRadioButtonPressed(ActionEvent event) {
         ricercaPerAula.setVisible(false);
@@ -205,7 +177,6 @@ public class PrenotazioniController implements Initializable {
     @FXML
     private void docenteRadioButtonPressed(ActionEvent event) {
         ricercaPerAula.setVisible(true);
-        
         ricercaPerDataBox.setVisible(false);
     }
 
@@ -217,5 +188,23 @@ public class PrenotazioniController implements Initializable {
 
     @FXML
     private void searchButtonPressed(ActionEvent event) {
+    }
+    
+   
+    /*Metodo di servizio x non intasare initialize()*/
+    private void initErrorLabels(){
+        errorLabelName.setVisible(false);
+        errorLabelDocente.setVisible(false);
+        errorLabelAula.setVisible(false);
+        errorLabelGiorno.setVisible(false);
+        errorLabelFineRicorrenza.setVisible(false);
+        errorLabelOraInizio.setVisible(false);
+        errorLabelOraFine.setVisible(false);
+    }
+    
+    /*METODI TEMPORANEI DI TEST*/
+    
+    @FXML
+    private void provaCardButtonPressed(ActionEvent event) {
     }
 }
