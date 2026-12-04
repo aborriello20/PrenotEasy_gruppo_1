@@ -3,10 +3,13 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -47,9 +50,12 @@
 
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <children>
-                                    <RadioButton text="Docente" />
-                                    <RadioButton text="Aula" />
-                                    <RadioButton text="Data e Ora" />
+                                    <RadioButton fx:id="docenteRadioButton" onAction="#docenteRadioButtonPressed" text="Docente">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="ricercaRadio" />
+                                 </toggleGroup></RadioButton>
+                                    <RadioButton fx:id="aulaRadioButton" onAction="#aulaRadioButtonPressed" selected="true" text="Aula" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="dataRadioButton" onAction="#dataRadioButtonPressed" text="Data e Ora" toggleGroup="$ricercaRadio" />
                                 </children>
                             </HBox>
                         </children>
@@ -59,14 +65,46 @@
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
 
-                            <TextField maxWidth="Infinity" prefWidth="515.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="ricercaPerAula" maxWidth="Infinity" prefHeight="26.0" prefWidth="569.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
+                        <HBox fx:id="ricercaPerDataBox" alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="637.0">
+                           <children>
+                              <Label text="Data: " />
+                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Label text="/" />
+                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Label text="Ora Inizio: ">
+                                 <HBox.margin>
+                                    <Insets left="20.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Label text=":" />
+                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Label text="Ora Fine: ">
+                                 <HBox.margin>
+                                    <Insets left="20.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Label text=":" />
+                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonPressed" text="Cerca">
+                                 <HBox.margin>
+                                    <Insets left="15.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                        </HBox>
 
                         </children>
                     </HBox>
 
                 </children>
             </VBox>
-            <VBox prefHeight="38.0" prefWidth="136.0" />
+            <VBox alignment="CENTER" prefHeight="38.0" prefWidth="136.0">
+               <children>
+                  <Button fx:id="provaCardButton" mnemonicParsing="false" onAction="#provaCardButtonPressed" text="provaCard" />
+               </children></VBox>
             <Button fx:id="aggiungiButton" onAction="#aggiungiButtonPressed" prefHeight="38.0" prefWidth="136.0" text="+ Aggiungi">
                <font>
                   <Font size="18.0" />
@@ -119,7 +157,8 @@
                                     <Label text="Nome attività" />
                                  </children>
                               </HBox>
-                              <TextField />
+                              <TextField fx:id="nomeInput" />
+                              <Label fx:id="errorLabelName" prefHeight="18.0" prefWidth="131.0" text="Campo non valido" />
                            </children>
                         </VBox>
                         <VBox prefHeight="100.0" prefWidth="164.0">
@@ -130,7 +169,16 @@
                                     <Label text="Tipo di attività" />
                                  </children>
                               </HBox>
-                              <TextField />
+                              <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <MenuButton fx:id="attivitaInput" mnemonicParsing="false" text="MenuButton">
+                                      <items>
+                                        <MenuItem mnemonicParsing="false" text="Action 1" />
+                                        <MenuItem mnemonicParsing="false" text="Action 2" />
+                                      </items>
+                                    </MenuButton>
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>
@@ -145,7 +193,8 @@
                                     <Label text="Docente" />
                                  </children>
                               </HBox>
-                              <TextField />
+                              <TextField fx:id="docenteInput" prefHeight="26.0" prefWidth="106.0" />
+                              <Label fx:id="errorLabelDocente" text="Campo non valido" />
                            </children>
                         </VBox>
                         <VBox prefHeight="100.0" prefWidth="164.0">
@@ -156,7 +205,8 @@
                                     <Label text="Aula" />
                                  </children>
                               </HBox>
-                              <TextField />
+                              <TextField fx:id="aulaInput" />
+                              <Label fx:id="errorLabelAula" text="Campo non valido " />
                            </children>
                         </VBox>
                      </children>
@@ -173,19 +223,19 @@
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
                                  <children>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="giornoInput" prefHeight="26.0" prefWidth="38.0" promptText="g" />
                                     <Label text="/">
                                        <font>
                                           <Font size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="meseInput" prefHeight="26.0" prefWidth="38.0" promptText="m" />
                                     <Label text="/">
                                        <font>
                                           <Font size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="annoInput" prefHeight="26.0" prefWidth="38.0" promptText="a" />
                                  </children>
                               </HBox>
                            </children>
@@ -200,23 +250,37 @@
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
                                  <children>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="giornoFineInput" prefHeight="26.0" prefWidth="38.0" />
                                     <Label text="/">
                                        <font>
                                           <Font size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="meseFineInput" prefHeight="26.0" prefWidth="38.0" />
                                     <Label text="/">
                                        <font>
                                           <Font size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="annoFineInput" prefHeight="26.0" prefWidth="38.0" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="25.0" prefWidth="314.0">
+                     <children>
+                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label fx:id="errorLabelGiorno" text="Campo non valido" />
+                           </children>
+                        </HBox>
+                        <HBox fx:id="errorLabelFineRicorrenza" alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label text="Campo non valido" />
+                           </children>
+                        </HBox>
                      </children>
                   </HBox>
                   <HBox prefHeight="100.0" prefWidth="200.0">
@@ -231,13 +295,13 @@
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
                                  <children>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="oraInizioInput" prefHeight="26.0" prefWidth="38.0" />
                                     <Label text=":">
                                        <font>
                                           <Font size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="minutoInizioInput" prefHeight="26.0" prefWidth="38.0" />
                                  </children>
                               </HBox>
                            </children>
@@ -252,17 +316,31 @@
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
                                  <children>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="oraFineInput" prefHeight="26.0" prefWidth="38.0" />
                                     <Label text=":">
                                        <font>
                                           <Font size="17.0" />
                                        </font>
                                     </Label>
-                                    <TextField prefHeight="26.0" prefWidth="38.0" />
+                                    <TextField fx:id="minutoFineInput" prefHeight="26.0" prefWidth="38.0" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label fx:id="errorLabelOraInizio" text="Campo non valido" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
+                           <children>
+                              <Label fx:id="errorLabelOraFine" text="Campo non valido" />
+                           </children>
+                        </HBox>
                      </children>
                   </HBox>
                   <Separator maxWidth="-Infinity" prefHeight="14.0" prefWidth="240.0" />
