@@ -67,31 +67,29 @@
                             <TextField fx:id="cercaAulaInput" maxWidth="Infinity" prefWidth="515.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
                         <HBox fx:id="ricercaPerDataBox" alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="637.0">
                            <children>
-                              <Label text="Data: " />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
-                              <Label text="/" />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
-                              <Label text="Ora Inizio: ">
-                                 <HBox.margin>
-                                    <Insets left="20.0" />
-                                 </HBox.margin>
-                              </Label>
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
-                              <Label text=":" />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
-                              <Label text="Ora Fine: ">
-                                 <HBox.margin>
-                                    <Insets left="20.0" />
-                                 </HBox.margin>
-                              </Label>
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
-                              <Label text=":" />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
-                              <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonPressed" text="Cerca">
-                                 <HBox.margin>
-                                    <Insets left="15.0" />
-                                 </HBox.margin>
-                              </Button>
+                              <VBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="344.0">
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0">
+                                       <children>
+                                          <Label text="Data: " />
+                                          <TextField prefHeight="26.0" prefWidth="37.0" />
+                                          <Label text="/" />
+                                          <TextField prefHeight="26.0" prefWidth="37.0" />
+                                          <Label text="Ora Inizio: " />
+                                          <TextField prefHeight="26.0" prefWidth="37.0" />
+                                          <Label text=":" />
+                                          <TextField prefHeight="26.0" prefWidth="37.0" />
+                                          <Label text="Ora Fine: " />
+                                          <TextField prefHeight="26.0" prefWidth="37.0" />
+                                          <Label text=":" />
+                                          <TextField prefHeight="26.0" prefWidth="37.0" />
+                                          <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonPressed" text="Cerca" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" />
+                                    <Label fx:id="errorLabelRicercaPerData" text="Campo non valido" />
+                                 </children>
+                              </VBox>
                            </children>
                         </HBox>
 
@@ -159,6 +157,11 @@
                                  </font>
                               </Label>
                               <TextField />
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label fx:id="errorLabelCodiceUnivoco" text="Campo non valido" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>
@@ -181,6 +184,11 @@
                                  </font>
                               </Label>
                               <TextField />
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label fx:id="errorLabelNome" text="Campo non valido" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>
@@ -207,6 +215,11 @@
                                              </font>
                                           </Label>
                                           <TextField />
+                                          <HBox prefHeight="100.0" prefWidth="200.0">
+                                             <children>
+                                                <Label fx:id="errorLabelEdificio" prefHeight="18.0" prefWidth="160.0" text="Campo non valido" />
+                                             </children>
+                                          </HBox>
                                        </children>
                                     </VBox>
                                  </children>
@@ -230,6 +243,11 @@
                                              </font>
                                           </Label>
                                           <TextField />
+                                          <HBox prefHeight="100.0" prefWidth="200.0">
+                                             <children>
+                                                <Label fx:id="errorLabelPiano" text="Campo non valido" />
+                                             </children>
+                                          </HBox>
                                        </children>
                                     </VBox>
                                  </children>
@@ -256,6 +274,11 @@
                                  </font>
                               </Label>
                               <TextField promptText="Rossi" />
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label fx:id="errorLabelCapienza" text="Campo non valido" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>

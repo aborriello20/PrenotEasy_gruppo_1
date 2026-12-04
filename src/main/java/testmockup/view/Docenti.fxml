@@ -9,6 +9,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -49,9 +50,12 @@
 
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <children>
-                                    <RadioButton text="Email" />
-                                    <RadioButton text="Cognome" />
-                                    <RadioButton text="Nome" />
+                                    <RadioButton fx:id="emailRadioButton" onAction="#emailRadioButtonPressed" text="Email">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="ricercaRadio" />
+                                 </toggleGroup></RadioButton>
+                                    <RadioButton fx:id="cognomeRadioButton" onAction="#cognomeRadioButtonPressed" text="Cognome" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="nomeRadioButton" onAction="#nomeRadioButtonPressed" text="Nome" toggleGroup="$ricercaRadio" />
                                 </children>
                             </HBox>
                         </children>
@@ -61,7 +65,7 @@
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
 
-                            <TextField maxWidth="Infinity" prefWidth="515.0" promptText="Cerca docente..." HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="searchbar" maxWidth="Infinity" prefWidth="515.0" promptText="Cerca docente..." HBox.hgrow="ALWAYS" />
 
                             <MenuButton text="Ordina per">
                                 <items>
@@ -136,6 +140,15 @@
                                  </font>
                               </Label>
                               <TextField promptText="Mario" />
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label fx:id="errorLabelNome" text="Campo non valido ">
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>
@@ -158,6 +171,14 @@
                                  </font>
                               </Label>
                               <TextField promptText="Rossi" />
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label fx:id="errorLabelCognome" text="Campo non valido ">
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
+                                    </Label>
+                                 </children></HBox>
                            </children>
                         </VBox>
                      </children>
@@ -180,6 +201,14 @@
                                  </font>
                               </Label>
                               <TextField promptText="mario@example.com" />
+                              <HBox prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <Label fx:id="errorLabelEmail" text="Campo non valido ">
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
+                                    </Label>
+                                 </children></HBox>
                            </children>
                         </VBox>
                      </children>
