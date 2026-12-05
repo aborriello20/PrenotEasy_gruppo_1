@@ -41,7 +41,7 @@
             <!-- COLONNA SINISTRA -->
             <VBox prefWidth="100.0" spacing="15.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Label text="PrenoteEasy">
+                  <Label text="PrenotEasy">
                      <font>
                         <Font name="System Bold" size="28.0" />
                      </font>
@@ -81,7 +81,7 @@
                      <children>
                         <Label text="Progetto:" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Label text="Gestione Prenotazioni (PrenoteEasy)"><font><Font name="System Bold" size="13.0" /></font></Label>
+                        <Label text="Gestione Prenotazioni (PrenotEasy)"><font><Font name="System Bold" size="13.0" /></font></Label>
                      </children>
                   </HBox>
                </children>
