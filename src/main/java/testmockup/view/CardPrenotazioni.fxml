@@ -10,8 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="310.0" prefWidth="595.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardPrenotazioniController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="613.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardPrenotazioniController">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="82.0" prefWidth="595.0" spacing="14.0">
          <padding>
@@ -32,7 +31,7 @@
                   </Label>
                </children>
             </VBox>
-            <Button alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="42.0" prefWidth="42.0" text="Button">
+            <Button fx:id="modificaButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#modificaButtonPressed" prefHeight="42.0" prefWidth="42.0" text="Button">
                <graphic>
                   <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -41,7 +40,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="42.0" prefWidth="42.0" text="Button">
+            <Button fx:id="rimuoviButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#rimuoviButtonPressed" prefHeight="42.0" prefWidth="42.0" text="Button">
                <graphic>
                   <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -52,7 +51,7 @@
             </Button>
          </children>
       </HBox>
-      <HBox prefHeight="228.0" prefWidth="595.0" spacing="16.0" VBox.vgrow="ALWAYS">
+      <HBox prefHeight="234.0" prefWidth="610.0" spacing="16.0" VBox.vgrow="ALWAYS">
          <padding>
             <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
          </padding>

@@ -43,7 +43,7 @@ public class CardAuleController implements Initializable {
     @FXML
     private Button prenotazioniButton;
     @FXML
-    private ImageView modificaButton;
+    private Button modificaButton;
     @FXML
     private Button rimuoviButton;
 
@@ -66,7 +66,6 @@ public class CardAuleController implements Initializable {
         //cerca prenotazione per aula
     }
 
-    @FXML
     private void modificaButtonPressed(MouseEvent event) {
         controller.mostraModificaAule();
     }
@@ -87,6 +86,11 @@ public class CardAuleController implements Initializable {
         } catch (IOException ex) {
             ex.printStackTrace();
         }
+    }
+
+    @FXML
+    private void modificaButtonPressed(ActionEvent event) {
+        controller.mostraModificaAule();
     }
     
     

@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox alignment="CENTER_LEFT" maxHeight="188.0" maxWidth="495.0" minHeight="188.0" minWidth="495.0" prefHeight="188.0" prefWidth="495.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardAuleController">
+<HBox alignment="CENTER_LEFT" maxHeight="210.0" maxWidth="568.0" minHeight="188.0" minWidth="437.0" prefHeight="210.0" prefWidth="524.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardAuleController">
    <padding>
       <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
    </padding>
@@ -78,9 +78,9 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="36.0" styleClass="btn-edit">
+            <Button fx:id="modificaButton" maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" onAction="#modificaButtonPressed" prefHeight="36.0" prefWidth="36.0" styleClass="btn-edit">
                <graphic>
-                  <ImageView fx:id="modificaButton" fitHeight="18.0" fitWidth="18.0" onDragDetected="#modificaButtonPressed" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../../../../Downloads/pencil.png" />
                      </image>

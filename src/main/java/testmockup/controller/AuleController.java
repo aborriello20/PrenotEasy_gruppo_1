@@ -5,11 +5,14 @@
  */
 package testmockup.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
@@ -77,6 +80,8 @@ public class AuleController implements Initializable {
     private Label errorLabelPiano;
     @FXML
     private Label errorLabelCapienza;
+    @FXML
+    private TilePane tileAule;
     
 
 
@@ -86,6 +91,9 @@ public class AuleController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         initErrorLabels();
+        
+        campoPianoEdificio.managedProperty().bind(campoPianoEdificio.visibleProperty());
+        campoPianoEdificio.setVisible(true);
         
         cercaAulaInput.managedProperty().bind(cercaAulaInput.visibleProperty());
         cercaAulaInput.setVisible(true);
@@ -133,6 +141,7 @@ public class AuleController implements Initializable {
         confermaButton.setText("Salva");
 
         campoPianoEdificio.setVisible(false);
+        
     }
      
 
@@ -228,5 +237,20 @@ public class AuleController implements Initializable {
     
     @FXML
     private void provaCard(ActionEvent event) {
+        for(int i=0;i<30;i++){
+            try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
+            Parent vista = loader.load();
+            
+            CardAuleController cardController = loader.getController();
+            cardController.setController(this);
+            
+            tileAule.getChildren().addAll(vista);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        
+        
+        }
     }
 }

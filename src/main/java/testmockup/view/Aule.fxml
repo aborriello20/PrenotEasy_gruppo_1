@@ -116,16 +116,39 @@
          <children>
             <TreeView fx:id="treeEdifici" maxWidth="-Infinity" prefHeight="468.0" prefWidth="220.0" showRoot="false" />
             <Separator orientation="VERTICAL" prefHeight="200.0" />
-            <ScrollPane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
-               <content>
-                  <TilePane />
-               </content>
-            </ScrollPane>
+            <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="62.0" prefWidth="315.0">
+                     <children>
+                        <Label fx:id="edificioTitoloLabel" text="Edificio A">
+                           <font>
+                              <Font size="29.0" />
+                           </font>
+                        </Label>
+                        <Label text="&gt;">
+                           <font>
+                              <Font size="29.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="pianoTitoloLabel" text="Piano 1">
+                           <font>
+                              <Font size="29.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <ScrollPane prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                     <content>
+                        <TilePane fx:id="tileAule" />
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
             <VBox fx:id="separatoreLaterale" alignment="CENTER" prefHeight="468.0" prefWidth="14.0">
                <children>
                   <Separator orientation="VERTICAL" prefHeight="438.0" prefWidth="0.0" />
                </children></VBox>
-            <VBox fx:id="pannelloLaterale" alignment="TOP_CENTER" maxWidth="-Infinity" prefHeight="468.0" prefWidth="350.0" spacing="10.0">
+            <VBox fx:id="pannelloLaterale" alignment="TOP_CENTER" maxWidth="-Infinity" prefHeight="468.0" prefWidth="500.0" spacing="50.0">
                <children>
                   <HBox alignment="CENTER_LEFT" prefHeight="78.0" prefWidth="268.0">
                      <children>
@@ -136,28 +159,28 @@
                         </ImageView>
                         <Label fx:id="titoloPannelloLaterale" text="Aggiungi aula">
                            <font>
-                              <Font size="20.0" />
+                              <Font size="25.0" />
                            </font>
                         </Label>
                      </children>
                   </HBox>
-                  <Separator maxWidth="-Infinity" prefHeight="14.0" prefWidth="240.0" />
-                  <HBox fx:id="campoCodiceUnivoco" alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                  <Separator maxWidth="-Infinity" prefHeight="0.0" prefWidth="469.0" />
+                  <HBox fx:id="campoCodiceUnivoco" alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
                      <children>
                         <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                            <HBox.margin>
                               <Insets left="10.0" />
                            </HBox.margin>
                         </ImageView>
-                        <VBox fx:id="codiceUnivocoBox" alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
+                        <VBox fx:id="codiceUnivocoBox" alignment="TOP_CENTER" prefHeight="110.0" prefWidth="315.0">
                            <children>
                               <Label text="Codice Univoco">
                                  <font>
-                                    <Font size="18.0" />
+                                    <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField />
-                              <HBox prefHeight="100.0" prefWidth="200.0">
+                              <TextField prefHeight="26.0" prefWidth="289.0" />
+                              <HBox prefHeight="38.0" prefWidth="315.0">
                                  <children>
                                     <Label fx:id="errorLabelCodiceUnivoco" text="Campo non valido" />
                                  </children>
@@ -169,21 +192,21 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                  <HBox alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
                      <children>
                         <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                            <HBox.margin>
                               <Insets left="10.0" />
                            </HBox.margin>
                         </ImageView>
-                        <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
+                        <VBox alignment="TOP_CENTER" prefHeight="74.0" prefWidth="237.0">
                            <children>
                               <Label text="Nome">
                                  <font>
-                                    <Font size="18.0" />
+                                    <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField />
+                              <TextField prefHeight="26.0" prefWidth="232.0" />
                               <HBox prefHeight="100.0" prefWidth="200.0">
                                  <children>
                                     <Label fx:id="errorLabelNome" text="Campo non valido" />
@@ -196,11 +219,11 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <HBox fx:id="campoPianoEdificio" alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                  <HBox fx:id="campoPianoEdificio" alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
                      <children>
-                        <VBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="152.0">
+                        <VBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="270.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                              <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="236.0">
                                  <children>
                                     <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
@@ -226,20 +249,20 @@
                               </HBox>
                            </children>
                         </VBox>
-                        <VBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="161.0">
+                        <VBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="250.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                              <HBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="192.0">
                                  <children>
                                     <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets left="10.0" />
                                        </HBox.margin>
                                     </ImageView>
-                                    <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
+                                    <VBox alignment="TOP_CENTER" prefHeight="74.0" prefWidth="117.0">
                                        <children>
                                           <Label text="Piano">
                                              <font>
-                                                <Font size="18.0" />
+                                                <Font size="20.0" />
                                              </font>
                                           </Label>
                                           <TextField />
@@ -259,18 +282,18 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                  <HBox alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
                      <children>
                         <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                            <HBox.margin>
                               <Insets left="10.0" />
                            </HBox.margin>
                         </ImageView>
-                        <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
+                        <VBox alignment="TOP_CENTER" prefHeight="74.0" prefWidth="274.0">
                            <children>
                               <Label text="Capienza">
                                  <font>
-                                    <Font size="18.0" />
+                                    <Font size="20.0" />
                                  </font>
                               </Label>
                               <TextField promptText="Rossi" />
@@ -283,11 +306,11 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <Separator maxWidth="-Infinity" prefHeight="14.0" prefWidth="240.0" />
-                  <HBox alignment="CENTER" prefHeight="86.0" prefWidth="314.0" spacing="10.0">
+                  <Separator maxWidth="-Infinity" prefHeight="0.0" prefWidth="480.0" />
+                  <HBox alignment="CENTER" prefHeight="141.0" prefWidth="500.0" spacing="150.0">
                      <children>
-                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="44.0" prefWidth="88.0" text="Annulla" />
-                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="44.0" prefWidth="88.0" text="Aggiungi" />
+                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="58.0" prefWidth="140.0" text="Annulla" />
+                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="58.0" prefWidth="140.0" text="Aggiungi" />
                      </children>
                   </HBox>
                </children>
