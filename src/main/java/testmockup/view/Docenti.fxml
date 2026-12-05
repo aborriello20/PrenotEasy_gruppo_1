@@ -79,10 +79,7 @@
 
                 </children>
             </VBox>
-            <VBox alignment="CENTER" prefHeight="38.0" prefWidth="136.0">
-               <children>
-                  <Button fx:id="cardPopButton" mnemonicParsing="false" onAction="#aggiungiCards" text="ProvaCard" />
-               </children></VBox>
+            <VBox alignment="CENTER" prefHeight="38.0" prefWidth="136.0" />
             <Button fx:id="aggiungiButton" onAction="#aggiungiButtonPressed" prefHeight="38.0" prefWidth="136.0" text="+ Aggiungi">
                <font>
                   <Font size="18.0" />

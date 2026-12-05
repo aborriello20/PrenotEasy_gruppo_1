@@ -42,8 +42,7 @@ public class DocentiController implements Initializable {
     private TilePane tileDocenti;
     @FXML
     private VBox separatoreLaterale;
-    @FXML
-    private Button cardPopButton;
+    
     @FXML
     private Label titoloPannelloLaterale;
     @FXML
@@ -93,6 +92,8 @@ public class DocentiController implements Initializable {
         campoEmail.managedProperty().bind(campoEmail.visibleProperty());
         
         modalitaModifica=false;
+        
+        initCards();
     }    
 
     @FXML
@@ -163,23 +164,21 @@ public class DocentiController implements Initializable {
     }
     
     /*METODI TEMPORANEI DI TEST*/
-   
-    @FXML
-    private void aggiungiCards(ActionEvent event) {
+
+    
+    private void initCards(){
         for(int i=0;i<30;i++){
             try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/DocentiCard.fxml"));
-            Parent vista = loader.load();
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/DocentiCard.fxml"));
+                Parent vista = loader.load();
             
-            DocentiCardController cardController = loader.getController();
-            cardController.setController(this);
+                DocentiCardController cardController = loader.getController();
+                cardController.setController(this);
             
-            tileDocenti.getChildren().addAll(vista);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        
-        
+                tileDocenti.getChildren().addAll(vista);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     

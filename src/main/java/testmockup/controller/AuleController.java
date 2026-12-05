@@ -50,8 +50,6 @@ public class AuleController implements Initializable {
     @FXML
     private Button confermaButton;
     @FXML
-    private Button provaCardButton;
-    @FXML
     private TreeView<String> treeEdifici;  //String per il test. Non so se saranno String alla fine.
     @FXML
     private VBox codiceUnivocoBox;
@@ -102,6 +100,7 @@ public class AuleController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         initErrorLabels();
+
         
         campoPianoEdificio.managedProperty().bind(campoPianoEdificio.visibleProperty());
         campoPianoEdificio.setVisible(true);
@@ -119,6 +118,7 @@ public class AuleController implements Initializable {
         
         
         popolaAlberoTest();
+        initCards();
     }    
 
     
@@ -235,22 +235,19 @@ public class AuleController implements Initializable {
     // Espande automaticamente gli edifici
     root.getChildren().forEach(edificio -> edificio.setExpanded(true));
 }
-    
-    @FXML
-    private void provaCard(ActionEvent event) {
+
+    private void initCards(){
         for(int i=0;i<30;i++){
             try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
-            Parent vista = loader.load();
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
+                Parent vista = loader.load();
             
-            CardAuleController cardController = loader.getController();
-            cardController.setAuleController(this);   
-            tileAule.getChildren().addAll(vista);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        
-        
+                CardAuleController cardController = loader.getController();
+                cardController.setAuleController(this);   
+                tileAule.getChildren().addAll(vista);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
         }
     }
 

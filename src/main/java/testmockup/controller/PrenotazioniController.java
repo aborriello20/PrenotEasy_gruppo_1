@@ -45,8 +45,6 @@ public class PrenotazioniController implements Initializable {
     @FXML
     private Button confermaButton;
     @FXML
-    private Button provaCardButton;
-    @FXML
     private Label errorLabelName;
     @FXML
     private Label errorLabelDocente;
@@ -126,6 +124,8 @@ public class PrenotazioniController implements Initializable {
         
         
         modalitaModifica=false;
+        
+        initCards();
     }    
 
     @FXML
@@ -206,22 +206,19 @@ public class PrenotazioniController implements Initializable {
     
     /*METODI TEMPORANEI DI TEST*/
     
-    @FXML
-    private void provaCardButtonPressed(ActionEvent event) {
+    private void initCards(){
         for(int i=0;i<30;i++){
             try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardPrenotazioni.fxml"));
-            Parent vista = loader.load();
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardPrenotazioni.fxml"));
+                Parent vista = loader.load();
             
-            CardPrenotazioniController cardController = loader.getController();
-            cardController.setController(this);
+                CardPrenotazioniController cardController = loader.getController();
+                cardController.setController(this);
             
-            tilePrenotazioni.getChildren().addAll(vista);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-        
-        
+                tilePrenotazioni.getChildren().addAll(vista);
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
         }
     }
     
