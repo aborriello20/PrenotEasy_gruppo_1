@@ -31,6 +31,7 @@ import javafx.scene.layout.VBox;
  */
 public class AuleController implements Initializable {
     private boolean modalitaModifica;
+    private ToolBarController toolBarController;
 
     @FXML
     private Button aggiungiButton;
@@ -88,6 +89,15 @@ public class AuleController implements Initializable {
     /**
      * Initializes the controller class.
      */
+    public void setToolBarController(ToolBarController toolBarController){
+        this.toolBarController=toolBarController;
+    }
+    
+    public void apriPrenotazioni(ActionEvent event){
+     if(toolBarController !=null){
+         toolBarController.apriPrenotazioni(event);
+     }   
+    }
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         initErrorLabels();
@@ -243,8 +253,7 @@ public class AuleController implements Initializable {
             Parent vista = loader.load();
             
             CardAuleController cardController = loader.getController();
-            cardController.setController(this);
-            
+            cardController.setAuleController(this);   
             tileAule.getChildren().addAll(vista);
         } catch (IOException ex) {
             ex.printStackTrace();

@@ -61,6 +61,8 @@ public class ToolBarController implements Initializable {
             Object controller = loader.getController();
             if (controller instanceof MenuController) {
                 ((MenuController) controller).setToolBarController(this);
+            } else if (controller instanceof AuleController){
+                ((AuleController) controller).setToolBarController(this);
             }
 
             mainBorderPane.setCenter(vista);

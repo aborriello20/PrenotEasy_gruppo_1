@@ -28,7 +28,7 @@ import javafx.stage.Stage;
  */
 public class CardAuleController implements Initializable {
     
-    private AuleController controller;
+    private AuleController auleController;
     
     @FXML
     private Label nomeLabel;
@@ -55,20 +55,29 @@ public class CardAuleController implements Initializable {
         // TODO
     } 
     
-    public void setController(AuleController controller){
-        this.controller=controller;
+    public void setAuleController(AuleController controller){
+        this.auleController=controller;
     }
+    
+    
 
     
     
     @FXML
     private void prenotazioniButtonPressed(ActionEvent event) {
-        //cerca prenotazione per aula
+        System.out.println("Premuto");
+        if(auleController !=null){
+            auleController.apriPrenotazioni(event);
+            
+        }
     }
 
-    private void modificaButtonPressed(MouseEvent event) {
-        controller.mostraModificaAule();
+    @FXML
+    private void modificaButtonPressed(ActionEvent event) {
+        auleController.mostraModificaAule();
     }
+    
+
 
     @FXML
     private void rimuoviButtonPressed(ActionEvent event) {
@@ -92,11 +101,7 @@ public class CardAuleController implements Initializable {
         }
     }
 
-    @FXML
-    private void modificaButtonPressed(ActionEvent event) {
-        controller.mostraModificaAule();
-    }
-    
+
     
     
     
