@@ -1,11 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1">
-    
-</AnchorPane>
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #273043;">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+            <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true" />
+            <Label text="Informazioni sul Progetto &amp; Crediti" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" text="X" />
+         </children>
+      </HBox>
+   </top>
+
+   <center>
+      <HBox spacing="30.0">
+         <padding>
+            <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+         </padding>
+         <children>
+
+            <!-- COLONNA SINISTRA -->
+            <VBox prefWidth="100.0" spacing="15.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="PrenoteEasy">
+                     <font>
+                        <Font name="System Bold" size="28.0" />
+                     </font>
+                  </Label>
+                  <Label text="[ Versione 1.0 ]" />
+                  <Label text="Sistema software per la pianificazione, assegnazione e gestione delle prenotazioni aule e attività didattiche." wrapText="true">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+
+                  <Region VBox.vgrow="ALWAYS" />
+
+                  <Label text="DETTAGLI">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Separator />
+                  <HBox>
+                     <children>
+                        <Label text="Corso di Laurea:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Ingegneria Informatica"><font><Font name="System Bold" size="13.0" /></font></Label>
+                     </children>
+                  </HBox>
+                  <Separator />
+                  <HBox>
+                     <children>
+                        <Label text="Anno Accademico:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="2026/2027"><font><Font name="System Bold" size="13.0" /></font></Label>
+                     </children>
+                  </HBox>
+                  <Separator />
+                  <HBox>
+                     <children>
+                        <Label text="Progetto:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Gestione Prenotazioni (PrenoteEasy)"><font><Font name="System Bold" size="13.0" /></font></Label>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <Separator orientation="VERTICAL" />
+
+            <!-- COLONNA DESTRA -->
+            <VBox prefWidth="100.0" spacing="15.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Gruppo 1">
+                     <font>
+                        <Font name="System Bold" size="22.0" />
+                     </font>
+                  </Label>
+
+                  <!-- Riga 1 Membri -->
+                  <HBox spacing="15.0">
+                     <children>
+                        <VBox prefWidth="100.0" spacing="5.0" style="-fx-border-color: gray; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Borriello Antonio"><font><Font name="System Bold" size="14.0" /></font></Label>
+                              <Label text="Matricola: 0612710707" />
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="100.0" spacing="5.0" style="-fx-border-color: gray; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="De Gruttola Federico"><font><Font name="System Bold" size="14.0" /></font></Label>
+                              <Label text="Matricola: 0612711124" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <!-- Riga 2 Membri -->
+                  <HBox spacing="15.0">
+                     <children>
+                        <VBox prefWidth="100.0" spacing="5.0" style="-fx-border-color: gray; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="de Luise Gianmarco"><font><Font name="System Bold" size="14.0" /></font></Label>
+                              <Label text="Matricola: 0612710576" />
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="100.0" spacing="5.0" style="-fx-border-color: gray; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="De Martino Renato Lorenzo"><font><Font name="System Bold" size="14.0" /></font></Label>
+                              <Label text="Matricola: 0612710984" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <Region VBox.vgrow="ALWAYS" />
+
+                  <Label text="TECNOLOGIE &amp; ARCHITETTURA">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Separator />
+
+                  <!-- Tecnologie su due colonne semplici -->
+                  <HBox spacing="15.0">
+                     <children>
+                        <VBox prefWidth="100.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label maxWidth="1.7976931348623157E308" style="-fx-border-color: lightgray; -fx-padding: 8;" text="• Java" />
+                              <Label maxWidth="1.7976931348623157E308" style="-fx-border-color: lightgray; -fx-padding: 8;" text="• JUnit 5" />
+                              <Label maxWidth="1.7976931348623157E308" style="-fx-border-color: lightgray; -fx-padding: 8;" text="• Doxygen" />
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="100.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label maxWidth="1.7976931348623157E308" style="-fx-border-color: lightgray; -fx-padding: 8;" text="• JavaFX / FXML" />
+                              <Label maxWidth="1.7976931348623157E308" style="-fx-border-color: lightgray; -fx-padding: 8;" text="• Apache Maven" />
+                              <Label maxWidth="1.7976931348623157E308" style="-fx-border-color: lightgray; -fx-padding: 8;" text="• Git" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+         </children>
+      </HBox>
+   </center>
+
+   <bottom>
+      <HBox>
+         <padding>
+            <Insets bottom="10.0" left="25.0" right="25.0" top="10.0" />
+         </padding>
+         <children>
+            <Label text="© 2026 PrenoteEasy - Realizzato per scopi didattici. Tutti i diritti sono riservati." />
+         </children>
+      </HBox>
+   </bottom>
+
+</BorderPane>
