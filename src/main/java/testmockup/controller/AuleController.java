@@ -102,8 +102,8 @@ public class AuleController implements Initializable {
         initErrorLabels();
 
         
-        campoPianoEdificio.managedProperty().bind(campoPianoEdificio.visibleProperty());
-        campoPianoEdificio.setVisible(true);
+        codiceUnivocoBox.managedProperty().bind(codiceUnivocoBox.visibleProperty());
+        codiceUnivocoBox.setVisible(true);
         
         
         separatoreLaterale.managedProperty().bind(separatoreLaterale.visibleProperty());
@@ -136,7 +136,7 @@ public class AuleController implements Initializable {
         titoloPannelloLaterale.setText("Aggiungi Aula");
         confermaButton.setText("Aggiungi");
 
-        campoCodiceUnivoco.setVisible(true);
+        codiceUnivocoBox.setVisible(true);
     }
     
     public void mostraModificaAule() {
@@ -146,8 +146,7 @@ public class AuleController implements Initializable {
 
         titoloPannelloLaterale.setText("Modifica Aula");
         confermaButton.setText("Salva");
-
-        campoPianoEdificio.setVisible(false);
+        codiceUnivocoBox.setVisible(false);
         
     }
      
