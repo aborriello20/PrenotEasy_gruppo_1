@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox alignment="CENTER_LEFT" maxHeight="188.0" maxWidth="495.0" minHeight="188.0" minWidth="495.0" prefHeight="188.0" prefWidth="495.0" spacing="12.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<HBox alignment="CENTER_LEFT" maxHeight="188.0" maxWidth="495.0" minHeight="188.0" minWidth="495.0" prefHeight="188.0" prefWidth="495.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardAuleController">
    <padding>
       <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
    </padding>
@@ -22,12 +22,12 @@
       </ImageView>
       <VBox alignment="CENTER" prefWidth="130.0" spacing="7.0">
          <children>
-            <Label text="Aula 101">
+            <Label fx:id="nomeLabel" text="Aula 101">
                <font>
                   <Font size="22.0" />
                </font>
             </Label>
-            <Label text="FS-A-02-101">
+            <Label fx:id="codiceUnivocoLabel" text="FS-A-02-101">
                <font>
                   <Font size="13.0" />
                </font>
@@ -39,12 +39,12 @@
          <children>
             <VBox spacing="3.0">
                <children>
-                  <Label text="Edificio A">
+                  <Label fx:id="edificioLabel" text="Edificio A">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <Label text="Piano 2">
+                  <Label fx:id="pianoLabel" text="Piano 2">
                      <font>
                         <Font size="15.0" />
                      </font>
@@ -58,7 +58,7 @@
                         <Image url="@../../../../../../Downloads/people.png" />
                      </image>
                   </ImageView>
-                  <Label text="150">
+                  <Label fx:id="capienzaLabel" text="150">
                      <font>
                         <Font size="14.0" />
                      </font>
@@ -69,7 +69,7 @@
       </VBox>
       <VBox alignment="CENTER" prefHeight="158.0" prefWidth="36.0" spacing="15.0">
          <children>
-            <Button maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="36.0" styleClass="btn-calendar">
+            <Button fx:id="prenotazioniButton" maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" onAction="#prenotazioniButtonPressed" prefHeight="36.0" prefWidth="36.0" styleClass="btn-calendar">
                <graphic>
                   <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -80,14 +80,14 @@
             </Button>
             <Button maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="36.0" styleClass="btn-edit">
                <graphic>
-                  <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="modificaButton" fitHeight="18.0" fitWidth="18.0" onDragDetected="#modificaButtonPressed" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../../../../Downloads/pencil.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Button maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" prefHeight="36.0" prefWidth="36.0" styleClass="btn-delete">
+            <Button fx:id="rimuoviButton" maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" onAction="#rimuoviButtonPressed" prefHeight="36.0" prefWidth="36.0" styleClass="btn-delete">
                <graphic>
                   <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
                      <image>

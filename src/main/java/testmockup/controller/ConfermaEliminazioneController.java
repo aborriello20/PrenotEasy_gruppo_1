@@ -12,6 +12,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
@@ -20,11 +22,19 @@ import javafx.stage.Stage;
  * @author Renyl
  */
 public class ConfermaEliminazioneController implements Initializable {
+    
+    
 
     @FXML
     private Button annullaEliminazioneButton;
     @FXML
     private Button eliminaDocenteButton;
+    @FXML
+    private Label titoloLabel;
+    @FXML
+    private Label domandaLabel;
+    @FXML
+    private Text descrizioneLabel;
 
     /**
      * Initializes the controller class.
@@ -33,6 +43,10 @@ public class ConfermaEliminazioneController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+    
+    public Label getTitoloLabel(){
+        return titoloLabel;
+    }
 
     @FXML
     private void annullaEliminazioneButtonPressed(ActionEvent event) {

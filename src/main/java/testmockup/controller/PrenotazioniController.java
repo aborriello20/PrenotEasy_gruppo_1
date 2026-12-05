@@ -5,11 +5,14 @@
  */
 package testmockup.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
@@ -31,8 +34,6 @@ public class PrenotazioniController implements Initializable {
     
     @FXML
     private Button aggiungiButton;
-    @FXML
-    private TilePane tileAule;
     @FXML
     private VBox separatoreLaterale;
     @FXML
@@ -101,6 +102,8 @@ public class PrenotazioniController implements Initializable {
     private Button searchButton;
     @FXML
     private TextField searchbar;
+    @FXML
+    private TilePane tilePrenotazioni;
 
     /**
      * Initializes the controller class.
@@ -205,5 +208,27 @@ public class PrenotazioniController implements Initializable {
     
     @FXML
     private void provaCardButtonPressed(ActionEvent event) {
+        for(int i=0;i<30;i++){
+            try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardPrenotazioni.fxml"));
+            Parent vista = loader.load();
+            
+            CardPrenotazioniController cardController = loader.getController();
+            cardController.setController(this);
+            
+            tilePrenotazioni.getChildren().addAll(vista);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        
+        
+        }
     }
+    
+    
+   
+        
+    
+    
+    
 }
