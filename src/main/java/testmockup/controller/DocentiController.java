@@ -97,7 +97,7 @@ public class DocentiController implements Initializable {
     }    
 
     @FXML
-    public void aggiungiButtonPressed(ActionEvent event) {
+    private void aggiungiButtonPressed(ActionEvent event) {
         mostraAggiuntaDocente();   
     }
     
