@@ -64,7 +64,13 @@ public class DocentiCardController implements Initializable {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
-
+            
+            ConfermaEliminazioneController controller = loader.getController();
+            
+            controller.setView("Rimuovi Docente", "Sei sicuro di voler eliminare il docente?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questo docente.");
+            
+            
+            
             Stage stage = new Stage();
             stage.setTitle("Conferma Eliminazione");
             stage.setScene(new Scene(root));

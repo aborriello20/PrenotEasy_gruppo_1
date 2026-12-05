@@ -77,6 +77,10 @@ public class CardAuleController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
+            ConfermaEliminazioneController controller = loader.getController();
+            
+            controller.setView("Rimuovi Aula", "Sei sicuro di voler eliminare l'aula?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questa aula.");
+            
             Stage stage = new Stage();
             stage.setTitle("Conferma Eliminazione");
             stage.setScene(new Scene(root));

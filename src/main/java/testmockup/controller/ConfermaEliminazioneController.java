@@ -44,23 +44,33 @@ public class ConfermaEliminazioneController implements Initializable {
         // TODO
     }    
     
-    public Label getTitoloLabel(){
-        return titoloLabel;
-    }
+    
+    public void setView(String titolo, String domanda, String descrizione){
+        titoloLabel.setText(titolo);
+        domandaLabel.setText(domanda);
+        descrizioneLabel.setText(descrizione);
+    };
+
 
     @FXML
     private void annullaEliminazioneButtonPressed(ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
+        chiudiFinestra(event);
     }
 
     @FXML
     private void eliminaDocenteButtonPressed(ActionEvent event) {
         //ELIMINAZIONE...
         
+        chiudiFinestra(event);
         
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
+        
+    }
+    
+    
+    
+    private void chiudiFinestra(ActionEvent event){
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+      stage.close();  
     }
     
 }
