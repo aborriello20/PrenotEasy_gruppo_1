@@ -9,6 +9,9 @@ package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
  *
  * @author Antonio
  */
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
 import java.time.LocalDate;
 import java.time.LocalTime;
 

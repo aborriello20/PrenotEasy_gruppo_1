@@ -9,6 +9,10 @@ package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
  *
  * @author Antonio
  */
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.RisolutoreAule;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.RisolutoreDocenti;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -25,7 +29,7 @@ import java.util.List;
  * fromRow risolve aula e docente con i risolutori (se non li trova
  * ritorna false) e controlla i conflitti.
  * setRisolutori va chiamato prima del caricamento.
- */
+ */ 
 public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazioniAule, IntPrenotazioniDocenti, Caricabile {
 
     private String nomeFile;
