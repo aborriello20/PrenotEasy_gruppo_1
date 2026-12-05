@@ -51,6 +51,10 @@ public class DocentiCardController implements Initializable {
 
     @FXML
     private void cercaPrenotazionePerDocente(ActionEvent event) {
+        System.out.println("Premuto");
+        if(controller !=null){
+            controller.apriPrenotazioni(event);
+        }
     }
 
     @FXML

@@ -30,7 +30,8 @@ import javafx.scene.layout.VBox;
 public class DocentiController implements Initializable {
     
     private boolean modalitaModifica;    //indica se il pannello laterale è settato per la modifica o per l'aggiunta
-
+    private ToolBarController toolBarController;
+    
     @FXML
     private VBox pannelloLaterale;
     @FXML
@@ -69,6 +70,16 @@ public class DocentiController implements Initializable {
     /**
      * Initializes the controller class.
      */
+    public void setToolBarController(ToolBarController toolBarController){
+        this.toolBarController=toolBarController;
+    }
+    
+     public void apriPrenotazioni(ActionEvent event){
+        if(toolBarController !=null){
+             toolBarController.apriPrenotazioni(event);
+        }
+     }
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         initErrorLabels();
