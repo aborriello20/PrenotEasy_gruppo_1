@@ -49,12 +49,12 @@
 
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <children>
-                                    <RadioButton fx:id="aulaRadioButton" onAction="#aulaRadioButtonPressed" text="Aula">
+                                    <RadioButton fx:id="nomeRadioButton" onAction="#nomeRadioButtonPressed" text="Nome">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="ricercaRadio" />
                                  </toggleGroup></RadioButton>
+                                    <RadioButton fx:id="codiceRadioButton" onAction="#codiceRadioButtonPressed" text="Codice" toggleGroup="$ricercaRadio" />
                                     <RadioButton fx:id="capienzaRadioButton" onAction="#capienzaRadioButtonPressed" text="Capienza" toggleGroup="$ricercaRadio" />
-                                    <RadioButton fx:id="dataRadioButton" onAction="#dataRadioButtonPressed" text="Data e Ora" toggleGroup="$ricercaRadio" />
                                 </children>
                             </HBox>
                         </children>
@@ -64,34 +64,7 @@
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
 
-                            <TextField fx:id="cercaAulaInput" maxWidth="Infinity" prefWidth="515.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
-                        <HBox fx:id="ricercaPerDataBox" alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="637.0">
-                           <children>
-                              <VBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="344.0">
-                                 <children>
-                                    <HBox prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Label text="Data: " />
-                                          <TextField prefHeight="26.0" prefWidth="37.0" />
-                                          <Label text="/" />
-                                          <TextField prefHeight="26.0" prefWidth="37.0" />
-                                          <Label text="Ora Inizio: " />
-                                          <TextField prefHeight="26.0" prefWidth="37.0" />
-                                          <Label text=":" />
-                                          <TextField prefHeight="26.0" prefWidth="37.0" />
-                                          <Label text="Ora Fine: " />
-                                          <TextField prefHeight="26.0" prefWidth="37.0" />
-                                          <Label text=":" />
-                                          <TextField prefHeight="26.0" prefWidth="37.0" />
-                                          <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonPressed" text="Cerca" />
-                                       </children>
-                                    </HBox>
-                                    <HBox prefHeight="100.0" prefWidth="200.0" />
-                                    <Label fx:id="errorLabelRicercaPerData" text="Campo non valido" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </HBox>
+                            <TextField fx:id="searchbar" maxWidth="Infinity" prefWidth="515.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
 
                         </children>
                     </HBox>

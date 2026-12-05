@@ -56,21 +56,12 @@ public class AuleController implements Initializable {
     @FXML
     private VBox codiceUnivocoBox;
     @FXML
-    private RadioButton aulaRadioButton;
-    @FXML
     private ToggleGroup ricercaRadio;
     @FXML
     private RadioButton capienzaRadioButton;
-    @FXML
-    private RadioButton dataRadioButton;
-    @FXML
-    private HBox ricercaPerDataBox;
-    @FXML
-    private Button searchButton;
-    @FXML
-    private TextField cercaAulaInput;
-    @FXML
-    private Label errorLabelRicercaPerData;
+    
+
+    
     @FXML
     private Label errorLabelCodiceUnivoco;
     @FXML
@@ -83,6 +74,16 @@ public class AuleController implements Initializable {
     private Label errorLabelCapienza;
     @FXML
     private TilePane tileAule;
+    @FXML
+    private Label edificioTitoloLabel;
+    @FXML
+    private Label pianoTitoloLabel;
+    @FXML
+    private RadioButton nomeRadioButton;
+    @FXML
+    private RadioButton codiceRadioButton;
+    @FXML
+    private TextField searchbar;
     
 
 
@@ -105,17 +106,13 @@ public class AuleController implements Initializable {
         campoPianoEdificio.managedProperty().bind(campoPianoEdificio.visibleProperty());
         campoPianoEdificio.setVisible(true);
         
-        cercaAulaInput.managedProperty().bind(cercaAulaInput.visibleProperty());
-        cercaAulaInput.setVisible(true);
-         
+        
         separatoreLaterale.managedProperty().bind(separatoreLaterale.visibleProperty());
         separatoreLaterale.setVisible(false);
         
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
         pannelloLaterale.setVisible(false);
         
-        ricercaPerDataBox.managedProperty().bind(ricercaPerDataBox.visibleProperty());
-        ricercaPerDataBox.setVisible(false);
         
         modalitaModifica=false;
         
@@ -171,31 +168,25 @@ public class AuleController implements Initializable {
     }
 
     
-    
     @FXML
-    private void aulaRadioButtonPressed(ActionEvent event) {
-        cercaAulaInput.setVisible(true);
-        ricercaPerDataBox.setVisible(false);    
-    }
-    @FXML
-    private void capienzaRadioButtonPressed(ActionEvent event) {
-        cercaAulaInput.setVisible(true);
-        ricercaPerDataBox.setVisible(false);
-    }
-    @FXML
-    private void dataRadioButtonPressed(ActionEvent event) {
-        ricercaPerDataBox.setVisible(true);
-        cercaAulaInput.setVisible(false);
+    private void nomeRadioButtonPressed(ActionEvent event) {
     }
 
     @FXML
-    private void searchButtonPressed(ActionEvent event) {
+    private void codiceRadioButtonPressed(ActionEvent event) {
     }
+    
+        @FXML
+    private void capienzaRadioButtonPressed(ActionEvent event) {
+    }
+
+    
+
 
 
 
     private void initErrorLabels(){
-        errorLabelRicercaPerData.setVisible(false);
+        
         errorLabelCodiceUnivoco.setVisible(false);
         errorLabelNome.setVisible(false);
         errorLabelEdificio.setVisible(false);
@@ -262,4 +253,7 @@ public class AuleController implements Initializable {
         
         }
     }
+
+
+    
 }
