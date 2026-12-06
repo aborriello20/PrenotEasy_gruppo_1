@@ -86,48 +86,131 @@ public class AuleController implements Initializable {
 
 
     /**
-     * Initializes the controller class.
+     * @brief Imposta il riferimento al controller della barra di navigazione.
+     * 
+     * Il metodo associa al controller delle aule un aggetto di @c ToolBarController,
+     *  consentendo alla schermata delle aule di utilizzare i metodi della classe @c ToolBarController
+     * 
+     * 
+     * @param[in] toolBarController Istanza del controller della barra di navigazione da associare
+     * 
+     * @post Il riferimento @p toolBarController viene assegnato all'attributo toolBarController della classe
+     * 
+     * @see ToolBarController
      */
     public void setToolBarController(ToolBarController toolBarController){
         this.toolBarController=toolBarController;
     }
     
+    
+    /**
+     * @brief Visualizza la schermata delle prenotazioni
+     * 
+     * In seguito alla pressione del pulsante prenotazioni, il metodo richiama
+     *  il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
+     * L'operazione viene eseguita solo se il riferimento al controller della
+     *  toolbar è stato impostato e non è @c null.
+     * 
+     * @param[in] event Evento generato dall'attivazione del pulsante prenotazioni
+     * 
+     * @post Se @p toolBarController non è @c null, viene invocato il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
+     * 
+     * @post Se @p toolBarController è @c null, non viene eseguita nessuna operazione.
+     * 
+     * @see ToolBarController:apriPrenotazioni(ActionEvent)
+     * @see setToolBarController(ToolBarController)
+     */
     public void apriPrenotazioni(ActionEvent event){
      if(toolBarController !=null){
          toolBarController.apriPrenotazioni(event);
      }   
     }
+    
+    
+    /**
+     * @brief Inizializza il controller della gestione delle aule
+     * 
+     * Il metodo viene invocato automaticamente da JavaFX dopo aver caricato 
+     *  il file FXML associato al controller
+     * 
+     * Inizializza le Label per la visualizzazione degli errori
+     * Associa le proprietà @c managed del pannello laterale e del separatore verticale 
+     *  alle rispettive proprietà @visible
+     * Rende inizialmente invisibili il separatore verticale e il pannello laterale
+     * Rende inizialmente visibile il contenitore del codice univoco
+     * Imposta la modialita di modifica @c fasle
+     * Popola l'albero degli edifici.
+     * Inizializza le schede delle aule.
+     * 
+     * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi alla classe radice,
+     *  oppure @c null se non specificato
+     * 
+     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice, 
+     *  oppure @c null se non specificate
+     * 
+     * @post Le etichette degli errori risultano invisibili.
+     * @post Il contenitore del codice univoco risulta visibile.
+     * @post Il separatore verticale e il pannello laterale risultano invisibili.
+     * @post L'albero degli edifici è popolato.
+     * @post L'elenco delle card è popolato.
+     * @post La modalità di modifica è disattivata.
+     *  
+     * @see initErrorLabels()
+     */
     @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        initErrorLabels();
-
-        
+    public void initialize(URL url, ResourceBundle rb) {  
         codiceUnivocoBox.managedProperty().bind(codiceUnivocoBox.visibleProperty());
         codiceUnivocoBox.setVisible(true);
-        
-        
+       
         separatoreLaterale.managedProperty().bind(separatoreLaterale.visibleProperty());
         separatoreLaterale.setVisible(false);
         
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
         pannelloLaterale.setVisible(false);
         
-        
         modalitaModifica=false;
         
-        
-        
         popolaAlberoTest();
+        
         initCards();
+        initErrorLabels();
     }    
 
-    
+    /**
+     * @brief Gestisce la pressionne del pulsante Aggiungi
+     * 
+     * Il metodo richiama @ref mostraAggiuntaAule(), che 
+     *  mostra il pannello per l'aggiunta di una nuova aula.
+     * 
+     * @param[in] event Evento generato dall'attivazione del pulsante di aggiunta
+     * 
+     * @post Viene richiesta la visualizzazione del pannello laterale.
+     * 
+     * @see mostraAggiuntaAule()
+     * 
+     */
     @FXML
     private void aggiungiButtonPressed(ActionEvent event) {
         mostraAggiuntaAule();
     }
 
-    
+    /**
+     * @brief Mostra il pannello per l'aggiunta di una nuova aula.
+     * 
+     * Il metodo imposta @c modalitaModifica a @c false.
+     * Rende visibili il pannello laterale e il separatore verticale.
+     * Aggionra il titolo del pannello laterale e il testo del pulsante di conferma.
+     * Rende visibile il box per l'input del codice univoco.
+     * 
+     * @post @c Modalità modifica viene impostato a @c false
+     * @post Il pannello laterale e il separatore verticale vengono rei visibili.
+     * @post Il titolo del pannello laterale e il testo del pulsante di conferma vengono
+     *  impostati rispettivamente a @c "Aggiungi Aula" e @c "Aggiungi"
+     * @post Il campo relativo al codice univoco viene reso visibile
+     * 
+     * @see mostraModificaAule
+     * @see confermaButtonPressed(ActionEvent)
+     */
     private void mostraAggiuntaAule() {
         modalitaModifica=false;
         pannelloLaterale.setVisible(true);
@@ -139,6 +222,25 @@ public class AuleController implements Initializable {
         codiceUnivocoBox.setVisible(true);
     }
     
+    
+    /**
+     * @brief Apre il pannello laterale per la modifica delle aule.
+     * 
+     * Il metodo imposta @c modalitaModifica a @c true.
+     * Rende visibili il pannello laterale e il separatore verticale.
+     * Aggiorna il titolo del pannello e il testo sul pulsante di conferma di modifica.
+     * Nasconte il campo per l'input del codice univoco.
+     * 
+     * @post @c modalitaModifica viene impostato a @c true
+     * @post Il pannello laterale e il separatore verticale vengono resi visibili.
+     * @post Il titolo del pannello viene impostato a @c "Modifica Aula"
+     * @post Il testo del pulsante viene impostato a @c "Salva"
+     * @post Il campo di input del codice univoco viene rese invisibile.
+     * 
+     * 
+     * @see mostraAggiuntaAule()
+     * @see confermaButtonPressed(ActionEvent)
+     */
     public void mostraModificaAule() {
         modalitaModifica=true;
         pannelloLaterale.setVisible(true);
@@ -150,7 +252,28 @@ public class AuleController implements Initializable {
         
     }
      
-
+    /**
+     * @brief Gestisce la pressione del pulsante di conferma del pannello laterale
+     * 
+     * Il metodo verifica il valore dell'attributo @c modalitaModifica per distinguere
+     *  il flusso di operazioni nel caso della modifica e nel caso dell'aggiunta.
+     * 
+     * I rami condizionali vanno completati nel momento dell'implementazione.
+     * 
+     * @param[in] event Evento generato dall'attivazione del tasto di conferma sul pannello laterale
+     *  
+     * @post Se @c modalitaModifica è @c true, viene selezionato il ramo destinato
+     *  alla modifica dell'aula
+     * 
+     * @post Se @c modalitaModifica è @c false, viene selezionato il ramo destinato
+     *  all'aggiunta di una nuova aula.
+     * 
+     * @note Le operazioni effettive di aggiunta e modifica devono ancora essere implementate.
+     * 
+     * @see mostraAggiuntaAule()
+     * @see mostraModificaAule()
+     * 
+     */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
         if(modalitaModifica){
@@ -160,6 +283,24 @@ public class AuleController implements Initializable {
         }
     }
     
+    
+    /**
+     * @brief Annulla l'operazione corrente.
+     * 
+     * Il metodo gestisce la pressione del pulsante di annullamento.
+     * Rende non visibili il separatore verticale e il pannello laterale,
+     *  ripristinando la visualizzazione principale della schermata.
+     * 
+     * @param[in] event Evento generato dall'attivazione del pulsante di annullamento.
+     * 
+     * @post Il pannello laterale viene reso invisibile.
+     * @post Il separatore verticale viene reso invisibile.
+     * @post Il contenuto dei campi del pannello non viene modificato né cancellato.
+     * 
+     * @see mostraAggiuntaAule()
+     * @see mostraModificaAule();
+     */
+    
     @FXML
     private void annullaButtonPressed(ActionEvent event) {
         separatoreLaterale.setVisible(false);
@@ -167,15 +308,65 @@ public class AuleController implements Initializable {
     }
 
     
+    
+    /**
+     * @brief Gestisce la selezione del criterio di ricerca per nome dell'aula.
+     * 
+     * Il metodo viene associato all'attivazione del RadioButton
+     *  relativo alla ricerca per nome.
+     * 
+     * Attualmente non contiene istruzioni.
+     * 
+     * @param[in] event Evento generato dalla selezione del RadioButton.
+     * 
+     * @note La gestione effettiva della ricerca per nome deve ancora essere implementata.
+     * 
+     * @see codiceRadioButtonPressed(ActionEvent)
+     * @see capienzaRadioButtonPressed(ActionEvent)
+     * 
+     */
     @FXML
     private void nomeRadioButtonPressed(ActionEvent event) {
     }
 
+        /**
+     * @brief Gestisce la selezione del criterio di ricerca per codice dell'aula.
+     * 
+     * Il metodo viene associato all'attivazione del RadioButton
+     *  relativo alla ricerca per codice.
+     * 
+     * Attualmente non contiene istruzioni.
+     * 
+     * @param[in] event Evento generato dalla selezione del RadioButton.
+     * 
+     * @note La gestione effettiva della ricerca per codice deve ancora essere implementata.
+     * 
+     * @see nomeRadioButtonPressed(ActionEvent)
+     * @see capienzaRadioButtonPressed(ActionEvent)
+     * 
+     */
     @FXML
     private void codiceRadioButtonPressed(ActionEvent event) {
     }
     
-        @FXML
+    
+        /**
+     * @brief Gestisce la selezione del criterio di ricerca per capienza dell'aula.
+     * 
+     * Il metodo viene associato all'attivazione del RadioButton
+     *  relativo alla ricerca per capienza.
+     * 
+     * Attualmente non contiene istruzioni.
+     * 
+     * @param[in] event Evento generato dalla selezione del RadioButton.
+     * 
+     * @note La gestione effettiva della ricerca per capienza deve ancora essere implementata.
+     * 
+     * @see codiceRadioButtonPressed(ActionEvent)
+     * @see nomeRadioButtonPressed(ActionEvent)
+     * 
+     */
+    @FXML
     private void capienzaRadioButtonPressed(ActionEvent event) {
     }
 
@@ -183,7 +374,16 @@ public class AuleController implements Initializable {
 
 
 
-
+    /**
+     * @brief Inizializza le etichette destinate alla visualizzazione degli errori.
+     * 
+     * Il metodo imposta inizialmente come invisibili tutte le Label per la segnalazione degli errori
+     *  nei campi di input per la modifica e l'aggiunta di aule.
+     * 
+     * @post Tutte le etichette di errore risultano invisibili.
+     * 
+     * @see initialize(URL, ResourceBundle);
+     */
     private void initErrorLabels(){
         
         errorLabelCodiceUnivoco.setVisible(false);
