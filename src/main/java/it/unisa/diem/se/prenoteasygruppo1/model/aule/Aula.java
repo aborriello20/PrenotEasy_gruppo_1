@@ -184,12 +184,11 @@ public class Aula implements Scrivibile, NodoAlberoAule {
     }
 
     /**
-     * @brief Restituisce l'etichetta mostrata nell'albero delle aule.
+     * @copydoc NodoAlberoAule::getEtichetta()
      * 
      * L'etichetta deve mostrare il nome dell'aula e il suo codice
      * 
      * @return il nome dell'aula
-     * @see NodoAlberoAule#getEtichetta()
      */
     @Override
     public String getEtichetta() {

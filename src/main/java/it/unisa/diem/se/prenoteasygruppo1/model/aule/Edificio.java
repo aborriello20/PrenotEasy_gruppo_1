@@ -1,7 +1,7 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file Edificio.java
+ * @brief La classe che gestisce una collezione di piani dello stesso edificio.
+ *
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
@@ -12,57 +12,143 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * @brief Rappresenta un edificio, nodo dell'albero delle aule.
+ *
+ * Un edificio è identificato dal nome e contiene dei piani (oggeti di classe Piano).
+ *
+ * I piani sono in composizione con l'edificio: vengono creati al bisogno
+ * quando si aggiunge un'aula, non esistono al di fuori di esso e non vengono più referenziati se sono vuoti.
+ *
+ * @invariant il nome non è modificabile
+ * @invariant l'edificio non contiene mai due piani con lo stesso numero
+ * @invariant l'edificio non contiene mai piani vuoti
+ * @invariant ogni aula contenuta ha come campo edificio il campo nome di questo edificio
+ *
+ * @see NodoAlberoAule
+ * @see Piano
+ * @see Aula
+ */
 public class Edificio implements NodoAlberoAule {
 
+    /** Nome dell'edificio (sola lettura). */
     private final String nome;
 
-    // composizione 1 --> 0..*
+    /** Collezione di piani dell'edificio */
     private final List<Piano> piani = new ArrayList<>();
 
-    // costruttore
+    /**
+     * @brief Costruttore.
+     * 
+     * L'oggetto nasce privo di piani
+     *
+     * @pre @p nome != null
+     *
+     * @param nome nome dell'edificio
+     */
     public Edificio(String nome) {
         // TODO
         this.nome = nome;
     }
 
+   
+    /**
+     * @brief Restituisce il nome dell'edificio.
+     * @return il nome dell'edificio
+     */
     public String getNome() {
         // TODO
         return null;
     }
 
+    /**
+     * @brief Restituisce i piani dell'edificio.
+     * @return la copia della lista dei piani, vuota se l'edificio non contiene aule
+     */
     public List<Piano> getPiani() {
         // TODO
         return null;
     }
 
-    /** @return il piano con il numero dato, oppure null se non esiste */
+    /**
+     * @brief Restituisce il piano con il numero indicato.
+     *
+     * @param numero numero del piano da cercare
+     * @return il piano con il numero dato, oppure @c null se non esiste
+     */
     public Piano getPiano(int numero) {
         // TODO
         return null;
     }
 
+    /**
+     * @brief Restituisce tutte le aule dell'edificio.
+     *
+     * Raccoglie le aule di tutti i piani.
+     *
+     * @return la lista delle aule dell'edificio, vuota se non ce ne sono
+     */
     public List<Aula> getAule() {
         // TODO
         return null;
     }
 
+    /**
+     * @brief Aggiunge un'aula all'edificio.
+     *
+     * Individua il piano corretto in base al piano dell'aula, lo crea se
+     * non esiste e delega a esso l'inserimento.
+     *
+     * @pre @p aula != null
+     * @pre l'edificio dell'aula coincide con il nome di questo edificio
+     * @post se il risultato è @c true, l'aula compare nel piano corrispondente
+     * @post se il risultato è @c false, l'edificio non è cambiato
+     *
+     * @param aula aula da aggiungere
+     * @return @c true se l'aula è stata aggiunta, @c false altrimenti
+     *         (ad esempio se il piano la rifiuta)
+     *
+     * @see Piano
+     */
     boolean addAula(Aula aula) {
         // TODO: trovare/creare il Piano corretto e delegare
         return false;
     }
 
+    /**
+     * @brief Rimuove un'aula dall'edificio.
+     *
+     * Questo metodo si preoccupa di eliminare il piano dalla collezione se è vuoto
+     * 
+     * @pre @p aula != null
+     * @post se il risultato è @c true, l'aula non compare più in nessun piano
+     * @post se il risultato è @c false, l'edificio non è cambiato
+     *
+     * @param aula aula da rimuovere
+     * @return @c true se l'aula è stata rimossa, @c false se non era presente
+     */
     boolean removeAula(Aula aula) {
         // TODO
         return false;
     }
 
     // metodi NodoAlberoAule
+    /**
+     * @copydoc NodoAlberoAule::getEtichetta()
+     *
+     * Per un edificio l'etichetta è il suo nome.
+     */
     @Override
     public String getEtichetta() {
         // TODO
         return null;
     }
 
+    /**
+     * @copydoc NodoAlberoAule::getFigli()
+     *
+     * I figli di un edificio sono i suoi piani.
+     */
     @Override
     public List<NodoAlberoAule> getFigli() {
         // TODO
