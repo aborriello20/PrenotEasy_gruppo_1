@@ -24,11 +24,17 @@ public class GestoreCaricamenti {
      * @param[in] nomeFile Il percorso o il nome del file da leggere.
      * @param[in] destinazione L'oggetto gestore (che implementa l'interfaccia @ref Caricabile) 
      *                             destinato a ricevere i dati estratti dal file.
-     *
-     * @return @c true Se il file non esiste, è vuoto, oppure se tutte le righe sono state 
-     *         caricate ed elaborate correttamente.
-     * @return @c false Se il file non è leggibile (es. errori di I/O) oppure se almeno una 
-     *         riga è stata scartata o non è risultata valida.
+     * 
+     * @pre @p nomeFile non deve essere @c null né una stringa vuota.
+     * @pre @p destinazione non deve essere @c null.
+     * @pre Per il caricamento delle prenotazioni, i dati di docenti ed aule devono essere già stati caricati in memoria.
+     * 
+     * \* @post Se restituisce @c true, lo stato di @p destinazione è stato popolato correttamente con tutti i dati del file (o invariato se il file è vuoto/inesistente).
+     * \* @post Se restituisce @c false, si sono verificati errori di I/O o di parsing; @p destinazione potrebbe contenere un caricamento parziale che richiede l'arresto del programma.
+     * \* @post Il file specificato da @p nomeFile non viene in alcun modo modificato o alterato.
+     * 
+     * @return @c true Se il file non esiste, è vuoto, oppure se tutte le righe sono state caricate ed elaborate correttamente.
+     *         @c false Se il file non è leggibile (es. errori di I/O) oppure se almeno una riga è stata scartata o non è risultata valida.
      *
      * @warning Se il metodo restituisce @c false, l'esecuzione del programma deve essere bloccata, 
      *          al fine di evitare che una successiva operazione di salvataggio possa sovrascrivere 
