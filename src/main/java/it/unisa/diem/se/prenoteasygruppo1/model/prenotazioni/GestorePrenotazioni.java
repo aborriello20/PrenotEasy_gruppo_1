@@ -163,13 +163,13 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     }
 
     @Override
-    public LocalTime inizioRicorrenza(Prenotazione p) {
+    public LocalDate inizioRicorrenza(Prenotazione p) {
         // TODO
         return null;
     }
 
     @Override
-    public LocalTime fineRicorrenza(Prenotazione p) {
+    public LocalDate fineRicorrenza(Prenotazione p) {
         // TODO
         return null;
     }

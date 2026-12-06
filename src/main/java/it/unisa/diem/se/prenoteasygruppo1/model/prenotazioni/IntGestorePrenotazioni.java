@@ -44,6 +44,6 @@ public interface IntGestorePrenotazioni {
     List<Prenotazione> getPrenotazioni();
 
     boolean isRicorrente(Prenotazione p);
-    LocalTime inizioRicorrenza(Prenotazione p);
-    LocalTime fineRicorrenza(Prenotazione p);
+    LocalDate inizioRicorrenza(Prenotazione p);
+    LocalDate fineRicorrenza(Prenotazione p);
 }
