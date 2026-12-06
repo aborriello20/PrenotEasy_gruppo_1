@@ -28,6 +28,8 @@ public class GestoreCaricamenti {
      * @pre @p nomeFile non deve essere @c null né una stringa vuota.
      * @pre @p destinazione non deve essere @c null.
      * @pre Per il caricamento delle prenotazioni, i dati di docenti ed aule devono essere già stati caricati in memoria.
+     * @pre Deve essere invocato il metodo setRisolutori(RisolutoreAule aule, RisolutoreDocenti docenti) della classe GestorePrenotazioni 
+     *      prima di eseguire il caricamento dei dati da file. 
      * 
      * @post Se restituisce @c true, lo stato di @p destinazione è stato popolato correttamente con tutti i dati del file (o invariato se il file è vuoto/inesistente).
      * @post Se restituisce @c false, si sono verificati errori di I/O o di parsing; @p destinazione potrebbe contenere un caricamento parziale che richiede l'arresto del programma.
@@ -48,7 +50,6 @@ public class GestoreCaricamenti {
      * @see Caricabile
      * @see Caricabile::fromRow(String)
      */
-
     public static boolean carica(String nomeFile, Caricabile destinazione) {
         // TODO
         return false;
