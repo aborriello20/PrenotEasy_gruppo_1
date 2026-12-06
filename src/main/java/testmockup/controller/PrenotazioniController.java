@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package testmockup.controller;
 
 import java.io.IOException;
@@ -23,11 +18,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 
-/**
- * FXML Controller class
- *
- * @author Renyl
- */
+
 public class PrenotazioniController implements Initializable {
 
     private boolean modalitaModifica;
@@ -103,9 +94,34 @@ public class PrenotazioniController implements Initializable {
     @FXML
     private TilePane tilePrenotazioni;
 
-    /**
-     * Initializes the controller class.
-     */ 
+   /**
+    * @brief Inizializza il controller della gestione delle prenotazioni.
+    * 
+    * Il metodo viene invocato automaticamente da JavaFX dopo il caricamente del file FXML associato al controller.
+    * Inizializza le Label per la visualizzazione degli errori.
+    * Associa le proprietà @c managed e @c visible della sezione di ricerca per data e la nasconde.
+    * Associa le proprietà @c managed e @c visible del separatore verticale e lo nasconde. 
+    * Associa le proprietà @c managed e @c visible del pannello laterale e lo nasconde. 
+    * Associa le proprietà @c managed e @c visible della barra di ricerca e la rende visibile. 
+    * Imposta la modalità di modifica a @c false.
+    * Inizializza le card delle Prenotazioni per popolare l'elenco.
+    * 
+    * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi 
+    *   alla classe radice, oppure @c null se non specificato.
+    * 
+    * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,   
+    *   oppure @c null se non specificato.
+    * 
+    * @post Le label per la visualizzaizone degli errori sono inizializzate.
+    * @post Il campo per la ricerca per data è invisibile.
+    * @post Il separatore verticale e il pannello laterale sono invisibili.
+    * @post La barra di ricerca è resa visibile.
+    * @post La modalità di modfica è disattivata.
+    * @post Le schede delle prenotazioni vengono inizializzate.
+    * 
+    * @see initErrorLabels()
+    * @see initCards()
+    */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         initErrorLabels();
@@ -128,12 +144,43 @@ public class PrenotazioniController implements Initializable {
         initCards();
     }    
 
+    
+    
+    /**
+     * @brief Gestisce la pressione del pulsante per l'aggiunta di una prenotazione.
+     * 
+     * Il metodo richiama @ref mostraAggiuntaPrenotazioni(), che predisponde l'interfaccia 
+     *  alla modalità di inserimento di una nuova prenotazione, mostrando il pannello laterale.
+     * 
+     * @param[in] event Evento generato dall'attivazione del pulsante di aggiunta.
+     * 
+     * @post Viene richiesta la visualizzazione del pannello laterale nella modalità di aggiunta.
+     * 
+     * @see mostraAggiuntaPrenotazioni()
+     * 
+     */
     @FXML
     private void aggiungiButtonPressed(ActionEvent event) {
         mostraAggiuntaPrenotazioni();
     }
     
     
+    
+    /** 
+     * @brief Predispone il pannello laterale per l'inserimento di una prenotazione.
+     * 
+     * Il metodo attiva la modalità di aggiunta, impostando @c modalitaModifica a @c false.
+     * Rende visibili il pannello laterale e il separatore verticale.
+     * Aggiorna il titolo del pannello laterale e il testo del pulsante di conferma 
+     * 
+     * @post @c modalitaModifica impostato a @c false.
+     * @post Il pannello laterale e il separatore verticale resi visibili.
+     * @post Il titolo del pannello laterale impostato a @c "Aggiungi Prenotazione".
+     * @post Il testo del pulsante di conferma impostato a @c "Aggiungi".
+     * 
+     * @see mostraModificaPrenotazioni()
+     * @see confermaButtonPressed(ActionEvent)
+     */
      private void mostraAggiuntaPrenotazioni() {
         modalitaModifica=false;
         pannelloLaterale.setVisible(true);
@@ -143,6 +190,22 @@ public class PrenotazioniController implements Initializable {
         confermaButton.setText("Aggiungi");    
     }
     
+     
+         /** 
+     * @brief Predispone il pannello laterale per la modifica di una prenotazione.
+     * 
+     * Il metodo attiva la modalità di modifica, impostando @c modalitaModifica a @c true.
+     * Rende visibili il pannello laterale e il separatore verticale.
+     * Aggiorna il titolo del pannello laterale e il testo del pulsante di conferma 
+     * 
+     * @post @c modalitaModifica impostato a @c true.
+     * @post Il pannello laterale e il separatore verticale resi isibili.
+     * @post Il titolo del pannello laterale impostato a @c "Modifica Prenotazione".
+     * @post Il testo del pulsante di conferma impostato a @c "Salva".
+     * 
+     * @see mostraAggiuntaPrenotazioni()
+     * @see confermaButtonPressed(ActionEvent)
+     */
     public void mostraModificaPrenotazioni() {
         modalitaModifica=true;
         pannelloLaterale.setVisible(true);
@@ -152,7 +215,27 @@ public class PrenotazioniController implements Initializable {
         confermaButton.setText("Salva");   
     }
     
-    
+    /** 
+     * @brief Gestisce la pressione del pulsante di conferma del pannello laterale
+     * 
+     * Il metodo verifica il valore dell'attributo @c modalitaModifica per distinguere
+     *  il flusso di operazioni nel caso della modifica e nel caso dell'aggiunta.
+     * 
+     * I rami condizionali vanno completati nel momento dell'implementazione.
+     * 
+     * @param[in] event Evento generato dall'attivazione del tasto di conferma sul pannello laterale
+     *  
+     * @post Se @c modalitaModifica è @c true, viene selezionato il ramo destinato
+     *  alla modifica della prenotazione.
+     * 
+     * @post Se @c modalitaModifica è @c false, viene selezionato il ramo destinato
+     *  all'aggiunta di una nuova prenotazione.
+     * 
+     * @note Le operazioni effettive di aggiunta e modifica devono ancora essere implementate.
+     * 
+     * @see mostraAggiuntaPrenotazioni()
+     * @see mostraModificaPrenotazioni()
+     */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
         if(modalitaModifica){
@@ -162,6 +245,25 @@ public class PrenotazioniController implements Initializable {
         }
     }
     
+    
+    /**
+    * @brief Annulla l'operazione corrente nascondendo il pannello laterale.
+    *
+    * Il metodo gestisce la pressione del pulsante di annullamento,
+    * nascondendo il pannello laterale e il relativo separatore,
+    * ripristinando la visualizzazione principale della schermata
+    * delle prenotazioni.
+    *
+    * @param[in] event Evento generato dall'attivazione del pulsante di annullamento.
+    *
+    * @post Il pannello laterale risulta nascosto.
+    * @post Il separatore laterale risulta nascosto.
+    * @post Il contenuto dei campi del pannello non viene modificato
+    *       né cancellato dal metodo.
+    *
+    * @see mostraAggiuntaPrenotazioni()
+    * @see mostraModificaPrenotazioni()
+    */
     @FXML
     private void annullaButtonPressed(ActionEvent event) {
         separatoreLaterale.setVisible(false);
@@ -169,31 +271,101 @@ public class PrenotazioniController implements Initializable {
     }
 
     
-    
+    /**
+    * @brief Attiva la modalità di ricerca delle prenotazioni per data.
+    *
+    * Il metodo gestisce la selezione del RadioButton relativo alla ricerca
+    * per data, nascondendo la barra di ricerca testuale e rendendo visibile
+    * l'apposita sezione contenente i campi per l'inserimento della data.
+    *
+    * @param[in] event Evento generato dalla selezione del RadioButton.
+    *
+    * @post La barra di ricerca testuale risulta nascosta.
+    * @post La sezione dedicata alla ricerca per data risulta visibile.
+    *
+    * @see docenteRadioButtonPressed(ActionEvent)
+    * @see aulaRadioButtonPressed(ActionEvent)
+    */
     @FXML
     private void dataRadioButtonPressed(ActionEvent event) {
         searchbar.setVisible(false);
         ricercaPerDataBox.setVisible(true);
     }
 
+    
+    /**
+    * @brief Attiva la modalità di ricerca delle prenotazioni per docente.
+    *
+    * Il metodo gestisce la selezione del RadioButton relativo alla ricerca
+    * per docente, rendendo visibile la barra di ricerca testuale e rendendo invisibile
+    * la sezione contenente i campi per l'inserimento della data.
+    *
+    * @param[in] event Evento generato dalla selezione del RadioButton.
+    *
+    * @post La barra di ricerca testuale risulta visibile.
+    * @post La sezione dedicata alla ricerca per data risulta nascosta.
+    *
+    * @see dataRadioButtonPressed(ActionEvent)
+    * @see aulaRadioButtonPressed(ActionEvent)
+    */
     @FXML
     private void docenteRadioButtonPressed(ActionEvent event) {
         searchbar.setVisible(true);
         ricercaPerDataBox.setVisible(false);
     }
 
+    
+        /**
+    * @brief Attiva la modalità di ricerca delle prenotazioni per aula.
+    *
+    * Il metodo gestisce la selezione del RadioButton relativo alla ricerca
+    * per aula, rendendo visibile la barra di ricerca testuale e rendendo invisibile
+    * la sezione contenente i campi per l'inserimento della data.
+    *
+    * @param[in] event Evento generato dalla selezione del RadioButton.
+    *
+    * @post La barra di ricerca testuale risulta visibile.
+    * @post La sezione dedicata alla ricerca per data risulta nascosta.
+    *
+    * @see dataRadioButtonPressed(ActionEvent)
+    * @see docenteRadioButtonPressed(ActionEvent)
+    */
     @FXML
     private void aulaRadioButtonPressed(ActionEvent event) {
         searchbar.setVisible(true);
         ricercaPerDataBox.setVisible(false);
     }
 
+    
+    /**
+     * @brief Gestisce la pressione del pulsante per l'esecuzione della ricerca.
+     * 
+     * Il metodo viene invocato in seguito all'attivazione del pulsante di ricerca.
+     * 
+     * Attualmente non contiene istruzioni.
+     * 
+     * @param[in] event Evento generato dall'attivazione del pulsante di ricerca.
+     * 
+     * @note La logica di ricerca delle prenotazioni deve ancora essere implementata.
+     *  Deve tenere conto del criterio selezionato attraverso i RadioButton e i valori inseriti nei campi.
+     * 
+     * 
+     */
     @FXML
     private void searchButtonPressed(ActionEvent event) {
     }
     
    
-    /*Metodo di servizio x non intasare initialize()*/
+   /** 
+    * @brief Inizializza le etichette destinate alla visualizzazione degli errori.
+    * 
+    * Il metodo imposta inizialmente come invisibili tutte le etichette associate alla
+    *   segnalazione degli errori in input.
+    * 
+    * @post Tutte le etichette di errore risultano invisibili.
+    * 
+    * @see initialize(URL, ResourceBundle)
+    */
     private void initErrorLabels(){
         errorLabelName.setVisible(false);
         errorLabelDocente.setVisible(false);
