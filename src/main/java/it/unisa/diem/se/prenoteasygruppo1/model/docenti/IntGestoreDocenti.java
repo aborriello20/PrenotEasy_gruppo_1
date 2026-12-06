@@ -2,6 +2,10 @@ package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
 import java.util.List;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.RisolutoreAule;
+
 /**
  * @file IntGestoreDocenti.java
  * @brief Questo file contiene la dichiarazione dell'interfaccia IntGestoreDocenti.
@@ -9,6 +13,9 @@ import java.util.List;
  * @details L'interfaccia IntGestoreDocenti estende @ref RisolutoreDocenti e definisce il contratto 
  * per le operazioni di gestione della collezione dei docenti, quali l'inserimento, la modifica, 
  * la rimozione, la ricerca per nome, cognome ed il recupero dell'elenco completo.
+ * 
+ * @see RisolutoreDocenti
+ * @see Docenti
  */
 public interface IntGestoreDocenti extends RisolutoreDocenti {
 

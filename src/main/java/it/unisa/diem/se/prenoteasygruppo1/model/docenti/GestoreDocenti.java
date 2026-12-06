@@ -1,6 +1,9 @@
 package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.IntGestoreAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
+import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniDocenti;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +17,23 @@ import java.util.List;
  * Mantiene la coerenza dei dati coordinandosi con la gestione delle prenotazioni per la cancellazione 
  * a cascata ed implementa l'interfaccia @ref Caricabile per supportare il caricamento sequenziale da file CSV.
  */
+
+/**
+ * @brief Gestisce l'insieme dei Docenti e mantiene la coerenza con l'archivio (senza interagire col file system).
+ *
+ * I docenti sono memorizzati in una collezione. 
+ * Ogni modifica all'elenco dei docenti deve essere salvata. 
+ * Questa classe sa come interpretare una riga che rappresenta un Docente, tramite fromRow().
+ *
+ * Per rimuovere le prenotazioni di un Docente eliminato, il gestore si appoggia a IntPrenotazioniDocenti.
+ *
+ * @invariant i docenti registrati hanno email distinte
+ *
+ * @see IntGestoreDocenti
+ * @see Caricabile
+ * @see IntPrenotazioniDocenti
+ */
+
 public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
 
     private String nomeFile; ///< Il percorso o nome del file CSV utilizzato per la persistenza dei dati dei docenti.
