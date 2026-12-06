@@ -1,19 +1,20 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
+/**
+ * @file TipoAttivita.java
+ * @brief Questo file contiene la definizione dell'enumerazione TipoAttivita.
+ *
+ * @details Rappresenta le diverse tipologie di attività didattiche o eventi
+ * per le quali è possibile effettuare una prenotazione nel sistema PrenotEasy.
+ */
 
 /**
- *
- * @author Antonio
+ * @brief Enumerazione che definisce le tipologie di attività prenotabili. 
  */
 public enum TipoAttivita {
-    LEZIONE,
-    LABORATORIO,
-    SEMINARIO,
-    ESAME,
-    CONFERENZA,
-    ALTRO
+    LEZIONE,        ///< Rappresenta un'attività didattica frontale o lezione in aula.
+    LABORATORIO,    ///< Rappresenta un'attività didattica pratica o di laboratorio.
+    SEMINARIO,      ///< Rappresenta un seminario o incontro di approfondimento.
+    ESAME,          ///< Rappresenta una sessione d'esame o prova di valutazione.
+    CONFERENZA,     ///< Rappresenta una conferenza, convegno o evento accademico.
+    ALTRO           ///< Rappresenta qualsiasi altra tipologia di attività non riconducibile alle precedenti.
 }
