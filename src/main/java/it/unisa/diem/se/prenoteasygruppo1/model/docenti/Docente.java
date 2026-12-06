@@ -102,13 +102,18 @@ public class Docente implements Scrivibile {
         // TODO
     }
 
-    // metodi Scrivibile
+    /**
+     * @copydoc Scrivibile::getIntestazione
+     */
     @Override
     public String getIntestazione() {
         // TODO
         return null;
     }
 
+    /**
+     * @copydoc Scrivibile::toRow
+     */
     @Override
     public String toRow() {
         // TODO

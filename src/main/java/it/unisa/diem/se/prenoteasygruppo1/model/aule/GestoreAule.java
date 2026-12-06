@@ -1,7 +1,7 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file GestoreAule.java
+ * @brief La classe che gestisce una collezione di edifici.
+ *
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
@@ -16,17 +16,53 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * @brief Gestisce l'insieme delle aule e mantiene la coerenza con l'archivio (senza interagire col file system).
+ *
+ * Le aule sono organizzate in una struttura ad albero (edificio, piano,
+ * aula) di cui GestoreAule la classe è proprietaria. Ogni modifica all'albero 
+ * deve essere salvata. Questa classe sa come interpretare 
+ * una riga che rappresenta un'aula, tramite fromRow().
+ *
+ * Per sapere quali aule sono occupate in una fascia oraria e per rimuovere
+ * le prenotazioni di un'aula eliminata, il gestore si appoggia a
+ * IntPrenotazioniAule.
+ *
+ * @invariant le aule registrate hanno codici distinti
+ * @invariant l'edificio e il piano di ogni aula coincidono con la sua
+ *            posizione nell'albero
+ * @invariant ogni aula registrata ha capienza maggiore di zero
+ * @invariant ogni edificio non è mai vuoto
+ * @invariant il suo riferimento alle prenotazioni non è mai @c null
+ *
+ * @see IntGestoreAule
+ * @see Caricabile
+ * @see IntPrenotazioniAule
+ * @see Edificio
+ */
 public class GestoreAule implements IntGestoreAule, Caricabile {
 
+    /** Il percorso del file su cui vengono salvate le aule. */
     private String nomeFile;
 
-    // composizione 1 --> 0..*
+    /** La collezione di edifici*/
     private final List<Edificio> edifici = new ArrayList<>();
 
-    // associazione verso IntPrenotazioniAule (1)
+    /** Gestore delle prenotazioni delle aule */
     private final IntPrenotazioniAule prenotazioni;
 
-    // costruttore
+    /**
+     * @brief Costruttore.
+     *
+     * Il gestore parte nasce vuoto. Può essere popolato dal file
+     * con fromRow(), oppure dal controller con addAula().
+     *
+     *
+     * @param[in] prenotazioni gestore delle prenotazioni, utile per conoscere
+     *                     le aule occupate e per rimuovere le prenotazioni
+     *                     di un'aula eliminata
+     * @param nomeFile     percorso del file delle aule
+     */
     public GestoreAule(IntPrenotazioniAule prenotazioni, String nomeFile) {
         // TODO
         this.prenotazioni = prenotazioni;
@@ -34,12 +70,36 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     }
 
     // metodi privati
+    /**
+     * @brief Inserisce un'aula nell'albero, senza salvare.
+     *
+     * Contiene la sola logica di inserimento ed è condivisa da addAula()
+     * e da fromRow(). Se l'edificio o il piano dell'aula non esistono
+     * ancora nell'albero, vengono creati.
+     *
+     * @post se il risultato è @c true, l'aula compare nell'albero in
+     *       corrispondenza del suo edificio e del suo piano
+     * @post se il risultato è @c false, lo stato del gestore non è cambiato
+     *
+     * @param aula aula da inserire (non nulla)
+     * @return @c true se l'aula è stata inserita, @c false altrimenti
+     */
     private boolean inserisci(Aula aula) {
         // TODO: sola logica di inserimento, senza salvare
         //       (usato da addAula e da fromRow)
         return false;
     }
 
+    /**
+     * @brief Salva lo stato corrente delle aule su file.
+     *
+     * Scrive nel file indicato da @c nomeFile l'intestazione e una riga per
+     * ogni aula, nel formato definito da Scrivibile.
+     *
+     * @return @c true se il salvataggio è riuscito, @c false altrimenti
+     *
+     * @see Scrivibile
+     */
     private boolean salva() {
         // TODO: salva su nomeFile
         return false;
@@ -102,6 +162,16 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return false;
     }
 
+    /**
+     * @copydoc IntGestoreAule::modificaAula(Aula, String, String, int, int)
+     *
+     * @pre @p aula != null e l'aula è registrata nel gestore
+     * @pre @p nuovaCapienza > 0
+     * @post se il risultato è @c true, l'aula ha i nuovi valori ed è
+     *       nella posizione corretta dell'albero
+     * @post se il risultato è @c false, lo stato del gestore è identico
+     *       a quello precedente alla chiamata
+     */
     @Override
     public boolean modificaAula(Aula aula, String nuovoNome,
                                 String nuovoEdificio, int nuovoPiano,
@@ -111,6 +181,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return false;
     }
 
+    
     @Override
     public boolean removeAula(Aula aula) {
         // TODO: prima prenotazioni.removePrenotazioni(aula),
@@ -119,6 +190,23 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     }
 
     // metodi Caricabile
+    /**
+     * @brief Aggiunge all'albero un'aula a partire da una riga del file.
+     *
+     * Costruisce un'Aula dai campi della riga e la inserisce nell'albero
+     * con inserisci(), senza salvare il file.
+     *
+     * @pre @p row != null
+     * @post se il risultato è @c true, l'aula descritta dalla riga è
+     *       registrata nel gestore
+     * @post se il risultato è @c false, lo stato del gestore non è cambiato
+     *
+     * @param[in] row riga del file, nello stesso formato prodotto da Aula::toRow()
+     * @return @c true se la riga è valida e l'aula è stata inserita,
+     *         @c false altrimenti
+     *
+     * @see Aula#toRow()
+     */
     @Override
     public boolean fromRow(String row) {
         // TODO: costruisce un'Aula dalla riga e usa inserisci(...)

@@ -1,36 +1,64 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file Aula.java
+ * @brief Un'aula.
+ *
+ * Il file contiene la classe che rappresenta una singola aula, questa classe
+ * è pensata per essere una foglia della struttura ad albero edificio/piano/aula.
+ *
+ * 
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
-/**
- *
- * @author Antonio
- */
+
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 /**
- * context Aula inv: capienza > 0
- * Il codice è unico e non modificabile.
- * edificio e piano duplicano l'informazione della struttura ad albero:
- * vanno tenuti coerenti.
+ * @brief Una singola aula
+ * 
+ * Le aule sono caratterizzate da un codice univoco e non modificabile, hanno
+ * un nome, un edificio, un piano e una capienza.
+ * 
+ * @invariant capienza > 0
+ * 
+ * @note Il codice non può essere modificato.
+ * Due aule sono uguali se i codici sono uguali.
+ * 
+ * @see Scrivibile
+ * @see NodoAlberoAule
+ * 
  */
 public class Aula implements Scrivibile, NodoAlberoAule {
 
-    private final String codice; // readOnly, unique
+    /** Codice univoco e non modificabile (sola lettura)*/
+    private final String codice; 
+    
+    /** Nome rappresentativo dell'aula */
     private String nome;
+    
+    /** Nome dell'edificio dove si trova l'aula */
     private String edificio;
+    
+    /** Numero di piano in cui si trova l'aula */
     private int piano;
+    
+    /** Numero di posti disponibili, questo numero deve essere sempre >0 */
     private int capienza;
 
-    // costruttore
-    public Aula(String codice, String nome, String edificio,
-                int piano, int capienza) {
+    /**
+     * @brief Costruisce una nuova aula.
+     *
+     * @param[in] codice   Codice univoco e non modificabile (sola lettura)
+     * @param[in] nome     Nome rappresentativo dell'aula
+     * @param[in] edificio Nome dell'edificio dove si trova l'aula
+     * @param[in] piano    Numero di piano in cui si trova l'aula
+     * @param[in] capienza Numero di posti disponibili, deve essere sempre >0
+     *
+     * @throws IllegalArgumentException se @p capienza minore di 0
+     */
+    public Aula(String codice, String nome, String edificio,int piano, int capienza) {
         // TODO: verificare l'invariante capienza > 0
         this.codice = codice;
         this.nome = nome;
@@ -40,81 +68,172 @@ public class Aula implements Scrivibile, NodoAlberoAule {
     }
 
     // metodi getter
+    
+    /**
+     * @brief Restituisce il codice univoco dell'aula.
+     * @return il codice dell'aula
+     */
     public String getCodice() {
         // TODO
         return null;
     }
 
+    /**
+     * @brief Restituisce il nome dell'aula.
+     * @return il nome dell'aula
+     */
     public String getNome() {
         // TODO
         return null;
     }
-
+    
+    /**
+     * @brief Restituisce l'edificio in cui si trova l'aula.
+     * @return il nome dell'edificio
+     */
     public String getEdificio() {
         // TODO
         return null;
     }
-
+    
+    
+    /**
+     * @brief Restituisce il numero di piano in cui si trova l'aula.
+     * @return il numero del piano
+     */
     public int getPiano() {
         // TODO
         return 0;
     }
-
+    
+    
+    /**
+     * @brief Restituisce la capienza dell'aula.
+     * @return il numero di posti, sempre maggiore di zero
+     */
     public int getCapienza() {
         // TODO
         return 0;
     }
 
-    // metodi setter (codice non modificabile) - visibilità di package
+    // metodi setter (codice non modificabile)
+    /**
+     * @brief Modifica il nome dell'aula.
+     * @param[in] nome nuovo nome dell'aula
+     */
     void setNome(String nome) {
         // TODO
     }
 
+    /**
+     * @brief Modifica l'edificio dell'aula.
+     *
+     * @param[in] edificio nuovo edificio
+     * @warning Cambiare edificio significa spostare quest'aula nell'albero delle aule. 
+     * Questo è quello si cui si preoccupa @see IntGestoreAule 
+     */
     void setEdificio(String edificio) {
         // TODO
     }
 
+    /**
+     * @brief Modifica il piano dell'aula.
+     *
+     * @param[in] piano nuovo piano
+     * @warning Cambiare piano significa spostare quest'aula nell'albero delle aule. 
+     * Questo è quello si cui si preoccupa @see IntGestoreAule
+     */
     void setPiano(int piano) {
         // TODO
     }
 
+    /**
+     * @brief Modifica la capienza dell'aula.
+     *
+     * @param capienza nuova capienza, deve essere maggiore di zero
+     * @throws IllegalArgumentException se @p capienza maggiore di 0(verifica dell'invariante ancora da implementare)
+     */
     void setCapienza(int capienza) {
         // TODO: rispettare capienza > 0
     }
 
-    // metodi Scrivibile
+    /**
+     * @brief Restituisce l'intestazione del file di persistenza.
+     * @return la (prima) riga di intestazione con i nomi dei campi
+     * @see Scrivibile#getIntestazione()
+     */
     @Override
     public String getIntestazione() {
         // TODO
         return null;
     }
 
+    /**
+     * @copydoc Scrivibile::toRow()
+     * 
+     * 
+     * La descrizione deve essere compatibile con CSV e separa i campi con il carattere ;
+     * I campi sono nell'ordine: codice, nome, edificio, piano, capienz
+     * 
+     *
+     */
     @Override
     public String toRow() {
         // TODO
         return null;
     }
 
-    // metodi NodoAlberoAule
+    /**
+     * @copydoc NodoAlberoAule::getEtichetta()
+     * 
+     * L'etichetta deve mostrare il nome dell'aula e il suo codice
+     * 
+     * @return il nome dell'aula
+     */
     @Override
     public String getEtichetta() {
         // TODO
         return null;
     }
 
+    /**
+     * @brief Restituisce i figli del nodo.
+     *
+     * Essedo le aule foglie dell'albero, la lista restituita è sempre vuota.
+     *
+     * @return una lista vuota
+     * @see NodoAlberoAule#getFigli()
+     */
     @Override
     public List<NodoAlberoAule> getFigli() {
         // le aule sono foglie: lista sempre vuota
         return Collections.emptyList();
     }
 
-    // equals/hashCode basati sul codice
+    /**
+     * @brief Confronta questa aula con un altro oggetto.
+     *
+     * Due aule sono uguali se hanno lo stesso codice.
+     *
+     * @param[in] obj oggetto da confrontare
+     * @return @c true se @p obj è un'aula con lo stesso codice,
+     *         @c false altrimenti
+     * @see #hashCode()
+     */
     @Override
     public boolean equals(Object obj) {
         // TODO
         return super.equals(obj);
     }
 
+    /**
+     * @brief Calcola l'hash dell'aula.
+     *
+     * Due aule generano lo stesso hashCode se hanno lo stesso codice
+     *
+     * @return il valore hash dell'aula
+     * @see #equals(Object)
+     */
     @Override
     public int hashCode() {
         // TODO
