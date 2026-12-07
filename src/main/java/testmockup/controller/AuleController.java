@@ -32,7 +32,8 @@ import javafx.scene.layout.VBox;
 public class AuleController implements Initializable {
     private boolean modalitaModifica;
     private ToolBarController toolBarController;
-
+    private GestoreApplicazione gestoreApplicazione;   
+    
     @FXML
     private Button aggiungiButton;
     @FXML
@@ -100,6 +101,10 @@ public class AuleController implements Initializable {
      */
     public void setToolBarController(ToolBarController toolBarController){
         this.toolBarController=toolBarController;
+    }
+    
+    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
+        this.gestoreApplicazione=gestoreApplicazione;
     }
     
     

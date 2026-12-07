@@ -22,6 +22,8 @@ import javafx.scene.layout.VBox;
 public class PrenotazioniController implements Initializable {
 
     private boolean modalitaModifica;
+    private GestoreApplicazione gestoreApplicazione;
+    private ToolBarController toolBarController;
     
     @FXML
     private Button aggiungiButton;
@@ -93,6 +95,16 @@ public class PrenotazioniController implements Initializable {
     private TextField searchbar;
     @FXML
     private TilePane tilePrenotazioni;
+    
+    
+    
+    public void setToolBarController(ToolBarController toolBarController){
+        this.toolBarController=toolBarController;
+    }
+    
+    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
+        this.gestoreApplicazione=gestoreApplicazione;
+    }
 
    /**
     * @brief Inizializza il controller della gestione delle prenotazioni.

@@ -24,6 +24,8 @@ import javafx.scene.layout.BorderPane;
  */
 public class ToolBarController implements Initializable {
 
+    private GestoreApplicazione gestoreApplicazione;
+    
     @FXML
     private BorderPane mainBorderPane;
     @FXML
@@ -112,7 +114,7 @@ public class ToolBarController implements Initializable {
     }
     
     
-    /**
+    /** DA MODIFICARE, ANCHE PRENOTAZIONI PRENDE IL CONTROLLER DI TOOLBAR E TUTTI PRENDONO RIFERIMENTO AL GESTORE
     * @brief Carica una vista FXML e la inserisce nel centro del contenitore.
     * 
     * Il metodo recupera una risorsa FXML, ne carica la vista e il controller associato.
@@ -160,11 +162,25 @@ public class ToolBarController implements Initializable {
 
             Object controller = loader.getController();
             if (controller instanceof MenuController) {
+                
                 ((MenuController) controller).setToolBarController(this);
+                
             } else if (controller instanceof AuleController){
-                ((AuleController) controller).setToolBarController(this);
+                
+                AuleController c = (AuleController) controller;
+                c.setToolBarController(this);
+                c.setGestoreApplicazione(gestoreApplicazione);
+                
             } else if (controller instanceof DocentiController){
-                ((DocentiController) controller).setToolBarController(this);
+                
+                DocentiController c = (DocentiController) controller;
+                c.setToolBarController(this);
+                c.setGestoreApplicazione(gestoreApplicazione);
+                
+            } else if (controller instanceof PrenotazioniController) {
+                PrenotazioniController c = (PrenotazioniController) controller;
+                c.setToolBarController(this);
+                c.setGestoreApplicazione(gestoreApplicazione);
             }
 
             mainBorderPane.setCenter(vista);
@@ -222,5 +238,10 @@ public class ToolBarController implements Initializable {
     @FXML
     public void apriAule(ActionEvent event) {
         caricaVista("Aule.fxml");
+    }
+    
+    
+    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
+        this.gestoreApplicazione=gestoreApplicazione;
     }
 }
