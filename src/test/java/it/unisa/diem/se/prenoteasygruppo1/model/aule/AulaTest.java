@@ -1,248 +1,247 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file AulaTest.java
+ * @brief Il file contiene la classe che testa che testa la classe Aula.
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
-import java.util.List;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- *
- * @author Antonio
+ * @brief Test della classe Aula
+ * 
+ * @see Aula
+ * @see Scrivibile
+ * @see NodoAlberoAule
+ * 
  */
+
 public class AulaTest {
     
+    private Aula aula;
+    private String CODICE = "AB12345CD";
+    private String NOME = "De Candia";
+    private String EDIFICIO = "E1";
+    private int PIANO = 0;
+    private int CAPIENZA = 100;
+
     public AulaTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
     }
     
     @BeforeEach
     public void setUp() {
+        aula = new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA);
     }
     
     @AfterEach
     public void tearDown() {
+        aula = null;
     }
 
     /**
-     * Test of getCodice method, of class Aula.
+     * @test
+     * @brief Metodo che testa il costruttore con parametro capienza non valid
+     * 
+     * ID: TC-AUL-01.1
+     * Test item: Aula(String , String nome, String edificio,int piano, int capienza),
+     * Input: new Aula(CODICE, NOME, EDIFICIO, PIANO, -1)
+     * Oracolo: viene lanciata una IllegalArgumentException
+     */
+
+    @Test
+    public void testCostruttoreCapienzaNegativa(){
+        assertThrows(IllegalArgumentException.class, () -> new Aula(CODICE, NOME, EDIFICIO, PIANO, -1));
+    }
+
+    /**
+     * @test
+     * @brief Metodo che testa il costruttore e i getter
+     * 
+     * ID: TC-AUL-01.2
+     * Test item: Aula(String , String nome, String edificio,int piano, int capienza),
+     *            getCodice(), getNome(), getEdificio(), getPiano(), getCapienza().
+     * Input: new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA),
+     *        aula.getCodice()),
+     *        aula.getNome()),
+     *        aula.getEdificio()),
+     *        aula.getPiano()),
+     *        aula.getCapienza()).
+     * Oracolo: CODICE == aula.getCodice()),
+                NOME == aula.getNome()),
+                EDIFICIO == aula.getEdificio()),
+                PIANO == aula.getPiano()),
+                CAPIENZA == aula.getCapienza()).
+     * 
      */
     @Test
-    public void testGetCodice() {
-        System.out.println("getCodice");
-        Aula instance = null;
-        String expResult = "";
-        String result = instance.getCodice();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    void testCostruttoreEGetter() {
+        assertEquals(CODICE, aula.getCodice());
+        assertEquals(NOME, aula.getNome());
+        assertEquals(EDIFICIO, aula.getEdificio());
+        assertEquals(PIANO, aula.getPiano());
+        assertEquals(CAPIENZA, aula.getCapienza());
     }
 
     /**
-     * Test of getNome method, of class Aula.
+     * @test
+     * @brief Metodo che testa il costruttore, i setter e i getter
+     * 
+     * ID: TC-AUL-02.1
+     * Test item: Aula(String , String nome, String edificio,int piano, int capienza),
+     *            setNome(String), setEdificio(String), setPiano(int), setCapienza(int),
+     *            getCodice(), getNome(), getEdificio(), getPiano(), getCapienza().
+     * Input: new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA), 
+     *        setNome("Nuovo Nome"), 
+     *        getNome(),
+     *        setEdificio("Nuovo Edificio"), 
+     *        getEdificio(),
+     *        setPiano("-1"),   
+     *        getPiano(), 
+     *        setCapienza("10000").
+     *        getCapienza().
+     * Oracolo: "Nuovo Nome" == aula.getNome(),
+     *          "Nuovo Edificio" == aula.getEdificio(),
+     *          -1, aula.getPiano(),
+     *          10000, aula.getCapienza()
      */
     @Test
-    public void testGetNome() {
-        System.out.println("getNome");
-        Aula instance = null;
-        String expResult = "";
-        String result = instance.getNome();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testCostruttoreSetterEGetter() {
+
+        aula.setNome("Nuovo Nome");
+        assertEquals("Nuovo Nome", aula.getNome());
+
+        aula.setEdificio("Nuovo Edificio");
+        assertEquals("Nuovo Edificio", aula.getEdificio());
+
+        aula.setPiano(-1);
+        assertEquals(-1, aula.getPiano());
+
+        aula.setCapienza(10000);
+        assertEquals(10000, aula.getCapienza());
     }
 
     /**
-     * Test of getEdificio method, of class Aula.
+     * @test
+     * @brief Metodo che testa il setter di capienza con parametro capienza non valid
+     * 
+     * ID: TC-AUL-02.2
+     * Test item: aula.setCapienza(-1).
+     * Input:   new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA), 
+     *          aula.setCapienza(-1).
+     * Oracolo: viene lanciata una IllegalArgumentException.
+     * 
      */
     @Test
-    public void testGetEdificio() {
-        System.out.println("getEdificio");
-        Aula instance = null;
-        String expResult = "";
-        String result = instance.getEdificio();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testSetterCapienzaNegativa(){
+        assertThrows(IllegalAccessError.class, () -> aula.setCapienza(-1));
     }
 
     /**
-     * Test of getPiano method, of class Aula.
-     */
-    @Test
-    public void testGetPiano() {
-        System.out.println("getPiano");
-        Aula instance = null;
-        int expResult = 0;
-        int result = instance.getPiano();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getCapienza method, of class Aula.
-     */
-    @Test
-    public void testGetCapienza() {
-        System.out.println("getCapienza");
-        Aula instance = null;
-        int expResult = 0;
-        int result = instance.getCapienza();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setNome method, of class Aula.
-     */
-    @Test
-    public void testSetNome() {
-        System.out.println("setNome");
-        String nome = "";
-        Aula instance = null;
-        instance.setNome(nome);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setEdificio method, of class Aula.
-     */
-    @Test
-    public void testSetEdificio() {
-        System.out.println("setEdificio");
-        String edificio = "";
-        Aula instance = null;
-        instance.setEdificio(edificio);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setPiano method, of class Aula.
-     */
-    @Test
-    public void testSetPiano() {
-        System.out.println("setPiano");
-        int piano = 0;
-        Aula instance = null;
-        instance.setPiano(piano);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setCapienza method, of class Aula.
-     */
-    @Test
-    public void testSetCapienza() {
-        System.out.println("setCapienza");
-        int capienza = 0;
-        Aula instance = null;
-        instance.setCapienza(capienza);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getIntestazione method, of class Aula.
+     * @test
+     * @brief Metodo che testa getIntestazione()
+     * 
+     * ID: TC-AUL-03.1
+     * Test item: aula.getIntestazione().
+     * Input:   new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA), 
+     *          aula.getIntestazione().
+     * Oracolo: "CODICE;NOME;EDIFICIO;PIANO;CAPIENZA" == aula.getIntestazione()
      */
     @Test
     public void testGetIntestazione() {
-        System.out.println("getIntestazione");
-        Aula instance = null;
-        String expResult = "";
-        String result = instance.getIntestazione();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        assertEquals("CODICE;NOME;EDIFICIO;PIANO;CAPIENZA", aula.getIntestazione());
     }
 
+    
     /**
-     * Test of toRow method, of class Aula.
+     * @test
+     * @brief Metodo che testa toRow()
+     * 
+     * ID: TC-AUL-03.2
+     * Test item: aula.toRow()
+     * Input:   new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA), 
+     *          aula.toRow()
+     * Oracolo: CODICE+";"+NOME+";"+EDIFICIO+";"+PIANO+";"+CAPIENZA == aula.toRow()
      */
     @Test
     public void testToRow() {
-        System.out.println("toRow");
-        Aula instance = null;
-        String expResult = "";
-        String result = instance.toRow();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        assertEquals(CODICE+";"+NOME+";"+EDIFICIO+";"+PIANO+";"+CAPIENZA, aula.toRow());
     }
 
     /**
-     * Test of getEtichetta method, of class Aula.
+     * @test
+     * @brief Metodo che testa getEtichetta().
+     * 
+     * ID: TC-AUL-04
+     * Test item: getEtichetta()
+     * Input:   new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA), 
+     *          getEtichetta()
+     * Oracolo: NOME+" - "+CODICE == aula.getEtichetta()
      */
     @Test
     public void testGetEtichetta() {
-        System.out.println("getEtichetta");
-        Aula instance = null;
-        String expResult = "";
-        String result = instance.getEtichetta();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        assertEquals(NOME+" - "+CODICE, aula.getEtichetta());
     }
 
     /**
-     * Test of getFigli method, of class Aula.
+     * @test
+     * @brief Metodo che testa getFigli().
+     * 
+     * ID: TC-AUL-05
+     * Test item:   new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA), 
+     *              getFigli().
+     * Input: getFigli().
+     * Oracolo: aula.getFigli().isEmpty() == true.
      */
     @Test
     public void testGetFigli() {
-        System.out.println("getFigli");
-        Aula instance = null;
-        List<NodoAlberoAule> expResult = null;
-        List<NodoAlberoAule> result = instance.getFigli();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        assertTrue(aula.getFigli().isEmpty());
     }
 
     /**
-     * Test of equals method, of class Aula.
+     * @test
+     * @brief Metodo che testa equals().
+     * 
+     * ID: TC-AUL-06
+     * Test item: equals()
+     * Input: aula.equals(null), 
+     *        aula.equals(new Aula("diverso", "diverso", "diverso", "0", "0")), 
+     *        aula.equals(aula),
+     *        aula.equals(new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA)).
+     * Oracolo: false == aula.equals(null)
+                false == aula.equals(new Aula("diverso", "diverso", "diverso", 0, 0))
+                true == aula.equals(aula)
+                true == aula.equals(new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA))
      */
     @Test
     public void testEquals() {
-        System.out.println("equals");
-        Object obj = null;
-        Aula instance = null;
-        boolean expResult = false;
-        boolean result = instance.equals(obj);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        assertFalse(aula.equals(null));
+        assertFalse(aula.equals(new Aula("diverso", "diverso", "diverso", 0, 0)));
+        assertTrue(aula.equals(aula));
+        assertTrue(aula.equals(new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA)));
     }
 
     /**
-     * Test of hashCode method, of class Aula.
+     * @test
+     * @brief Metodo che testa hashCode().
+     * 
+     * ID: TC-AUL-07
+     * Test item: hashCode().
+     * Input: aula.hashCode(),
+     *        CODICE.hashCode(),
+     *        aula.hashCode(),
+     *        aula.getCodice().hashCode().
+     * Oracolo: aula.hashCode()==CODICE.hashCode()
+     *          aula.hashCode()==aula.getCodice().hashCode()
      */
     @Test
     public void testHashCode() {
-        System.out.println("hashCode");
-        Aula instance = null;
-        int expResult = 0;
-        int result = instance.hashCode();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        assertEquals(aula.hashCode(), CODICE.hashCode());
+        assertEquals(aula.hashCode(), aula.getCodice().hashCode());
     }
-    
+   
 }
