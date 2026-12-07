@@ -30,22 +30,14 @@ public class DocenteTest {
     public DocenteTest() {
     }
     
-    @BeforeAll
-    public static void setUpClass() {
-    }
     
-    @AfterAll
-    public static void tearDownClass() {
-    }
     
     @BeforeEach
     public void setUp() {
         docente= new Docente(NOME,COGNOME,EMAIL);
     }
     
-    @AfterEach
-    public void tearDown() {
-    }
+    
     
     /**
      * @test
@@ -163,7 +155,7 @@ public class DocenteTest {
      */
     @Test
     void testEquals2() { 
-        assertFalse(docente.equals(docente));        
+        assertTrue(docente.equals(docente));        
     }
     
     /**

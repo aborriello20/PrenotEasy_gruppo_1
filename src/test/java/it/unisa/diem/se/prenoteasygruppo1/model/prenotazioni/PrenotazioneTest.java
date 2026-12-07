@@ -1,7 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/** @file PrenotazioneTest.java
+ *  @brief Il file che contiene la classe che testa Prenotazione
+ *
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 
@@ -16,246 +15,291 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
+/***
+ * @brief la classe che testa Prenotazione
  *
- * @author Antonio
  */
 public class PrenotazioneTest {
     
+    /**oggetto Prenotazione*/
+    private Prenotazione prenotazione;
+    /**docente di default*/
+    private Docente DOCENTE;
+    /**aula di default*/
+    private Aula AULA;
+    /**tipo attività di default*/
+    private TipoAttivita TIPO;
+    /**nome attività di default*/
+    private final String NOME_ATTIVITA = "GAL";
+    /**data di default*/
+    private final LocalDate DATA = LocalDate.of(2026, 1, 9);
+    /**ora di inizio di default*/
+    private final LocalTime ORA_INIZIO = LocalTime.of(10, 30);
+    /**ora di fine di default*/
+    private final LocalTime ORA_FINE = LocalTime.of(12, 30);
+
     public PrenotazioneTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
     }
     
     @BeforeEach
     public void setUp() {
+        DOCENTE = new Docente("Giorgio", "Van Ni", "g.vanni@unisa.it");
+        AULA = new Aula("123", "aula cues", "E",0, 100);
+        TIPO = TipoAttivita.values()[0];
+        prenotazione = new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE);
     }
     
-    @AfterEach
-    public void tearDown() {
+    /**
+     * @test
+     * @brief Metodo che testa il costruttore e i getter
+     *
+     * ID: TC-PRE-01
+     * Test item: Prenotazione(Docente, Aula, TipoAttivita, String, LocalDate, LocalTime, LocalTime),
+     *            getDocente(), getAula(), getTipoAttivita(), getNomeAttivita(), getData(),
+     *            getOraInizio(), getOraFine()
+     * Input: new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE)
+     * Oracolo: i campi della prenotazione sono inizializzati correttamente
+     *
+     */
+    @Test
+    void testCostruttoreEGetter() {
+        assertEquals(DOCENTE, prenotazione.getDocente());
+        assertEquals(AULA, prenotazione.getAula());
+        assertEquals(TIPO, prenotazione.getTipoAttivita());
+        assertEquals(NOME_ATTIVITA, prenotazione.getNomeAttivita());
+        assertEquals(DATA, prenotazione.getData());
+        assertEquals(ORA_INIZIO, prenotazione.getOraInizio());
+        assertEquals(ORA_FINE, prenotazione.getOraFine());
     }
 
     /**
-     * Test of getDocente method, of class Prenotazione.
+     * @test
+     * @brief Metodo che testa il costruttore con ora di inizio successiva all'ora di fine
+     *
+     * ID: TC-PRE-02
+     * Test item: Prenotazione(Docente, Aula, TipoAttivita, String, LocalDate, LocalTime, LocalTime)
+     * Input: new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_FINE, ORA_INIZIO)
+     * Oracolo: viene lanciata una IllegalArgumentException
+     *
      */
     @Test
-    public void testGetDocente() {
-        System.out.println("getDocente");
-        Prenotazione instance = null;
-        Docente expResult = null;
-        Docente result = instance.getDocente();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    void testCostruttoreOrariInvertiti() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_FINE, ORA_INIZIO));
     }
 
     /**
-     * Test of getAula method, of class Prenotazione.
+     * @test
+     * @brief Metodo che testa il costruttore con ora di inizio uguale all'ora di fine (caso limite)
+     *
+     * ID: TC-PRE-03
+     * Test item: Prenotazione(Docente, Aula, TipoAttivita, String, LocalDate, LocalTime, LocalTime)
+     * Input: new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_INIZIO)
+     * Oracolo: viene lanciata una IllegalArgumentException (precedenza stretta)
+     *
      */
     @Test
-    public void testGetAula() {
-        System.out.println("getAula");
-        Prenotazione instance = null;
-        Aula expResult = null;
-        Aula result = instance.getAula();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    void testCostruttoreOrariUguali() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_INIZIO));
     }
 
     /**
-     * Test of getTipoAttivita method, of class Prenotazione.
+     * @test
+     * @brief Metodo che testa setter e il getter del docente
+     *
+     * ID: TC-PRE-04
+     * Test item: Prenotazione(...), getDocente(), setDocente(Docente)
+     * Input: new Prenotazione(...)
+     *      setDocente(nuovo)
+     * Oracolo: il campo docente della prenotazione è modificato correttamente
+     *
      */
     @Test
-    public void testGetTipoAttivita() {
-        System.out.println("getTipoAttivita");
-        Prenotazione instance = null;
-        TipoAttivita expResult = null;
-        TipoAttivita result = instance.getTipoAttivita();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    void testSetDocente() {
+        Docente nuovo = new Docente("Carletto", "Sandrini", "c.sandrini@unisa.it");
+        prenotazione.setDocente(nuovo);
+        assertEquals(nuovo, prenotazione.getDocente());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa setter e il getter dell'aula
+     *
+     * ID: TC-PRE-05
+     * Test item: Prenotazione(...), getAula(), setAula(Aula)
+     * Input: new Prenotazione(...)
+     *      setAula(nuova)
+     * Oracolo: il campo aula della prenotazione è modificato correttamente
+     *
+     */
+    @Test
+    void testSetAula() {
+        Aula nuova = new Aula("456", "aula nuova", "F", 1, 50);
+        prenotazione.setAula(nuova);
+        assertEquals(nuova, prenotazione.getAula());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa setter e il getter del tipo di attività
+     *
+     * ID: TC-PRE-06
+     * Test item: Prenotazione(...), getTipoAttivita(), setTipoAttivita(TipoAttivita)
+     * Input: new Prenotazione(...)
+     *      setTipoAttivita(nuovo)
+     * Oracolo: il campo tipoAttivita della prenotazione è modificato correttamente
+     *
+     */
+    @Test
+    void testSetTipoAttivita() {
+        TipoAttivita[] valori = TipoAttivita.values();
+        TipoAttivita nuovo = valori[valori.length - 1];
+        prenotazione.setTipoAttivita(nuovo);
+        assertEquals(nuovo, prenotazione.getTipoAttivita());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa setter e il getter del nome dell'attività
+     *
+     * ID: TC-PRE-07
+     * Test item: Prenotazione(...), getNomeAttivita(), setNomeAttivita(String)
+     * Input: new Prenotazione(...)
+     *      setNomeAttivita(nuovo)
+     * Oracolo: il campo nomeAttivita della prenotazione è modificato correttamente
+     *
+     */
+    @Test
+    void testSetNomeAttivita() {
+        String nuovo = "TISC";
+        prenotazione.setNomeAttivita(nuovo);
+        assertEquals(nuovo, prenotazione.getNomeAttivita());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa setter e il getter della data
+     *
+     * ID: TC-PRE-08
+     * Test item: Prenotazione(...), getData(), setData(LocalDate)
+     * Input: new Prenotazione(...)
+     *      setData(nuova)
+     * Oracolo: il campo data della prenotazione è modificato correttamente
+     *
+     */
+    @Test
+    void testSetData() {
+        LocalDate nuova = LocalDate.of(2026, 2, 20);
+        prenotazione.setData(nuova);
+        assertEquals(nuova, prenotazione.getData());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa setter e il getter dell'ora di inizio con valore valido
+     *
+     * ID: TC-PRE-09
+     * Test item: Prenotazione(...), getOraInizio(), setOraInizio(LocalTime)
+     * Input: new Prenotazione(...)
+     *      setOraInizio(nuova) con nuova precedente a ORA_FINE
+     * Oracolo: il campo oraInizio della prenotazione è modificato correttamente
+     *
+     */
+    @Test
+    void testSetOraInizio() {
+        LocalTime nuova = LocalTime.of(8, 0);
+        prenotazione.setOraInizio(nuova);
+        assertEquals(nuova, prenotazione.getOraInizio());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa il setter dell'ora di inizio con valore non precedente all'ora di fine
+     *
+     * ID: TC-PRE-10
+     * Test item: Prenotazione(...), setOraInizio(LocalTime)
+     * Input: new Prenotazione(...)
+     *      setOraInizio(ORA_FINE)
+     * Oracolo: viene lanciata una IllegalArgumentException e oraInizio resta invariata
+     *
+     */
+    @Test
+    void testSetOraInizioNonValida() {
+        assertThrows(IllegalArgumentException.class, () -> prenotazione.setOraInizio(ORA_FINE));
+        assertEquals(ORA_INIZIO, prenotazione.getOraInizio());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa setter e il getter dell'ora di fine con valore valido
+     *
+     * ID: TC-PRE-11
+     * Test item: Prenotazione(...), getOraFine(), setOraFine(LocalTime)
+     * Input: new Prenotazione(...)
+     *      setOraFine(nuova) con nuova successiva a ORA_INIZIO
+     * Oracolo: il campo oraFine della prenotazione è modificato correttamente
+     *
+     */
+    @Test
+    void testSetOraFine() {
+        LocalTime nuova = LocalTime.of(13, 0);
+        prenotazione.setOraFine(nuova);
+        assertEquals(nuova, prenotazione.getOraFine());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa il setter dell'ora di fine con valore non successivo all'ora di inizio
+     *
+     * ID: TC-PRE-12
+     * Test item: Prenotazione(...), setOraFine(LocalTime)
+     * Input: new Prenotazione(...)
+     *      setOraFine(ORA_INIZIO)
+     * Oracolo: viene lanciata una IllegalArgumentException e oraFine resta invariata
+     *
+     */
+    @Test
+    void testSetOraFineNonValida() {
+        assertThrows(IllegalArgumentException.class, () -> prenotazione.setOraFine(ORA_INIZIO));
+        assertEquals(ORA_FINE, prenotazione.getOraFine());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa il formato dell'intestazione
+     *
+     * ID: TC-PRE-13
+     * Test item: Prenotazione(...), getIntestazione()
+     * Input: new Prenotazione(...)
+     *      getIntestazione()
+     * Oracolo: Il metodo restituisce una stringa rappresentativa dei nomi dei campi delle prenotazioni
+     *
+     */
+    @Test
+    void testGetIntestazione() {
+        assertEquals("DOCENTE;AULA;TIPOATTIVITA;NOMEATTIVITA;DATA;ORAINIZIO;ORAFINE",
+                     prenotazione.getIntestazione());
+    }
+    
+    /**
+     * @test
+     * @brief Metodo che testa il formato di una riga per il salvataggio di una prenotazione
+     *
+     * ID: TC-PRE-14
+     * Test item: Prenotazione(...), toRow()
+     * Input: new Prenotazione(...)
+     *      toRow()
+     * Oracolo: Il metodo restituisce una stringa con email del docente, codice dell'aula
+     *          e gli altri campi separati da ';'
+     *
+     */
+    @Test
+    void testToRow() {
+        String atteso = DOCENTE.getEmail() + ";" + AULA.getCodice() + ";" + TIPO + ";"
+                      + NOME_ATTIVITA + ";" + DATA + ";" + ORA_INIZIO + ";" + ORA_FINE;
+        assertEquals(atteso, prenotazione.toRow());
     }
 
-    /**
-     * Test of getNomeAttivita method, of class Prenotazione.
-     */
-    @Test
-    public void testGetNomeAttivita() {
-        System.out.println("getNomeAttivita");
-        Prenotazione instance = null;
-        String expResult = "";
-        String result = instance.getNomeAttivita();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getData method, of class Prenotazione.
-     */
-    @Test
-    public void testGetData() {
-        System.out.println("getData");
-        Prenotazione instance = null;
-        LocalDate expResult = null;
-        LocalDate result = instance.getData();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getOraInizio method, of class Prenotazione.
-     */
-    @Test
-    public void testGetOraInizio() {
-        System.out.println("getOraInizio");
-        Prenotazione instance = null;
-        LocalTime expResult = null;
-        LocalTime result = instance.getOraInizio();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getOraFine method, of class Prenotazione.
-     */
-    @Test
-    public void testGetOraFine() {
-        System.out.println("getOraFine");
-        Prenotazione instance = null;
-        LocalTime expResult = null;
-        LocalTime result = instance.getOraFine();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setDocente method, of class Prenotazione.
-     */
-    @Test
-    public void testSetDocente() {
-        System.out.println("setDocente");
-        Docente docente = null;
-        Prenotazione instance = null;
-        instance.setDocente(docente);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setAula method, of class Prenotazione.
-     */
-    @Test
-    public void testSetAula() {
-        System.out.println("setAula");
-        Aula aula = null;
-        Prenotazione instance = null;
-        instance.setAula(aula);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setTipoAttivita method, of class Prenotazione.
-     */
-    @Test
-    public void testSetTipoAttivita() {
-        System.out.println("setTipoAttivita");
-        TipoAttivita tipoAttivita = null;
-        Prenotazione instance = null;
-        instance.setTipoAttivita(tipoAttivita);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setNomeAttivita method, of class Prenotazione.
-     */
-    @Test
-    public void testSetNomeAttivita() {
-        System.out.println("setNomeAttivita");
-        String nomeAttivita = "";
-        Prenotazione instance = null;
-        instance.setNomeAttivita(nomeAttivita);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setData method, of class Prenotazione.
-     */
-    @Test
-    public void testSetData() {
-        System.out.println("setData");
-        LocalDate data = null;
-        Prenotazione instance = null;
-        instance.setData(data);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setOraInizio method, of class Prenotazione.
-     */
-    @Test
-    public void testSetOraInizio() {
-        System.out.println("setOraInizio");
-        LocalTime oraInizio = null;
-        Prenotazione instance = null;
-        instance.setOraInizio(oraInizio);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of setOraFine method, of class Prenotazione.
-     */
-    @Test
-    public void testSetOraFine() {
-        System.out.println("setOraFine");
-        LocalTime oraFine = null;
-        Prenotazione instance = null;
-        instance.setOraFine(oraFine);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getIntestazione method, of class Prenotazione.
-     */
-    @Test
-    public void testGetIntestazione() {
-        System.out.println("getIntestazione");
-        Prenotazione instance = null;
-        String expResult = "";
-        String result = instance.getIntestazione();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of toRow method, of class Prenotazione.
-     */
-    @Test
-    public void testToRow() {
-        System.out.println("toRow");
-        Prenotazione instance = null;
-        String expResult = "";
-        String result = instance.toRow();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
     
 }
