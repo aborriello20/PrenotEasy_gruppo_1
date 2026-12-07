@@ -5,8 +5,14 @@
  */
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.NodoAlberoAule;
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Piano;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -51,7 +57,7 @@ public class AuleController implements Initializable {
     @FXML
     private Button confermaButton;
     @FXML
-    private TreeView<String> treeEdifici;  //String per il test. Non so se saranno String alla fine.
+    private TreeView<NodoAlberoAule> treeEdifici;  //String per il test. Non so se saranno String alla fine.
     @FXML
     private VBox codiceUnivocoBox;
     @FXML
@@ -94,6 +100,7 @@ public class AuleController implements Initializable {
     
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
+        aggiornaAlbero();
     }
     
     
@@ -162,8 +169,6 @@ public class AuleController implements Initializable {
         pannelloLaterale.setVisible(false);
         
         modalitaModifica=false;
-        
-        popolaAlberoTest();
         
         initCards();
     }    
@@ -361,48 +366,33 @@ public class AuleController implements Initializable {
     @FXML
     private void capienzaRadioButtonPressed(ActionEvent event) {
     }
+    
+    
+    private void aggiornaAlbero() {
+
+        TreeItem<NodoAlberoAule> root = new TreeItem<>();
+
+        List<Edificio> edifici = gestoreApplicazione.getGestoreAule().getEdifici();
+
+        for(Edificio e : edifici) {
+            TreeItem<NodoAlberoAule> edificio = new TreeItem<>(e);
+        
+            for(Piano p : e.getPiani()) {
+                TreeItem<NodoAlberoAule> piano = new TreeItem<>(p);
+                edificio.getChildren().add(piano);
+            }
+
+            root.getChildren().add(edificio);
+        }
+
+        treeEdifici.setRoot(root);
+        treeEdifici.setShowRoot(false);
+    
+        root.getChildren().forEach(edificio -> edificio.setExpanded(true));
+    }
 
         /*METODI TEMPORANEI DI TEST*/
     
-    
-    private void popolaAlberoTest() {        
-
-    // Nodo principale (non visibile)
-    TreeItem<String> root = new TreeItem<>("Edifici");
-
-    // Edificio A
-    TreeItem<String> edificioA = new TreeItem<>("Edificio A");
-
-    TreeItem<String> piano0A = new TreeItem<>("Piano 0");
-    TreeItem<String> piano1A = new TreeItem<>("Piano 1");
-    TreeItem<String> piano2A = new TreeItem<>("Piano 2");
-
-    edificioA.getChildren().addAll(
-        piano0A, piano1A, piano2A
-    );
-
-    // Edificio B
-    TreeItem<String> edificioB = new TreeItem<>("Edificio B");
-
-    TreeItem<String> piano0B = new TreeItem<>("Piano 0");
-    TreeItem<String> piano1B = new TreeItem<>("Piano 1");
-
-    edificioB.getChildren().addAll(
-        piano0B, piano1B
-    );
-
-    // Inserimento degli edifici nel nodo principale
-    root.getChildren().addAll(edificioA, edificioB);
-
-    // Assegnazione al TreeView
-    treeEdifici.setRoot(root);
-
-    // Nasconde il nodo principale
-    treeEdifici.setShowRoot(false);
-
-    // Espande automaticamente gli edifici
-    root.getChildren().forEach(edificio -> edificio.setExpanded(true));
-}
 
     private void initCards(){
         for(int i=0;i<30;i++){
