@@ -12,6 +12,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
@@ -64,7 +65,12 @@ public class Aula implements Scrivibile, NodoAlberoAule {
         this.nome = nome;
         this.edificio = edificio;
         this.piano = piano;
-        this.capienza = capienza;
+        
+        if(capienza>0){
+            this.capienza = capienza;
+        } else {
+            throw new IllegalArgumentException("La capienza deve essere maggiore di 0");
+        }
     }
 
     // metodi getter
@@ -74,8 +80,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @return il codice dell'aula
      */
     public String getCodice() {
-        // TODO
-        return null;
+        return codice;
     }
 
     /**
@@ -83,8 +88,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @return il nome dell'aula
      */
     public String getNome() {
-        // TODO
-        return null;
+        return nome;
     }
     
     /**
@@ -92,8 +96,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @return il nome dell'edificio
      */
     public String getEdificio() {
-        // TODO
-        return null;
+        return edificio;
     }
     
     
@@ -102,8 +105,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @return il numero del piano
      */
     public int getPiano() {
-        // TODO
-        return 0;
+        return piano;
     }
     
     
@@ -112,8 +114,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @return il numero di posti, sempre maggiore di zero
      */
     public int getCapienza() {
-        // TODO
-        return 0;
+        return capienza;
     }
 
     // metodi setter (codice non modificabile)
@@ -122,7 +123,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @param[in] nome nuovo nome dell'aula
      */
     void setNome(String nome) {
-        // TODO
+        this.nome=nome;
     }
 
     /**
@@ -133,7 +134,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * Questo è quello si cui si preoccupa @see IntGestoreAule 
      */
     void setEdificio(String edificio) {
-        // TODO
+        this.edificio=edificio;
     }
 
     /**
@@ -144,7 +145,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * Questo è quello si cui si preoccupa @see IntGestoreAule
      */
     void setPiano(int piano) {
-        // TODO
+        this.piano=piano;
     }
 
     /**
@@ -155,6 +156,11 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      */
     void setCapienza(int capienza) {
         // TODO: rispettare capienza > 0
+        if(capienza>0){
+            this.capienza=capienza;
+        } else {
+            throw new IllegalArgumentException("La capienza deve essere maggiore di 0");
+        }
     }
 
     /**
@@ -164,8 +170,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      */
     @Override
     public String getIntestazione() {
-        // TODO
-        return null;
+        return "CODICE;NOME;EDIFICIO;PIANO;CAPIENZA";
     }
 
     /**
@@ -179,8 +184,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      */
     @Override
     public String toRow() {
-        // TODO
-        return null;
+        return codice+";"+nome+";"+edificio+";"+piano+";"+capienza;
     }
 
     /**
@@ -192,8 +196,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      */
     @Override
     public String getEtichetta() {
-        // TODO
-        return null;
+        return nome + " - "+codice;
     }
 
     /**
@@ -206,8 +209,8 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      */
     @Override
     public List<NodoAlberoAule> getFigli() {
-        // le aule sono foglie: lista sempre vuota
-        return Collections.emptyList();
+        List<NodoAlberoAule> result = new LinkedList<>();
+        return result;
     }
 
     /**
@@ -222,8 +225,14 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      */
     @Override
     public boolean equals(Object obj) {
-        // TODO
-        return super.equals(obj);
+        if(obj == null) return false;
+        if(this==obj) return true;
+        
+        if(!(obj instanceof Aula)) return false;
+        
+        Aula a = (Aula) obj;
+        
+        return (this.codice).equals(a.codice);
     }
 
     /**
@@ -236,7 +245,6 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      */
     @Override
     public int hashCode() {
-        // TODO
-        return Objects.hash(codice);
+        return codice.hashCode();
     }
 }
