@@ -47,7 +47,6 @@ public class Edificio implements NodoAlberoAule {
      * @param nome nome dell'edificio
      */
     public Edificio(String nome) {
-        // TODO
         this.nome = nome;
     }
 
@@ -57,8 +56,7 @@ public class Edificio implements NodoAlberoAule {
      * @return il nome dell'edificio
      */
     public String getNome() {
-        // TODO
-        return null;
+        return nome;
     }
 
     /**
@@ -66,8 +64,8 @@ public class Edificio implements NodoAlberoAule {
      * @return la copia della lista dei piani, vuota se l'edificio non contiene aule
      */
     public List<Piano> getPiani() {
-        // TODO
-        return null;
+        List<Piano> res = new ArrayList<>(piani);
+        return res;
     }
 
     /**
@@ -77,8 +75,12 @@ public class Edificio implements NodoAlberoAule {
      * @return il piano con il numero dato, oppure @c null se non esiste
      */
     public Piano getPiano(int numero) {
-        // TODO
-        return null;
+        Piano res=null;
+        
+        for(Piano p : piani){
+            if(p.getNumero()==numero) res = p;
+        }
+        return res;
     }
 
     /**
@@ -89,8 +91,14 @@ public class Edificio implements NodoAlberoAule {
      * @return la lista delle aule dell'edificio, vuota se non ce ne sono
      */
     public List<Aula> getAule() {
-        // TODO
-        return null;
+        List<Aula> aule = new ArrayList<>();
+        
+        for(Piano p : piani){
+            for(Aula a : p.getAule()){
+                aule.add(a);
+            } 
+        }
+        return aule;
     }
 
     /**
@@ -111,8 +119,21 @@ public class Edificio implements NodoAlberoAule {
      * @see Piano
      */
     boolean addAula(Aula aula) {
-        // TODO: trovare/creare il Piano corretto e delegare
-        return false;
+        Piano res=null;
+        
+        for(Piano p:piani){
+            if(p.getNumero()==aula.getPiano()){
+                res = p;
+                break;
+            }
+        }
+        
+        if(res==null){
+            res = new Piano(aula.getPiano());
+            piani.add(res);
+        }
+        
+        return res.addAula(aula);
     }
 
     /**
@@ -128,9 +149,9 @@ public class Edificio implements NodoAlberoAule {
      * @return @c true se l'aula è stata rimossa, @c false se non era presente
      */
     boolean removeAula(Aula aula) {
-        // TODO
         return false;
-    }
+        }
+
 
     // metodi NodoAlberoAule
     /**
