@@ -138,7 +138,7 @@ public class AulaTest {
      */
     @Test
     public void testSetterCapienzaNegativa(){
-        assertThrows(IllegalAccessError.class, () -> aula.setCapienza(-1));
+        assertThrows(IllegalArgumentException.class, () -> aula.setCapienza(-1));
     }
 
     /**
@@ -220,7 +220,7 @@ public class AulaTest {
     @Test
     public void testEquals() {
         assertFalse(aula.equals(null));
-        assertFalse(aula.equals(new Aula("diverso", "diverso", "diverso", 0, 0)));
+        assertFalse(aula.equals(new Aula("diverso", "diverso", "diverso", 0, 10)));
         assertTrue(aula.equals(aula));
         assertTrue(aula.equals(new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA)));
     }
