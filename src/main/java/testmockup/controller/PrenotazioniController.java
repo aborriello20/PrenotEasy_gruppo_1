@@ -3,15 +3,19 @@ package testmockup.controller;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
@@ -36,21 +40,7 @@ public class PrenotazioniController implements Initializable {
     @FXML
     private Button annullaButton;
     @FXML
-    private Button confermaButton;
-    @FXML
-    private Label errorLabelName;
-    @FXML
-    private Label errorLabelDocente;
-    @FXML
-    private Label errorLabelAula;
-    @FXML
-    private Label errorLabelGiorno;
-    @FXML
-    private HBox errorLabelFineRicorrenza;
-    @FXML
-    private Label errorLabelOraInizio;
-    @FXML
-    private Label errorLabelOraFine;
+    private Button confermaButton;    
     @FXML
     private TextField nomeInput;
     @FXML
@@ -59,26 +49,6 @@ public class PrenotazioniController implements Initializable {
     private TextField docenteInput;
     @FXML
     private TextField aulaInput;
-    @FXML
-    private TextField giornoInput;
-    @FXML
-    private TextField meseInput;
-    @FXML
-    private TextField annoInput;
-    @FXML
-    private TextField giornoFineInput;
-    @FXML
-    private TextField meseFineInput;
-    @FXML
-    private TextField annoFineInput;
-    @FXML
-    private TextField oraInizioInput;
-    @FXML
-    private TextField minutoInizioInput;
-    @FXML
-    private TextField oraFineInput;
-    @FXML
-    private TextField minutoFineInput;
     @FXML
     private RadioButton docenteRadioButton;
     @FXML
@@ -95,6 +65,20 @@ public class PrenotazioniController implements Initializable {
     private TextField searchbar;
     @FXML
     private TilePane tilePrenotazioni;
+    @FXML
+    private DatePicker inputData;
+    @FXML
+    private DatePicker inputFineRicorrenza;
+    @FXML
+    private Spinner<Integer> inputOraInizio;
+    @FXML
+    private Spinner<Integer> inputMinutoInizio;
+    @FXML
+    private Spinner<Integer> inputOraFine;
+    @FXML
+    private Spinner<Integer> inputMinutoFine;
+    @FXML
+    private HBox errorLabelFineRicorrenza;
     
     
     
@@ -106,11 +90,10 @@ public class PrenotazioniController implements Initializable {
         this.gestoreApplicazione=gestoreApplicazione;
     }
 
-   /**
+   /**DA MODIFICARE: AGGIUNTO METODO INITSPINNERS PER INIZIALIZZARE GLI SPINNER PER SELEZIONE ORARIO
     * @brief Inizializza il controller della gestione delle prenotazioni.
     * 
     * Il metodo viene invocato automaticamente da JavaFX dopo il caricamente del file FXML associato al controller.
-    * Inizializza le Label per la visualizzazione degli errori.
     * Associa le proprietà @c managed e @c visible della sezione di ricerca per data e la nasconde.
     * Associa le proprietà @c managed e @c visible del separatore verticale e lo nasconde. 
     * Associa le proprietà @c managed e @c visible del pannello laterale e lo nasconde. 
@@ -124,7 +107,6 @@ public class PrenotazioniController implements Initializable {
     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,   
     *   oppure @c null se non specificato.
     * 
-    * @post Le label per la visualizzaizone degli errori sono inizializzate.
     * @post Il campo per la ricerca per data è invisibile.
     * @post Il separatore verticale e il pannello laterale sono invisibili.
     * @post La barra di ricerca è resa visibile.
@@ -136,7 +118,7 @@ public class PrenotazioniController implements Initializable {
     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        initErrorLabels();
+        
         
         ricercaPerDataBox.managedProperty().bind(ricercaPerDataBox.visibleProperty());
         ricercaPerDataBox.setVisible(false);
@@ -150,9 +132,9 @@ public class PrenotazioniController implements Initializable {
         searchbar.managedProperty().bind(searchbar.visibleProperty());
         searchbar.setVisible(true);
         
-        
         modalitaModifica=false;
         
+        initSpinners();
         initCards();
     }    
 
@@ -367,26 +349,18 @@ public class PrenotazioniController implements Initializable {
     private void searchButtonPressed(ActionEvent event) {
     }
     
-   
-   /** 
-    * @brief Inizializza le etichette destinate alla visualizzazione degli errori.
-    * 
-    * Il metodo imposta inizialmente come invisibili tutte le etichette associate alla
-    *   segnalazione degli errori in input.
-    * 
-    * @post Tutte le etichette di errore risultano invisibili.
-    * 
-    * @see initialize(URL, ResourceBundle)
-    */
-    private void initErrorLabels(){
-        errorLabelName.setVisible(false);
-        errorLabelDocente.setVisible(false);
-        errorLabelAula.setVisible(false);
-        errorLabelGiorno.setVisible(false);
-        errorLabelFineRicorrenza.setVisible(false);
-        errorLabelOraInizio.setVisible(false);
-        errorLabelOraFine.setVisible(false);
+    
+    private void initSpinners(){
+        SpinnerValueFactory<Integer> valueFactoryOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        SpinnerValueFactory<Integer> valueFactoryOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        SpinnerValueFactory<Integer> valueFactoryMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        SpinnerValueFactory<Integer> valueFactoryMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        inputOraInizio.setValueFactory(valueFactoryOraInizio);
+        inputOraFine.setValueFactory(valueFactoryOraFine);
+        inputMinutoInizio.setValueFactory(valueFactoryMinutiInizio);
+        inputMinutoFine.setValueFactory(valueFactoryMinutiFine);
     }
+    
     
     /*METODI TEMPORANEI DI TEST*/
     

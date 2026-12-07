@@ -25,13 +25,13 @@ public class TestMockUp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         
-        GestorePrenotazioni gestorePrenotazioni = new GestorePrenotazioni("prenotazioin.csv");
+        GestorePrenotazioni gestorePrenotazioni = new GestorePrenotazioni("prenotazioni.csv");
         GestoreDocenti gestoreDocenti = new GestoreDocenti(gestorePrenotazioni, "docenti.csv");
         GestoreAule gestoreAule = new GestoreAule(gestorePrenotazioni, "aule.csv");
         
         GestoreApplicazione gestoreApplicazione = new GestoreApplicazione(gestorePrenotazioni,gestoreDocenti,gestoreAule);
         
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/teskmockup/view/ToolBar.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ToolBar.fxml"));
         Parent root = loader.load();
         
         ToolBarController controller = loader.getController();

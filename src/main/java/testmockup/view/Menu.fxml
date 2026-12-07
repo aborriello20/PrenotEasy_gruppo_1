@@ -96,7 +96,7 @@
                   </VBox>
                   <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" style="-fx-background-color: lightgrey;" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: darkbllightgreyue;">
+                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: ;">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
