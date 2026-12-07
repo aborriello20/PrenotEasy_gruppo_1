@@ -49,7 +49,6 @@ public class Docente implements Scrivibile {
      * @post L'attributo @p email è impostato in modo immutabile. 
     */
     public Docente(String nome, String cognome, String email) {
-        // TODO
         this.nome = nome;
         this.cognome = cognome;
         this.email = email;
@@ -63,8 +62,7 @@ public class Docente implements Scrivibile {
      * @post Lo stato interno dell'oggetto rimane del tutto inalterato.
      */
     public String getNome() {
-        // TODO
-        return null;
+        return nome;
     }
 
     /**
@@ -75,8 +73,7 @@ public class Docente implements Scrivibile {
      * @post Lo stato interno dell'oggetto rimane del tutto inalterato.
      */
     public String getCognome() {
-        // TODO
-        return null;
+        return cognome;
     }
 
     /**
@@ -87,8 +84,7 @@ public class Docente implements Scrivibile {
      * @post Lo stato interno dell'oggetto rimane del tutto inalterato.
      */
     public String getEmail() {
-        // TODO
-        return null;
+        return email;
     }
 
     /**
@@ -101,7 +97,7 @@ public class Docente implements Scrivibile {
      * @post Il nome del docente viene aggiornato con il valore fornito in @p nome.
      */
     void setNome(String nome) {
-        // TODO
+        this.nome=nome;
     }
 
     /**
@@ -114,7 +110,7 @@ public class Docente implements Scrivibile {
      * @post Il cognome del docente viene aggiornato con il valore fornito in @p cognome.
      */
     void setCognome(String cognome) {
-        // TODO
+        this.cognome=cognome;
     }
 
     /**
@@ -122,8 +118,7 @@ public class Docente implements Scrivibile {
      */
     @Override
     public String getIntestazione() {
-        // TODO
-        return null;
+        return "NOME;COGNOME;EMAIL";
     }
 
     /**
@@ -132,7 +127,7 @@ public class Docente implements Scrivibile {
     @Override
     public String toRow() {
         // TODO
-        return null;
+        return nome+";"+cognome+";"+email;
     }
 
     /**
@@ -150,8 +145,13 @@ public class Docente implements Scrivibile {
      */
     @Override
     public boolean equals(Object obj) {
-        // TODO
-        return super.equals(obj);
+        if(obj==null) return false;
+        if(this==obj) return true;
+        
+        if(!(obj instanceof Docente)) return false;
+        
+        Docente d = (Docente) obj;
+        return (this.email).equals(d.email);
     }
 
     /**
@@ -166,7 +166,6 @@ public class Docente implements Scrivibile {
      */
     @Override
     public int hashCode() {
-        // TODO
-        return Objects.hash(email);
+        return email.hashCode();
     }
 }
