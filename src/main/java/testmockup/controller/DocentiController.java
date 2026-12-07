@@ -54,11 +54,7 @@ public class DocentiController implements Initializable {
     @FXML
     private TextField searchbar;
     @FXML
-    private Label errorLabelNome;
-    @FXML
-    private Label errorLabelCognome;
-    @FXML
-    private Label errorLabelEmail;
+    private Label errorLabel;
 
     
     
@@ -107,7 +103,7 @@ public class DocentiController implements Initializable {
       * 
       * Il metodo viene invocato automaticamente da JavaFX dopo il caricamento del file FXML associato al controller.
       * 
-      * Inizializza le Label per la visualizzazione degli errori.
+      * 
       * Associa le proprietà @c managed e @c visible del pannello laterale e del separatore verticali.
       * Rende il pannello laterale e il separatore verticale non visibili.
       * Associa le proprietà @c managed e @c visible del campo email.
@@ -133,7 +129,7 @@ public class DocentiController implements Initializable {
       */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        initErrorLabels();
+        
         
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
         pannelloLaterale.setVisible(false);
@@ -349,24 +345,7 @@ public class DocentiController implements Initializable {
     
     
     
-    /**
-    * @brief Inizializza le etichette destinate alla visualizzazione degli errori.
-    *
-    * Il metodo imposta inizialmente come invisibili tutte le etichette
-    * associate alla segnalazione degli errori di validazione dei campi
-    * relativi all'inserimento e alla modifica dei docenti.
-    *
-    * Le etichette interessate riguardano il nome, il cognome e l'email.
-    *
-    * @post Tutte le etichette di errore risultano invisibili.
-    *
-    * @see initialize(URL, ResourceBundle)
-    */
-    private void initErrorLabels(){
-        errorLabelCognome.setVisible(false);
-        errorLabelNome.setVisible(false);
-        errorLabelEmail.setVisible(false);
-    }
+
     
     /*METODI TEMPORANEI DI TEST*/
 

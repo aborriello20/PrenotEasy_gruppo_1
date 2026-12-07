@@ -79,6 +79,8 @@ public class PrenotazioniController implements Initializable {
     private Spinner<Integer> inputMinutoFine;
     @FXML
     private HBox errorLabelFineRicorrenza;
+    @FXML
+    private Label errorLabel;
     
     
     

@@ -150,11 +150,7 @@
                                  </font>
                               </Label>
                               <TextField prefHeight="26.0" prefWidth="289.0" />
-                              <HBox prefHeight="38.0" prefWidth="315.0">
-                                 <children>
-                                    <Label fx:id="errorLabelCodiceUnivoco" text="Campo non valido" />
-                                 </children>
-                              </HBox>
+                              <HBox prefHeight="38.0" prefWidth="315.0" />
                            </children>
                         </VBox>
                      </children>
@@ -177,11 +173,7 @@
                                  </font>
                               </Label>
                               <TextField prefHeight="26.0" prefWidth="232.0" />
-                              <HBox prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label fx:id="errorLabelNome" text="Campo non valido" />
-                                 </children>
-                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
                      </children>
@@ -208,11 +200,7 @@
                                              </font>
                                           </Label>
                                           <TextField />
-                                          <HBox prefHeight="100.0" prefWidth="200.0">
-                                             <children>
-                                                <Label fx:id="errorLabelEdificio" prefHeight="18.0" prefWidth="160.0" text="Campo non valido" />
-                                             </children>
-                                          </HBox>
+                                          <HBox prefHeight="100.0" prefWidth="200.0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -236,11 +224,7 @@
                                              </font>
                                           </Label>
                                           <TextField />
-                                          <HBox prefHeight="100.0" prefWidth="200.0">
-                                             <children>
-                                                <Label fx:id="errorLabelPiano" text="Campo non valido" />
-                                             </children>
-                                          </HBox>
+                                          <HBox prefHeight="100.0" prefWidth="200.0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -267,15 +251,16 @@
                                  </font>
                               </Label>
                               <TextField promptText="Rossi" />
-                              <HBox prefHeight="100.0" prefWidth="200.0">
-                                 <children>
-                                    <Label fx:id="errorLabelCapienza" text="Campo non valido" />
-                                 </children>
-                              </HBox>
+                              <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
                      </children>
                   </HBox>
+                  <Label fx:id="errorLabel" text="Label">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
                   <Separator maxWidth="-Infinity" prefHeight="0.0" prefWidth="480.0" />
                   <HBox alignment="CENTER" prefHeight="141.0" prefWidth="500.0" spacing="150.0">
                      <children>

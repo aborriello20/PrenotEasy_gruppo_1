@@ -293,6 +293,11 @@
                         </VBox>
                      </children>
                   </HBox>
+                  <Label fx:id="errorLabel" prefHeight="18.0" prefWidth="114.0" text="Err" textAlignment="CENTER">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
                   <HBox prefHeight="100.0" prefWidth="200.0" spacing="100.0">
                      <children>
                         <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" />

@@ -58,19 +58,6 @@ public class AuleController implements Initializable {
     private ToggleGroup ricercaRadio;
     @FXML
     private RadioButton capienzaRadioButton;
-    
-
-    
-    @FXML
-    private Label errorLabelCodiceUnivoco;
-    @FXML
-    private Label errorLabelNome;
-    @FXML
-    private Label errorLabelEdificio;
-    @FXML
-    private Label errorLabelPiano;
-    @FXML
-    private Label errorLabelCapienza;
     @FXML
     private TilePane tileAule;
     @FXML
@@ -83,6 +70,8 @@ public class AuleController implements Initializable {
     private RadioButton codiceRadioButton;
     @FXML
     private TextField searchbar;
+    @FXML
+    private Label errorLabel;
     
 
 
@@ -138,7 +127,6 @@ public class AuleController implements Initializable {
      * Il metodo viene invocato automaticamente da JavaFX dopo aver caricato 
      *  il file FXML associato al controller
      * 
-     * Inizializza le Label per la visualizzazione degli errori
      * Associa le proprietà @c managed del pannello laterale e del separatore verticale 
      *  alle rispettive proprietà @visible
      * Rende inizialmente invisibili il separatore verticale e il pannello laterale
@@ -178,7 +166,6 @@ public class AuleController implements Initializable {
         popolaAlberoTest();
         
         initCards();
-        initErrorLabels();
     }    
 
     /**
@@ -373,29 +360,6 @@ public class AuleController implements Initializable {
      */
     @FXML
     private void capienzaRadioButtonPressed(ActionEvent event) {
-    }
-
-    
-
-
-
-    /**
-     * @brief Inizializza le etichette destinate alla visualizzazione degli errori.
-     * 
-     * Il metodo imposta inizialmente come invisibili tutte le Label per la segnalazione degli errori
-     *  nei campi di input per la modifica e l'aggiunta di aule.
-     * 
-     * @post Tutte le etichette di errore risultano invisibili.
-     * 
-     * @see initialize(URL, ResourceBundle);
-     */
-    private void initErrorLabels(){
-        
-        errorLabelCodiceUnivoco.setVisible(false);
-        errorLabelNome.setVisible(false);
-        errorLabelEdificio.setVisible(false);
-        errorLabelPiano.setVisible(false);
-        errorLabelCapienza.setVisible(false);
     }
 
         /*METODI TEMPORANEI DI TEST*/
