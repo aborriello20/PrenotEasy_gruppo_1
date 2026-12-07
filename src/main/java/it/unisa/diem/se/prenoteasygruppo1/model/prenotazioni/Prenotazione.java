@@ -52,14 +52,18 @@ public class Prenotazione implements Scrivibile {
     public Prenotazione(Docente docente, Aula aula, TipoAttivita tipoAttivita,
                         String nomeAttivita, LocalDate data,
                         LocalTime oraInizio, LocalTime oraFine) {
-        // TODO: verificare l'invariante oraInizio < oraFine
         this.docente = docente;
         this.aula = aula;
         this.tipoAttivita = tipoAttivita;
         this.nomeAttivita = nomeAttivita;
         this.data = data;
-        this.oraInizio = oraInizio;
-        this.oraFine = oraFine;
+        
+        if(oraInizio.isBefore(oraFine)){
+            this.oraInizio = oraInizio;
+            this.oraFine = oraFine;
+        } else {
+            throw new IllegalArgumentException("L'ora di inizio deve essere precedente a quella di fine");
+        }
     }
 
     /** 
@@ -67,8 +71,7 @@ public class Prenotazione implements Scrivibile {
      *  @return L'istanza di @ref Docente titolare della prenotazione. 
      */
     public Docente getDocente() {
-        // TODO
-        return null;
+        return docente;
     }
 
     /** 
@@ -76,8 +79,7 @@ public class Prenotazione implements Scrivibile {
      * @return L'istanza di @ref Aula associata alla prenotazione. 
      */
     public Aula getAula() {
-        // TODO
-        return null;
+        return aula;
     }
 
     /**
@@ -85,8 +87,7 @@ public class Prenotazione implements Scrivibile {
      * @return Il valore dell'enum @ref TipoAttivita. 
      */
     public TipoAttivita getTipoAttivita() {
-        // TODO
-        return null;
+        return tipoAttivita;
     }
 
     /**  
@@ -94,8 +95,7 @@ public class Prenotazione implements Scrivibile {
      * @return Una @c String contenente il nome o descrizione dell'attività. 
      */
     public String getNomeAttivita() {
-        // TODO
-        return null;
+        return nomeAttivita;
     }
 
     /**
@@ -103,8 +103,7 @@ public class Prenotazione implements Scrivibile {
      * @return L'oggetto @c LocalDate corrispondente al giorno della prenotazione. 
      */
     public LocalDate getData() {
-        // TODO
-        return null;
+        return data;
     }
 
 
@@ -113,8 +112,7 @@ public class Prenotazione implements Scrivibile {
      * @return L'oggetto @c LocalTime relativo all'ora di inizio. 
      */
     public LocalTime getOraInizio() {
-        // TODO
-        return null;
+        return oraInizio;
     }
 
     /**  
@@ -122,8 +120,7 @@ public class Prenotazione implements Scrivibile {
      * @return L'oggetto @c LocalTime relativo all'ora di fine. 
      */
     public LocalTime getOraFine() {
-        // TODO
-        return null;
+        return oraFine;
     }
 
     /** 
@@ -132,7 +129,7 @@ public class Prenotazione implements Scrivibile {
      * @pre @p docente non deve essere @c null.
      */ 
     void setDocente(Docente docente) {
-        // TODO
+        this.docente=docente;
     }
 
     /** 
@@ -141,7 +138,7 @@ public class Prenotazione implements Scrivibile {
      * @pre @p aula non deve essere @c null.
      */ 
     void setAula(Aula aula) {
-        // TODO
+        this.aula=aula;
     }
 
     /** 
@@ -150,7 +147,7 @@ public class Prenotazione implements Scrivibile {
      * @pre @p tipoAttivita non deve essere @c null.
      */ 
     void setTipoAttivita(TipoAttivita tipoAttivita) {
-        // TODO
+        this.tipoAttivita=tipoAttivita;
     }
 
     /** 
@@ -159,7 +156,7 @@ public class Prenotazione implements Scrivibile {
      * @pre @p nomeAttivita non deve essere @c null.
      */ 
     void setNomeAttivita(String nomeAttivita) {
-        // TODO
+        this.nomeAttivita=nomeAttivita;
     }
 
     /** 
@@ -168,7 +165,7 @@ public class Prenotazione implements Scrivibile {
      * @pre @p data non deve essere @c null.
      */ 
     void setData(LocalDate data) {
-        // TODO
+        this.data=data;
     }
 
     /**
@@ -178,7 +175,11 @@ public class Prenotazione implements Scrivibile {
      * @pre L'ora di inizio deve essere strettamente precedente all'ora di fine (@p oraInizio < @c oraFine).
      */
     void setOraInizio(LocalTime oraInizio) {
-        // TODO: rispettare oraInizio < oraFine
+        if(oraInizio.isBefore(this.oraFine)){
+            this.oraInizio=oraInizio;
+        }else {
+            throw new IllegalArgumentException("L'ora di inizio deve essere precedente a quella di fine");
+        }
     }
 
     /**
@@ -189,7 +190,11 @@ public class Prenotazione implements Scrivibile {
      */
     
     void setOraFine(LocalTime oraFine) {
-        // TODO: rispettare oraInizio < oraFine
+        if(this.oraInizio.isBefore(oraFine)){
+            this.oraFine=oraFine;
+        } else{
+            throw new IllegalArgumentException("L'ora di inizio deve essere precedente a quella di fine");
+        }
     }
 
     /**  
@@ -197,8 +202,7 @@ public class Prenotazione implements Scrivibile {
      */
     @Override
     public String getIntestazione() {
-        // TODO
-        return null;
+        return "DOCENTE;AULA;TIPOATTIVITA;NOMEATTIVITA;DATA;ORAINIZIO;ORAFINE";
     }
 
     /** 
@@ -207,6 +211,6 @@ public class Prenotazione implements Scrivibile {
     @Override
     public String toRow() {
         // TODO: salvare solo codice aula ed email docente
-        return null;
+        return docente.getEmail()+";"+aula.getCodice()+";"+tipoAttivita+";"+nomeAttivita+";"+data+";"+oraInizio+";"+oraFine;
     }
 }
