@@ -1,9 +1,3 @@
-package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
-
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.NodoAlberoAule;
-import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
-import java.util.Objects;
-
 /**
  * @file Docente.java
  * @brief Questo file contiene la dichiarazione della classe Docente.
@@ -13,6 +7,13 @@ import java.util.Objects;
  * e da un indirizzo email univoco che funge da identificatore primario. 
  * Implementa l'interfaccia @ref Scrivibile per supportare il salvataggio dello stato dell'oggetto in formato CSV.
  */
+package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
+
+
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
+import java.util.Objects;
+
+
 
 
 /**
@@ -20,7 +21,7 @@ import java.util.Objects;
  * 
  * I docenti sono caratterizzati da un nome, un cognome e una email univoca e non modificabile
  * 
- * @invariant capienza > 0
+ * @invariant l'email non è nulla e non è una stringa vuota
  * 
  * @note La email non può essere modificata.
  * Due Docenti sono uguali se le email sono uguali.
