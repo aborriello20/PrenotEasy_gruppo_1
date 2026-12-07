@@ -8,6 +8,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 /**
@@ -38,7 +39,6 @@ public class Piano implements NodoAlberoAule {
      * @param numero numero del piano
      */
     public Piano(int numero) {
-        // TODO
         this.numero = numero;
     }
 
@@ -47,8 +47,7 @@ public class Piano implements NodoAlberoAule {
      * @return il numero del piano
      */
     public int getNumero() {
-        // TODO
-        return 0;
+        return numero;
     }
 
     /**
@@ -56,8 +55,7 @@ public class Piano implements NodoAlberoAule {
      * @return la lista delle aule, vuota se il piano non ne contiene
      */
     public List<Aula> getAule() {
-        // TODO
-        return null;
+        return aule;
     }
 
     /**
@@ -72,8 +70,7 @@ public class Piano implements NodoAlberoAule {
      * @return @c true se l'aula è stata aggiunta, @c false altrimenti
      */
     boolean addAula(Aula aula) {
-        // TODO
-        return false;
+        return aule.add(aula);
     }
 
     /**
@@ -88,8 +85,7 @@ public class Piano implements NodoAlberoAule {
      * @return @c true se l'aula è stata rimossa, @c false se non era presente
      */
     boolean removeAula(Aula aula) {
-        // TODO
-        return false;
+        return aule.remove(aula);
     }
 
     // metodi NodoAlberoAule
@@ -100,8 +96,7 @@ public class Piano implements NodoAlberoAule {
      */
     @Override
     public String getEtichetta() {
-        // TODO
-        return null;
+        return "Piano "+numero;
     }
 
      /**
@@ -112,6 +107,6 @@ public class Piano implements NodoAlberoAule {
     @Override
     public List<NodoAlberoAule> getFigli() {
         // TODO
-        return null;
+        return new LinkedList<NodoAlberoAule>(aule);
     }
 }
