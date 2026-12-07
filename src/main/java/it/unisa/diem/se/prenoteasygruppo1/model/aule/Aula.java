@@ -23,6 +23,7 @@ import java.util.Objects;
  * un nome, un edificio, un piano e una capienza.
  * 
  * @invariant capienza > 0
+ * @invariant nessun campo ha valore @c null
  * 
  * @note Il codice non può essere modificato.
  * Due aule sono uguali se i codici sono uguali.
@@ -51,6 +52,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
     /**
      * @brief Costruisce una nuova aula.
      *
+     * 
      * @param[in] codice   Codice univoco e non modificabile (sola lettura)
      * @param[in] nome     Nome rappresentativo dell'aula
      * @param[in] edificio Nome dell'edificio dove si trova l'aula

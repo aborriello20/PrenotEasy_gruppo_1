@@ -9,8 +9,8 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
  *
  * @author Antonio
  */
-import java.util.ArrayList;
-import java.util.List;
+
+import java.util.*;
 
 /**
  * @brief Rappresenta un edificio, nodo dell'albero delle aule.
@@ -35,7 +35,7 @@ public class Edificio implements NodoAlberoAule {
     private final String nome;
 
     /** Collezione di piani dell'edificio */
-    private final List<Piano> piani = new ArrayList<>();
+    private final Map<Integer,Piano> piani;
 
     /**
      * @brief Costruttore.
@@ -47,6 +47,7 @@ public class Edificio implements NodoAlberoAule {
      * @param nome nome dell'edificio
      */
     public Edificio(String nome) {
+        this.piani= new TreeMap<>();
         this.nome = nome;
     }
 
@@ -64,23 +65,18 @@ public class Edificio implements NodoAlberoAule {
      * @return la copia della lista dei piani, vuota se l'edificio non contiene aule
      */
     public List<Piano> getPiani() {
-        List<Piano> res = new ArrayList<>(piani);
-        return res;
+        
+        return new LinkedList(piani.values());
     }
 
     /**
      * @brief Restituisce il piano con il numero indicato.
      *
-     * @param numero numero del piano da cercare
+     * @param[in] numero numero del piano da cercare
      * @return il piano con il numero dato, oppure @c null se non esiste
      */
     public Piano getPiano(int numero) {
-        Piano res=null;
-        
-        for(Piano p : piani){
-            if(p.getNumero()==numero) res = p;
-        }
-        return res;
+        return piani.get(numero);
     }
 
     /**
@@ -93,10 +89,8 @@ public class Edificio implements NodoAlberoAule {
     public List<Aula> getAule() {
         List<Aula> aule = new ArrayList<>();
         
-        for(Piano p : piani){
-            for(Aula a : p.getAule()){
-                aule.add(a);
-            } 
+        for(Piano p : piani.values()){
+           aule.addAll(p.getAule());
         }
         return aule;
     }
@@ -114,32 +108,29 @@ public class Edificio implements NodoAlberoAule {
      *
      * @param aula aula da aggiungere
      * @return @c true se l'aula è stata aggiunta, @c false altrimenti
-     *         (ad esempio se il piano la rifiuta)
+     *         
      *
      * @see Piano
      */
-    boolean addAula(Aula aula) {
-        Piano res=null;
-        
-        for(Piano p:piani){
-            if(p.getNumero()==aula.getPiano()){
-                res = p;
-                break;
-            }
+    boolean addAula(Aula aula) {        
+        int numeroPiano = aula.getPiano();
+        boolean res;
+        if(!this.piani.containsKey(aula)){
+            Piano piano=new Piano(numeroPiano);
+            res=piano.addAula(aula);
+            this.piani.put(numeroPiano, piano);
+        } else {
+            res=this.piani.get(numeroPiano).addAula(aula);
         }
         
-        if(res==null){
-            res = new Piano(aula.getPiano());
-            piani.add(res);
-        }
         
-        return res.addAula(aula);
+        return res;
     }
 
     /**
      * @brief Rimuove un'aula dall'edificio.
      *
-     * Questo metodo si preoccupa di eliminare il piano dalla collezione se è vuoto
+     * Questo metodo si preoccupa di eliminare il piano dalla collezione se esso resta vuoto
      * 
      * @pre @p aula != null
      * @post se il risultato è @c true, l'aula non compare più in nessun piano
@@ -149,8 +140,18 @@ public class Edificio implements NodoAlberoAule {
      * @return @c true se l'aula è stata rimossa, @c false se non era presente
      */
     boolean removeAula(Aula aula) {
-        return false;
+        int numeroPiano = aula.getPiano();
+        if(!this.piani.containsKey(aula)){
+            return false;
         }
+        Piano piano=this.piani.get(numeroPiano);
+        boolean res = piano.removeAula(aula);
+        if (piano.getAule().isEmpty()){
+            this.piani.remove(numeroPiano);
+        }
+        
+        return res;
+    }
 
 
     // metodi NodoAlberoAule
@@ -161,8 +162,8 @@ public class Edificio implements NodoAlberoAule {
      */
     @Override
     public String getEtichetta() {
-        // TODO
-        return null;
+        
+        return "Edificio "+this.nome;
     }
 
     /**
@@ -172,7 +173,7 @@ public class Edificio implements NodoAlberoAule {
      */
     @Override
     public List<NodoAlberoAule> getFigli() {
-        // TODO
-        return null;
+        
+        return new ArrayList<NodoAlberoAule>(this.piani.values());
     }
 }
