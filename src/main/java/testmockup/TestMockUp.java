@@ -5,11 +5,16 @@
  */
 package testmockup;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.GestoreAule;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.GestoreDocenti;
+import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.GestorePrenotazioni;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import testmockup.controller.GestoreApplicazione;
+import testmockup.controller.ToolBarController;
 
 /**
  *
@@ -19,7 +24,19 @@ public class TestMockUp extends Application {
     
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/testmockup/view/ToolBar.fxml"));
+        
+        GestorePrenotazioni gestorePrenotazioni = new GestorePrenotazioni("prenotazioin.csv");
+        GestoreDocenti gestoreDocenti = new GestoreDocenti(gestorePrenotazioni, "docenti.csv");
+        GestoreAule gestoreAule = new GestoreAule(gestorePrenotazioni, "aule.csv");
+        
+        GestoreApplicazione gestoreApplicazione = new GestoreApplicazione(gestorePrenotazioni,gestoreDocenti,gestoreAule);
+        
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/teskmockup/view/ToolBar.fxml"));
+        Parent root = loader.load();
+        
+        ToolBarController controller = loader.getController();
+        controller.setGestoreApplicazione(gestoreApplicazione);
+        
         
         Scene scene = new Scene(root);
         

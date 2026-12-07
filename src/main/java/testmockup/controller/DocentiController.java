@@ -24,6 +24,7 @@ public class DocentiController implements Initializable {
     
     private boolean modalitaModifica;    //indica se il pannello laterale è settato per la modifica o per l'aggiunta
     private ToolBarController toolBarController;
+    private GestoreApplicazione gestoreApplicazione;
     
     @FXML
     private VBox pannelloLaterale;
@@ -75,6 +76,10 @@ public class DocentiController implements Initializable {
      */
     public void setToolBarController(ToolBarController toolBarController){
         this.toolBarController=toolBarController;
+    }
+    
+    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
+        this.gestoreApplicazione=gestoreApplicazione;
     }
     
     
