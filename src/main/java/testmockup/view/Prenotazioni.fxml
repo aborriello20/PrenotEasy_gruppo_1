@@ -68,28 +68,26 @@
                         <children>
 
                             <TextField fx:id="searchbar" maxWidth="Infinity" prefHeight="26.0" prefWidth="569.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
-                        <HBox fx:id="ricercaPerDataBox" alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="637.0">
+                        <HBox fx:id="ricercaPerDataBox" alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="637.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Data: " />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
-                              <Label text="/" />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <DatePicker fx:id="inputRicercaData" />
                               <Label text="Ora Inizio: ">
                                  <HBox.margin>
                                     <Insets left="20.0" />
                                  </HBox.margin>
                               </Label>
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Spinner fx:id="inputRicercaOraInizio" />
                               <Label text=":" />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Spinner fx:id="inputRicercaMinutoInizio" />
                               <Label text="Ora Fine: ">
                                  <HBox.margin>
                                     <Insets left="20.0" />
                                  </HBox.margin>
                               </Label>
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Spinner fx:id="inputRicercaOraFine" />
                               <Label text=":" />
-                              <TextField prefHeight="26.0" prefWidth="37.0" />
+                              <Spinner fx:id="inputRicercaMinutoFine" />
                               <Button fx:id="searchButton" mnemonicParsing="false" onAction="#searchButtonPressed" text="Cerca">
                                  <HBox.margin>
                                     <Insets left="15.0" />

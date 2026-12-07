@@ -81,6 +81,16 @@ public class PrenotazioniController implements Initializable {
     private HBox errorLabelFineRicorrenza;
     @FXML
     private Label errorLabel;
+    @FXML
+    private DatePicker inputRicercaData;
+    @FXML
+    private Spinner<Integer> inputRicercaOraInizio;
+    @FXML
+    private Spinner<Integer> inputRicercaMinutoInizio;
+    @FXML
+    private Spinner<Integer> inputRicercaOraFine;
+    @FXML
+    private Spinner<Integer> inputRicercaMinutoFine;
     
     
     
@@ -353,14 +363,34 @@ public class PrenotazioniController implements Initializable {
     
     
     private void initSpinners(){
+        //INPUT
         SpinnerValueFactory<Integer> valueFactoryOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
-        SpinnerValueFactory<Integer> valueFactoryOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
-        SpinnerValueFactory<Integer> valueFactoryMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
-        SpinnerValueFactory<Integer> valueFactoryMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
         inputOraInizio.setValueFactory(valueFactoryOraInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
         inputOraFine.setValueFactory(valueFactoryOraFine);
+        
+        SpinnerValueFactory<Integer> valueFactoryMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
         inputMinutoInizio.setValueFactory(valueFactoryMinutiInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
         inputMinutoFine.setValueFactory(valueFactoryMinutiFine);
+        
+        //RICERCA
+        SpinnerValueFactory<Integer> valueFactoryRicercaOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        inputRicercaOraInizio.setValueFactory(valueFactoryRicercaOraInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryRicercaOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        inputRicercaOraFine.setValueFactory(valueFactoryRicercaOraFine);
+        
+        SpinnerValueFactory<Integer> valueFactoryRicercaMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        inputRicercaMinutoInizio.setValueFactory(valueFactoryRicercaMinutiInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryRicercaMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        inputRicercaMinutoFine.setValueFactory(valueFactoryRicercaMinutiFine);
+        
+        
+        
     }
     
     
