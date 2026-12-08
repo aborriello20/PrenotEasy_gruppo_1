@@ -149,7 +149,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="26.0" prefWidth="289.0" />
+                              <TextField fx:id="textInputCodice" prefHeight="26.0" prefWidth="289.0" />
                               <HBox prefHeight="38.0" prefWidth="315.0" />
                            </children>
                         </VBox>
@@ -172,7 +172,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField prefHeight="26.0" prefWidth="232.0" />
+                              <TextField fx:id="textInputNome" prefHeight="26.0" prefWidth="232.0" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
@@ -199,7 +199,7 @@
                                                 <Font size="18.0" />
                                              </font>
                                           </Label>
-                                          <TextField />
+                                          <TextField fx:id="textInputEdificio" />
                                           <HBox prefHeight="100.0" prefWidth="200.0" />
                                        </children>
                                     </VBox>
@@ -223,7 +223,7 @@
                                                 <Font size="20.0" />
                                              </font>
                                           </Label>
-                                          <TextField />
+                                          <TextField fx:id="textInputPiano" />
                                           <HBox prefHeight="100.0" prefWidth="200.0" />
                                        </children>
                                     </VBox>
@@ -250,7 +250,7 @@
                                     <Font size="20.0" />
                                  </font>
                               </Label>
-                              <TextField promptText="Rossi" />
+                              <TextField fx:id="textInputCapienza" promptText="Rossi" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>

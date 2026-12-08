@@ -39,6 +39,7 @@ public class AuleController implements Initializable {
     private boolean modalitaModifica;
     private ToolBarController toolBarController;
     private GestoreApplicazione gestoreApplicazione;   
+    private Aula aula=null;
     
     @FXML
     private Button aggiungiButton;
@@ -78,6 +79,16 @@ public class AuleController implements Initializable {
     private TextField searchbar;
     @FXML
     private Label errorLabel;
+    @FXML
+    private TextField textInputCodice;
+    @FXML
+    private TextField textInputNome;
+    @FXML
+    private TextField textInputEdificio;
+    @FXML
+    private TextField textInputPiano;
+    @FXML
+    private TextField textInputCapienza;
     
 
 
@@ -209,6 +220,14 @@ public class AuleController implements Initializable {
      * @see confermaButtonPressed(ActionEvent)
      */
     private void mostraAggiuntaAule() {
+        aula=null;
+        
+        textInputCodice.clear();
+        textInputNome.clear();
+        textInputEdificio.clear();
+        textInputPiano.clear();
+        textInputCapienza.clear();
+        
         modalitaModifica=false;
         pannelloLaterale.setVisible(true);
         separatoreLaterale.setVisible(true);
@@ -217,6 +236,7 @@ public class AuleController implements Initializable {
         confermaButton.setText("Aggiungi");
 
         codiceUnivocoBox.setVisible(true);
+        errorLabel.setVisible(false);
     }
     
     
@@ -238,15 +258,23 @@ public class AuleController implements Initializable {
      * @see mostraAggiuntaAule()
      * @see confermaButtonPressed(ActionEvent)
      */
-    public void mostraModificaAule() {
+    public void mostraModificaAule(Aula daModificare) {
+        this.aula=daModificare;
         modalitaModifica=true;
-        pannelloLaterale.setVisible(true);
-        separatoreLaterale.setVisible(true);
-
+        
         titoloPannelloLaterale.setText("Modifica Aula");
         confermaButton.setText("Salva");
-        codiceUnivocoBox.setVisible(false);
         
+        textInputNome.setText(daModificare.getNome());
+        textInputEdificio.setText(daModificare.getEdificio());
+        textInputPiano.setText(String.valueOf(daModificare.getPiano()));
+        textInputCapienza.setText(String.valueOf(daModificare.getCapienza()));
+        
+        codiceUnivocoBox.setVisible(false);
+        errorLabel.setVisible(false);
+        
+        pannelloLaterale.setVisible(true);
+        separatoreLaterale.setVisible(true);
     }
      
     /**
@@ -273,11 +301,28 @@ public class AuleController implements Initializable {
      */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
-        if(modalitaModifica){
-        //Implementazione per la modifica
-        }else{
-        //Implementazione per l'aggiunta
+        String codice = textInputCodice.getText();
+        String nome = textInputNome.getText();
+        String edificio = textInputEdificio.getText();
+        int piano = Integer.parseInt(textInputPiano.getText());
+        int capienza = Integer.parseInt(textInputCapienza.getText());
+        
+        if(nome.isEmpty() || edificio.isEmpty() || capienza <=0 || (!modalitaModifica && codice.isEmpty())){
+            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setVisible(true);
+            return;
         }
+            errorLabel.setVisible(false);
+           
+            if(modalitaModifica){
+                gestoreApplicazione.getGestoreAule().modificaAula(aula, nome, edificio, piano, capienza);
+            } else {
+                gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
+            }
+            
+            aggiornaAuleCard();
+            pannelloLaterale.setVisible(false);
+            separatoreLaterale.setVisible(false);
     }
     
     

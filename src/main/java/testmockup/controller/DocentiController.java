@@ -30,7 +30,7 @@ public class DocentiController implements Initializable {
     private boolean modalitaModifica;    //indica se il pannello laterale è settato per la modifica o per l'aggiunta
     private ToolBarController toolBarController;
     private GestoreApplicazione gestoreApplicazione;
-    private Docente daModificare;
+    private Docente docente=null;
     
     @FXML
     private VBox pannelloLaterale;
@@ -200,7 +200,7 @@ public class DocentiController implements Initializable {
      * @see confermaButtonPressed(ActionEvent)
      */
     private void mostraAggiuntaDocente() {
-        daModificare=null;
+        docente=null;
         
         textInputNome.clear();
         textInputCognome.clear();
@@ -238,7 +238,7 @@ public class DocentiController implements Initializable {
      * @see confermaButtonPressed(ActionEvent)
      */
     public void mostraModificaDocente(Docente daModificare) {
-        this.daModificare=daModificare;
+        this.docente=daModificare;
         modalitaModifica=true;
         
         titoloPannelloLaterale.setText("Modifica docente");
@@ -292,7 +292,7 @@ public class DocentiController implements Initializable {
         
         if(modalitaModifica){
             //logica per salvare le modifiche sull'elemento della list
-            if(gestoreApplicazione.getGestoreDocenti().modificaDocente(daModificare, nome, cognome)){
+            if(gestoreApplicazione.getGestoreDocenti().modificaDocente(docente, nome, cognome)){
             
             }else{}
         

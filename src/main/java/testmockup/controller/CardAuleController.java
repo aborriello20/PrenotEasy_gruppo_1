@@ -142,7 +142,7 @@ public class CardAuleController implements Initializable {
      */
     @FXML
     private void modificaButtonPressed(ActionEvent event) {
-        auleController.mostraModificaAule();
+        auleController.mostraModificaAule(aula);
     }
     
 
