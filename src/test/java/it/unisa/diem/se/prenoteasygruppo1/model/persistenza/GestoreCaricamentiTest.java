@@ -36,6 +36,7 @@ public class GestoreCaricamentiTest {
 
     @BeforeEach
     public void setUp() {
+        new GestoreCaricamenti();
         righeCaricate = new ArrayList<>();
         accettaTutteRighe = true;
 
@@ -159,7 +160,7 @@ public class GestoreCaricamentiTest {
      *        GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub),
      *        file.setReadable(false),
      *        GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
- 
+     *
      * Oracolo: false == GestoreCaricamenti.carica(null, destinazioneStub),
      *          false == GestoreCaricamenti.carica("", destinazioneStub),
      *          false == GestoreCaricamenti.carica(file.getPath(), null),
