@@ -176,4 +176,9 @@ public class Edificio implements NodoAlberoAule {
         
         return new ArrayList<NodoAlberoAule>(this.piani.values());
     }
+    
+    @Override
+    public String toString(){
+        return getEtichetta();
+    }
 }

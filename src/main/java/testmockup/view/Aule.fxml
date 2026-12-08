@@ -84,7 +84,7 @@
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <TreeView fx:id="treeEdifici" maxWidth="-Infinity" prefHeight="468.0" prefWidth="220.0" showRoot="false" />
+            <TreeView fx:id="treeEdifici" maxWidth="-Infinity" onMouseClicked="#gestisciSelezioneAlbero" prefHeight="468.0" prefWidth="220.0" showRoot="false" />
             <Separator orientation="VERTICAL" prefHeight="200.0" />
             <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                <children>
@@ -95,12 +95,7 @@
                               <Font size="29.0" />
                            </font>
                         </Label>
-                        <Label text="&gt;">
-                           <font>
-                              <Font size="29.0" />
-                           </font>
-                        </Label>
-                        <Label fx:id="pianoTitoloLabel" text="Piano 1">
+                        <Label fx:id="pianoTitoloLabel" text=" &gt;  Piano 1">
                            <font>
                               <Font size="29.0" />
                            </font>

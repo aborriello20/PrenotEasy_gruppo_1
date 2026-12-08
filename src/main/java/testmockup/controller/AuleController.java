@@ -26,6 +26,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
@@ -40,6 +41,7 @@ public class AuleController implements Initializable {
     private ToolBarController toolBarController;
     private GestoreApplicazione gestoreApplicazione;   
     private Aula aula=null;
+    private TreeItem<NodoAlberoAule> ultimoSelezionato = null;
     
     @FXML
     private Button aggiungiButton;
@@ -89,7 +91,7 @@ public class AuleController implements Initializable {
     private HBox campoCodiceUnivoco;
     @FXML
     private HBox campoPianoEdificio;
-    
+
 
 
     /**
@@ -177,6 +179,12 @@ public class AuleController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {  
+        edificioTitoloLabel.managedProperty().bind(edificioTitoloLabel.visibleProperty());
+        edificioTitoloLabel.setVisible(false);
+        
+        pianoTitoloLabel.managedProperty().bind(pianoTitoloLabel.visibleProperty());
+        pianoTitoloLabel.setVisible(false);
+        
         codiceUnivocoBox.managedProperty().bind(codiceUnivocoBox.visibleProperty());
         codiceUnivocoBox.setVisible(true);
        
@@ -368,7 +376,7 @@ public class AuleController implements Initializable {
     
     public void rimuoviAula(Aula aula){
         gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
-        aggiornaAuleCard();     
+        aggiornaAuleCard();    
     }
     
     
@@ -406,7 +414,7 @@ public class AuleController implements Initializable {
         for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
            aggiungiAulaCard(a); 
         }
-    
+        aggiornaAlbero();
     }
     
     private void aggiungiAulaCard(Aula a){
@@ -461,29 +469,81 @@ public class AuleController implements Initializable {
     private void ricercaPerNome(String nome){
         tileAule.getChildren().clear();
         
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-            if(a.getNome().equalsIgnoreCase(nome)){
-                aggiungiAulaCard(a);
-            }
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConNome(nome)){
+            aggiungiAulaCard(a);
         }
     }
     
     private void ricercaPerCodice(String codice){
         tileAule.getChildren().clear();
-        
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-            if(a.getCodice().equalsIgnoreCase(codice)){
-                aggiungiAulaCard(a);
-            }     
-        }
+                aggiungiAulaCard(gestoreApplicazione.getGestoreAule().getAuleConCodice(codice));
     }
     
     private void ricercaPerCapienza(String capienza){
+        tileAule.getChildren().clear();
         
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-            if(a.getCapienza()==Integer.parseInt(capienza)){
-                aggiungiAulaCard(a);
-            }
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConCapienzaMinima(Integer.parseInt(capienza))){
+                aggiungiAulaCard(a);   
         }
+    }
+    
+    private void ricercaPerEdificio(String edificio){
+        tileAule.getChildren().clear();
+        
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAuleIn(edificio)){
+                aggiungiAulaCard(a);
+        }
+    }
+    
+    private void ricercaPerPiano(String edificio, int piano){
+        tileAule.getChildren().clear();
+        
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAuleIn(edificio, piano)){
+            aggiungiAulaCard(a);
+        }
+    }
+
+    @FXML
+    private void gestisciSelezioneAlbero(MouseEvent event) {
+        TreeItem<NodoAlberoAule> selezionato = treeEdifici.getSelectionModel().getSelectedItem();
+        
+        if(selezionato==null) return;
+        
+        if(selezionato==ultimoSelezionato){
+            treeEdifici.getSelectionModel().clearSelection();
+            ultimoSelezionato=null;
+            
+            edificioTitoloLabel.setVisible(false);
+            pianoTitoloLabel.setVisible(false);
+            
+            tileAule.getChildren().clear();
+            aggiornaAuleCard();
+            return;
+        }
+        ultimoSelezionato=selezionato;
+        
+        NodoAlberoAule nodo = selezionato.getValue();
+            
+        if(nodo instanceof Edificio){
+            Edificio e = (Edificio) nodo;
+            edificioTitoloLabel.setVisible(true);
+            pianoTitoloLabel.setVisible(false);
+            edificioTitoloLabel.setText(nodo.getEtichetta());
+            ricercaPerEdificio(e.getNome());
+        }
+       else if(nodo instanceof Piano){
+            Piano p = (Piano) nodo;
+                
+            TreeItem<NodoAlberoAule> padre = selezionato.getParent();
+            Edificio e = (Edificio) padre.getValue();
+                
+            edificioTitoloLabel.setVisible(true);
+            pianoTitoloLabel.setVisible(true);
+                
+            edificioTitoloLabel.setText(e.getEtichetta());
+            pianoTitoloLabel.setText(" > "+p.getEtichetta());
+            ricercaPerPiano(e.getNome(), p.getNumero());
+            }
+        
     }
 }

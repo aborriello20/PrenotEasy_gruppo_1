@@ -109,4 +109,9 @@ public class Piano implements NodoAlberoAule {
         // TODO
         return new LinkedList<NodoAlberoAule>(aule);
     }
+    
+    @Override
+    public String toString(){
+        return getEtichetta();
+    }
 }
