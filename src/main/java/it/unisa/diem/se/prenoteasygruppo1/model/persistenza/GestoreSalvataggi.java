@@ -1,6 +1,3 @@
-package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;
-import java.util.List;
-
 /**
  * @file GestoreSalvataggi.java
  * @brief Questo file contiene l'implementazione della classe GestoreSalvataggi
@@ -9,7 +6,18 @@ import java.util.List;
  * salva(nomeFile: String, elementi: List<Scrivibile>): boolean per la scrittura 
  * sequenziale su file locale.
  */
+package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/** @class GestoreSalvataggi
+ *  @brief Classe concreta per la gestione dei salvataggi (di qualsiasi lista di oggetti scrivibili). 
+ */
 public class GestoreSalvataggi {
 
 
@@ -43,8 +51,19 @@ public class GestoreSalvataggi {
      * @see Scrivibile::getIntestazione()
      * @see Scrivibile::toRow()
      */
-    public static boolean salva(String nomeFile, List<Scrivibile> elementi) {
-        // TODO
-        return false;
+    public static boolean salva(String nomeFile, List<? extends Scrivibile> elementi) {
+        try ( PrintWriter pw = new PrintWriter(new BufferedWriter(new FileWriter(nomeFile)))){
+            if (!elementi.isEmpty()){
+                pw.println(elementi.get(0).getIntestazione());
+                
+                for (Scrivibile s: elementi){
+                    pw.println(s.toRow());
+                }
+                
+            }
+        } catch (IOException ex) {
+            return false;
+        }
+        return true;
     }
 }
