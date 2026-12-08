@@ -78,6 +78,7 @@ public class DocentiController implements Initializable {
     
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
+        aggiornaDocentiCard();
     }
     
     
@@ -143,7 +144,7 @@ public class DocentiController implements Initializable {
         
         modalitaModifica=false;
         
-        initCards();
+        
     }    
 
     
@@ -364,27 +365,5 @@ public class DocentiController implements Initializable {
             }
         }
     }
-    
-    
-
-    
-    /*METODI TEMPORANEI DI TEST*/
-
-    
-    private void initCards(){
-        for(int i=0;i<30;i++){
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/DocentiCard.fxml"));
-                Parent vista = loader.load();
-            
-                DocentiCardController cardController = loader.getController();
-                cardController.setController(this);
-            
-                tileDocenti.getChildren().addAll(vista);
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
-        }
-    }
-    
+   
 }
