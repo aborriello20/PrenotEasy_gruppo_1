@@ -60,11 +60,18 @@ public class PianoTest {
      *            getAule(),
      *            getEtichetta(),
      *            getFigli().
-     * Input: new Piano(NUMERO),
-     *        PIANO.getNumero(),
-     *        PIANO.getAule(),
-     *        PIANO.getEtichetta(),
-     *        PIANO.getFigli().
+     * Input:   NUMERO = 1,
+     *          PIANO = new Piano(NUMERO),
+     *          AULA1 = new Aula("CODICE1", "NOME1", "EDIFICIO1", 1, 101),
+     *          AULA2 = new Aula("CODICE2", "NOME2", "EDIFICIO2", 1, 102),
+     *          AULA3 = new Aula("CODICE3", "NOME3", "EDIFICIO3", 1, 104),
+     *          PIANO.addAula(AULA1),
+     *          PIANO.addAula(AULA2),
+     *          PIANO.addAula(AULA3),
+     *          PIANO.getNumero(),
+     *          PIANO.getAule(),
+     *          PIANO.getEtichetta(),
+     *          PIANO.getFigli().
      * Oracolo: NUMERO == PIANO.getNumero(),
      *          true == PIANO.getAule().contains(AULA1),
      *          true == PIANO.getAule().contains(AULA2),
@@ -99,7 +106,15 @@ public class PianoTest {
      *
      * ID: TC-PIA-02
      * Test item: PIANO.addAula(aula4).
-     * Input: new Aula("CODICE4", "NOME4", "EDIFICIO4", 1, 105),
+     * Input:   NUMERO = 1,
+     *          PIANO = new Piano(NUMERO),
+     *          AULA1 = new Aula("CODICE1", "NOME1", "EDIFICIO1", 1, 101),
+     *          AULA2 = new Aula("CODICE2", "NOME2", "EDIFICIO2", 1, 102),
+     *          AULA3 = new Aula("CODICE3", "NOME3", "EDIFICIO3", 1, 104),
+     *          PIANO.addAula(AULA1),
+     *          PIANO.addAula(AULA2),
+     *          PIANO.addAula(AULA3),
+     *        new Aula("CODICE4", "NOME4", "EDIFICIO4", 1, 105),
      *        PIANO.addAula(aula4).
      * Oracolo: true == PIANO.addAula(aula4),
      *          true == PIANO.getAule().contains(aula4),
@@ -119,7 +134,15 @@ public class PianoTest {
      *
      * ID: TC-PIA-03
      * Test item: PIANO.removeAula(AULA2).
-     * Input:   PIANO.removeAula(AULA2),
+     * Input:   NUMERO = 1,
+     *          PIANO = new Piano(NUMERO),
+     *          AULA1 = new Aula("CODICE1", "NOME1", "EDIFICIO1", 1, 101),
+     *          AULA2 = new Aula("CODICE2", "NOME2", "EDIFICIO2", 1, 102),
+     *          AULA3 = new Aula("CODICE3", "NOME3", "EDIFICIO3", 1, 104),
+     *          PIANO.addAula(AULA1),
+     *          PIANO.addAula(AULA2),
+     *          PIANO.addAula(AULA3),
+     *          PIANO.removeAula(AULA2),
      *          PIANO.removeAula(AULA2),
      *          PIANO.removeAula(AULA3),
      *          PIANO.removeAula(AULA1).
@@ -160,4 +183,25 @@ public class PianoTest {
         assertTrue(PIANO.getAule().isEmpty());
     }
 
+    /**
+     * @test
+     * @brief Metodo che testa toString()
+     *
+     * ID: TC-PIA-04
+     * Test item: PIANO.toString().
+     * Input:   NUMERO = 1,
+     *          PIANO = new Piano(NUMERO),
+     *          AULA1 = new Aula("CODICE1", "NOME1", "EDIFICIO1", 1, 101),
+     *          AULA2 = new Aula("CODICE2", "NOME2", "EDIFICIO2", 1, 102),
+     *          AULA3 = new Aula("CODICE3", "NOME3", "EDIFICIO3", 1, 104),
+     *          PIANO.addAula(AULA1),
+     *          PIANO.addAula(AULA2),
+     *          PIANO.addAula(AULA3),
+     *          PIANO.toString().
+     * Oracolo: "Piano " + NUMERO == PIANO.toString()
+     */
+    @Test
+    public void testToString(){
+        assertEquals("Piano " + NUMERO, PIANO.toString());
+    }
 }
