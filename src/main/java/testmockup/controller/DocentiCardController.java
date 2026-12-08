@@ -30,7 +30,7 @@ import javafx.stage.Stage;
 
 public class DocentiCardController implements Initializable {
     
-    private DocentiController controller;
+    private DocentiController docentiController;
     private Docente docente;
 
     @FXML
@@ -84,7 +84,7 @@ public class DocentiCardController implements Initializable {
      * @see DocentiController
      */
     public void setController(DocentiController controller){
-        this.controller=controller;
+        docentiController=controller;
     }
 
     /**
@@ -111,8 +111,8 @@ public class DocentiCardController implements Initializable {
     @FXML
     private void cercaPrenotazionePerDocente(ActionEvent event) {
         System.out.println("Premuto");
-        if(controller !=null){
-            controller.apriPrenotazioni(event);
+        if(docentiController !=null){
+            docentiController.apriPrenotazioni(event);
         }
     }
 
@@ -136,7 +136,7 @@ public class DocentiCardController implements Initializable {
      */
     @FXML
     private void modificaDocenteButtonPressed(ActionEvent event) {
-        controller.mostraModificaDocente(docente);
+        docentiController.mostraModificaDocente(docente);
     }
 
     /**
@@ -168,12 +168,12 @@ public class DocentiCardController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
-            ConfermaEliminazioneController controllerEliminazione = loader.getController();
+            ConfermaEliminazioneController eliminazioneController = loader.getController();
             
-            controllerEliminazione.setView("Rimuovi Docente", "Sei sicuro di voler eliminare il docente?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questo docente.");
+            eliminazioneController.setView("Rimuovi Docente", "Sei sicuro di voler eliminare il docente?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questo docente.");
             
-            controllerEliminazione.setDocente(docente);
-            controllerEliminazione.setDocentiController(controller);
+            eliminazioneController.setDocente(docente);
+            eliminazioneController.setDocentiController(docentiController);
             
             Stage stage = new Stage();
             stage.setTitle("Conferma Eliminazione");

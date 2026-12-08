@@ -30,6 +30,7 @@ public class PrenotazioniController implements Initializable {
     private boolean modalitaModifica;
     private GestoreApplicazione gestoreApplicazione;
     private ToolBarController toolBarController;
+    private Prenotazione prenotazione = null;
     
     @FXML
     private Button aggiungiButton;
@@ -43,14 +44,6 @@ public class PrenotazioniController implements Initializable {
     private Button annullaButton;
     @FXML
     private Button confermaButton;    
-    @FXML
-    private TextField nomeInput;
-    @FXML
-    private MenuButton attivitaInput;
-    @FXML
-    private TextField docenteInput;
-    @FXML
-    private TextField aulaInput;
     @FXML
     private RadioButton docenteRadioButton;
     @FXML
@@ -67,8 +60,6 @@ public class PrenotazioniController implements Initializable {
     private TextField searchbar;
     @FXML
     private TilePane tilePrenotazioni;
-    @FXML
-    private DatePicker inputData;
     @FXML
     private DatePicker inputFineRicorrenza;
     @FXML
@@ -93,6 +84,18 @@ public class PrenotazioniController implements Initializable {
     private Spinner<Integer> inputRicercaOraFine;
     @FXML
     private Spinner<Integer> inputRicercaMinutoFine;
+    @FXML
+    private TextField textInputNome;
+    @FXML
+    private MenuButton menuInputAttivita;
+    @FXML
+    private TextField textInputDocente;
+    @FXML
+    private TextField textInputAula;
+    @FXML
+    private DatePicker dateInputDataInizio;
+    @FXML
+    private HBox dateInputDataFine;
     
     
     
@@ -190,6 +193,8 @@ public class PrenotazioniController implements Initializable {
      * @see confermaButtonPressed(ActionEvent)
      */
      private void mostraAggiuntaPrenotazioni() {
+        prenotazione = null;
+         
         modalitaModifica=false;
         pannelloLaterale.setVisible(true);
         separatoreLaterale.setVisible(true);

@@ -154,7 +154,7 @@
                                     <Label text="Nome attività" />
                                  </children>
                               </HBox>
-                              <TextField fx:id="nomeInput" />
+                              <TextField fx:id="textInputNome" />
                            </children>
                         </VBox>
                         <VBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="164.0">
@@ -167,7 +167,7 @@
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <MenuButton fx:id="attivitaInput" mnemonicParsing="false" text="Seleziona attività">
+                                    <MenuButton fx:id="menuInputAttivita" mnemonicParsing="false" text="Seleziona attività">
                                       <items>
                                         <MenuItem mnemonicParsing="false" text="Lezione" />
                                         <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -189,7 +189,7 @@
                                     <Label text="Docente" />
                                  </children>
                               </HBox>
-                              <TextField fx:id="docenteInput" prefHeight="26.0" prefWidth="106.0" />
+                              <TextField fx:id="textInputDocente" prefHeight="26.0" prefWidth="106.0" />
                            </children>
                         </VBox>
                         <VBox prefHeight="100.0" prefWidth="164.0">
@@ -200,7 +200,7 @@
                                     <Label text="Aula" />
                                  </children>
                               </HBox>
-                              <TextField fx:id="aulaInput" />
+                              <TextField fx:id="textInputAula" />
                            </children>
                         </VBox>
                      </children>
@@ -217,14 +217,14 @@
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
                                  <children>
-                                    <DatePicker fx:id="inputData" />
+                                    <DatePicker fx:id="dateInputDataInizio" />
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
                         <VBox prefHeight="100.0" prefWidth="164.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
+                              <HBox fx:id="dateInputDataFine" alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
                                     <Label text="Fine Ricorrenza" />
