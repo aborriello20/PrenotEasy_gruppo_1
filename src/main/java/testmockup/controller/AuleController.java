@@ -429,20 +429,32 @@ public class AuleController implements Initializable {
     @FXML
     private void cercaAula(ActionEvent event) {
         tileAule.getChildren().clear();
+        String input = searchbar.getText();
         
         if(nomeRadioButton.isSelected()){
-            ricercaPerNome(searchbar.getText());
+            ricercaPerNome(input);
             return;
         }
         
         if(codiceRadioButton.isSelected()){
-            ricercaPerCodice(searchbar.getText());
+            ricercaPerCodice(input);
             return;
         }
         
         if(capienzaRadioButton.isSelected()){
-            ricercaPerCapienza(searchbar.getText());
-            
+            ricercaPerCapienza(input);
+            return;
+        }
+        ricercaGenerica(input);
+    }
+    
+    private void ricercaGenerica(String input){
+        tileAule.getChildren().clear();
+        
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
+            if(a.getNome().equalsIgnoreCase(input)||a.getCodice().equalsIgnoreCase(input)||a.getCapienza() == Integer.parseInt(input)){
+                aggiungiAulaCard(a);
+            }
         }
     }
     
@@ -450,7 +462,7 @@ public class AuleController implements Initializable {
         tileAule.getChildren().clear();
         
         for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-            if(a.getNome().equals(nome)){
+            if(a.getNome().equalsIgnoreCase(nome)){
                 aggiungiAulaCard(a);
             }
         }
@@ -460,7 +472,7 @@ public class AuleController implements Initializable {
         tileAule.getChildren().clear();
         
         for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-            if(a.getCodice().equals(codice)){
+            if(a.getCodice().equalsIgnoreCase(codice)){
                 aggiungiAulaCard(a);
             }     
         }
