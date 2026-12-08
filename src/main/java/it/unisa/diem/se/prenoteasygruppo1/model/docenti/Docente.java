@@ -9,12 +9,7 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
-
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
-import java.util.Objects;
-
-
-
 
 /**
  * @brief Un singolo Docente
@@ -115,6 +110,7 @@ public class Docente implements Scrivibile {
 
     /**
      * @copydoc Scrivibile::getIntestazione
+     * @return una String "NOME;COGNOME;EMAIL"
      */
     @Override
     public String getIntestazione() {
@@ -126,7 +122,6 @@ public class Docente implements Scrivibile {
      */
     @Override
     public String toRow() {
-        // TODO
         return nome+";"+cognome+";"+email;
     }
 
