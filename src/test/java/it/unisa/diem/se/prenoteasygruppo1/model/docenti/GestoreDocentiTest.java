@@ -105,8 +105,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa il costruttore e lo stato iniziale del gestore
-         *
-     * ID: TC *GDO *01
+     *
+     * ID: TC-GDO-01
      * Test item: GestoreDocenti(IntPrenotazioniDocenti, String),
      *            getDocenti(),
      *            getDocentiConEmail(String).
@@ -125,8 +125,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa addDocente(Docente) e il rifiuto di email duplicate
-         *
-     * ID: TC *GDO *02
+     *
+     * ID: TC-GDO-02
      * Test item: addDocente(Docente),
      *            getDocenti().
      * Input: gestore.addDocente(docente1),
@@ -155,8 +155,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa modificaDocente(Docente, String, String)
-         *
-     * ID: TC *GDO *03
+     *
+     * ID: TC-GDO-03
      * Test item: modificaDocente(Docente, String, String),
      *            getDocenti().
      * Input: gestore.modificaDocente(docente3, "Giuseppe", "Verdi"),
@@ -190,8 +190,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa removeDocente(Docente) e la rimozione a cascata
-         *
-     * ID: TC *GDO *04
+     *
+     * ID: TC-GDO-04
      * Test item: removeDocente(Docente),
      *            getDocenti().
      * Input: gestore.removeDocente(docente3),
@@ -225,8 +225,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa getDocentiConNome(String) e getDocentiConCognome(String)
-         *
-     * ID: TC *GDO *05
+     *
+     * ID: TC-GDO-05
      * Test item: getDocentiConNome(String),
      *            getDocentiConCognome(String).
      * Input: gestore.getDocentiConNome("mar"),
@@ -269,8 +269,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa getDocentiConEmail(String)
-         *
-     * ID: TC *GDO *06
+     *
+     * ID: TC-GDO-06
      * Test item: getDocentiConEmail(String).
      * Input: gestore.getDocentiConEmail(EMAIL_2),
      *        gestore.getDocentiConEmail("inesistente@unisa.it").
@@ -289,8 +289,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa fromRow(String) su righe valide, con spazi e non valide
-         *
-     * ID: TC *GDO *07
+     *
+     * ID: TC-GDO-07
      * Test item: fromRow(String),
      *            getDocenti().
      * Input: gestore.fromRow("Anna Maria;Bianchi;  am.bianchi@unisa.it  "),
@@ -318,8 +318,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa getDocenti() dopo aggiunte e rimozioni
-         *
-     * ID: TC *GDO *08
+     *
+     * ID: TC-GDO-08
      * Test item: getDocenti().
      * Input: gestore.addDocente(docente1),
      *        gestore.addDocente(docente2),
@@ -354,8 +354,8 @@ public class GestoreDocentiTest {
     /**
      * @test
      * @brief Metodo che testa il salvataggio su file tramite addDocente e removeDocente, anche su percorso non valido
-         *
-     * ID: TC *GDO *09
+     *
+     * ID: TC-GDO-09
      * Test item: addDocente(Docente),
      *             removeDocente(Docente),
      *             salva().
