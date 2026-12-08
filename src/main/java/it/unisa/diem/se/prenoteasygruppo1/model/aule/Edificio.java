@@ -66,7 +66,7 @@ public class Edificio implements NodoAlberoAule {
      */
     public List<Piano> getPiani() {
         
-        return new LinkedList(piani.values());
+        return new LinkedList<Piano>(piani.values());
     }
 
     /**
@@ -115,7 +115,7 @@ public class Edificio implements NodoAlberoAule {
     boolean addAula(Aula aula) {        
         int numeroPiano = aula.getPiano();
         boolean res;
-        if(!this.piani.containsKey(aula)){
+        if(!this.piani.containsKey(numeroPiano)){
             Piano piano=new Piano(numeroPiano);
             res=piano.addAula(aula);
             this.piani.put(numeroPiano, piano);
@@ -141,7 +141,7 @@ public class Edificio implements NodoAlberoAule {
      */
     boolean removeAula(Aula aula) {
         int numeroPiano = aula.getPiano();
-        if(!this.piani.containsKey(aula)){
+        if(!this.piani.containsKey(numeroPiano)){
             return false;
         }
         Piano piano=this.piani.get(numeroPiano);
