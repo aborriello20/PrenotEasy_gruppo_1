@@ -12,8 +12,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /** @class GestoreSalvataggi
  *  @brief Classe concreta per la gestione dei salvataggi (di qualsiasi lista di oggetti scrivibili). 
