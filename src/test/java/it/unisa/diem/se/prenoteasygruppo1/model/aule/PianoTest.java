@@ -4,7 +4,6 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
-import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
