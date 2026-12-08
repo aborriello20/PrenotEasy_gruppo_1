@@ -3,6 +3,8 @@ package testmockup.controller;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.beans.binding.Bindings;
@@ -350,23 +352,6 @@ public class PrenotazioniController implements Initializable {
     }
 
     
-    /**
-     * @brief Gestisce la pressione del pulsante per l'esecuzione della ricerca.
-     * 
-     * Il metodo viene invocato in seguito all'attivazione del pulsante di ricerca.
-     * 
-     * Attualmente non contiene istruzioni.
-     * 
-     * @param[in] event Evento generato dall'attivazione del pulsante di ricerca.
-     * 
-     * @note La logica di ricerca delle prenotazioni deve ancora essere implementata.
-     *  Deve tenere conto del criterio selezionato attraverso i RadioButton e i valori inseriti nei campi.
-     * 
-     * 
-     */
-    @FXML
-    private void searchButtonPressed(ActionEvent event) {
-    }
     
     
     private void initSpinners(){
@@ -428,6 +413,61 @@ public class PrenotazioniController implements Initializable {
         public void rimuoviPrenotazione(Prenotazione prenotazione){
         gestoreApplicazione.getGestorePrenotazioni().removePrenotazione(prenotazione);     //booleano, sfrutta il tipo di ritorno
         aggiornaPrenotazioniCard();     
+    }
+
+    @FXML
+    private void cercaPrenotazione(ActionEvent event) {
+        tilePrenotazioni.getChildren().clear();
+        
+        if(docenteRadioButton.isPressed()){
+            ricercaPerDocente(searchbar.getText());
+            return;
+        }
+        
+        if(aulaRadioButton.isPressed()){
+            ricercaPerAula(searchbar.getText());
+        }
+    }
+    
+    private void ricercaPerDocente(String docente){
+        tilePrenotazioni.getChildren().clear();
+        
+        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            if(p.getDocente().getNome().equalsIgnoreCase(docente) || p.getDocente().getCognome().equalsIgnoreCase(docente) || p.getDocente().getEmail().equalsIgnoreCase(docente)){
+                aggiungiPrenotazioneCard(p);
+            }
+        }
+    }
+    
+    private void ricercaPerAula(String aula){
+        tilePrenotazioni.getChildren().clear();
+        
+        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            if(p.getAula().getNome().equalsIgnoreCase(aula) || p.getAula().getCodice().equalsIgnoreCase(aula)){
+                aggiungiPrenotazioneCard(p);
+            }
+        }
+    }
+    
+
+    @FXML
+    private void cercaPerData(ActionEvent event) {
+        tilePrenotazioni.getChildren().clear();
+
+        LocalDate data = inputRicercaData.getValue();
+        if (data == null) {
+            return; 
+        }
+
+        LocalTime inizio = LocalTime.of(inputRicercaOraInizio.getValue(), inputRicercaMinutoInizio.getValue());
+        LocalTime fine   = LocalTime.of(inputRicercaOraFine.getValue(),   inputRicercaMinutoFine.getValue());
+
+        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            if (p.getData().equals(data) && p.getOraInizio().isBefore(fine) && p.getOraFine().isAfter(inizio)) {
+                aggiungiPrenotazioneCard(p);
+            }
+        }
+        
     }
 
 }

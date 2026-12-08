@@ -441,9 +441,20 @@ public class DocentiController implements Initializable {
         }
         if(emailRadioButton.isSelected()){
             ricercaPerEmail(searchbar.getText());
+            return;
         }
+        
     }
     
+    private void ricercaGenerica(String input){
+        tileDocenti.getChildren().clear();
+        
+        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
+            if(d.getNome().equalsIgnoreCase(input) || d.getCognome().equalsIgnoreCase(input) || d.getEmail().equalsIgnoreCase(input)){
+                aggiungiDocenteCard(d);
+            }
+        }
+    }
     
     private void ricercaPerNome(String nome){
         tileDocenti.getChildren().clear();
