@@ -432,9 +432,46 @@ public class DocentiController implements Initializable {
         tileDocenti.getChildren().clear();
         
         if(nomeRadioButton.isSelected()){
-            
+            ricercaPerNome(searchbar.getText());
             return;
+        }
+        if(cognomeRadioButton.isSelected()){
+            ricercaPerCognome(searchbar.getText());
+            return;
+        }
+        if(emailRadioButton.isSelected()){
+            ricercaPerEmail(searchbar.getText());
+        }
+    }
+    
+    
+    private void ricercaPerNome(String nome){
+        tileDocenti.getChildren().clear();
+        
+        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
+            if(d.getNome().equalsIgnoreCase(nome)){
+                aggiungiDocenteCard(d);
+            }
+        }
+    }
+    
+    private void ricercaPerCognome(String cognome){
+        tileDocenti.getChildren().clear();
+        
+        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
+            if(d.getCognome().equalsIgnoreCase(cognome)){
+                aggiungiDocenteCard(d);
+            }
         }
     }
    
+     private void ricercaPerEmail(String email){
+        tileDocenti.getChildren().clear();
+        
+        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
+            if(d.getEmail().equalsIgnoreCase(email)){
+                aggiungiDocenteCard(d);
+            }
+        }
+    }
 }
