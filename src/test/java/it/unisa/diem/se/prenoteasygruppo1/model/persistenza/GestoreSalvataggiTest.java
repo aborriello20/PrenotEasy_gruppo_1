@@ -40,6 +40,7 @@ public class GestoreSalvataggiTest {
     
     @BeforeEach
     public void setUp() {
+        new GestoreSalvataggi();
         file = new File(cartella, "salvataggio.csv");
         aula1 = new Aula("AB12345CD", "De Candia", "E1", 0, 100);
         aula2 = new Aula("EF67890GH", "Aula Due", "E2", 1, 50);
