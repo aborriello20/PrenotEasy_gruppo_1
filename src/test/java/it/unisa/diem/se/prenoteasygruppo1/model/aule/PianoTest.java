@@ -1,127 +1,164 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file PianoTest.java
+ * @brief Il file contiene la classe che testa la classe Piano.
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
+ * @brief Test della classe Piano
  *
- * @author Antonio
+ * @see NodoAlberoAule
+ * @see Piano
+ * @see Edificio
+ * @see Aula
  */
 public class PianoTest {
-    
+
+    private Piano PIANO;
+    private int NUMERO;
+    private Aula AULA1;
+    private Aula AULA2;
+    private Aula AULA3;
+
     public PianoTest() {
     }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
+
     @BeforeEach
     public void setUp() {
+        NUMERO = 1;
+        PIANO = new Piano(NUMERO);
+        AULA1 = new Aula("CODICE1", "NOME1", "EDIFICIO1", 1, 101);
+        AULA2 = new Aula("CODICE2", "NOME2", "EDIFICIO2", 1, 102);
+        AULA3 = new Aula("CODICE3", "NOME3", "EDIFICIO3", 1, 104);
+
+        PIANO.addAula(AULA1);
+        PIANO.addAula(AULA2);
+        PIANO.addAula(AULA3);
     }
-    
+
     @AfterEach
     public void tearDown() {
+        NUMERO = 0;
+        PIANO = null;
+        AULA1 = null;
+        AULA2 = null;
+        AULA3 = null;
     }
 
     /**
-     * Test of getNumero method, of class Piano.
+     * @test
+     * @brief Metodo che testa il costruttore e i getter
+     *
+     * ID: TC-PIA-01
+     * Test item: Piano(int numero),
+     *            getNumero(),
+     *            getAule(),
+     *            getEtichetta(),
+     *            getFigli().
+     * Input: new Piano(NUMERO),
+     *        PIANO.getNumero(),
+     *        PIANO.getAule(),
+     *        PIANO.getEtichetta(),
+     *        PIANO.getFigli().
+     * Oracolo: NUMERO == PIANO.getNumero(),
+     *          true == PIANO.getAule().contains(AULA1),
+     *          true == PIANO.getAule().contains(AULA2),
+     *          true == PIANO.getAule().contains(AULA3),
+     *          3 == PIANO.getAule().size(),
+     *          ("Piano " + NUMERO).equals(PIANO.getEtichetta()),
+     *          true == PIANO.getFigli().contains(AULA1),
+     *          true == PIANO.getFigli().contains(AULA2),
+     *          true == PIANO.getFigli().contains(AULA3),
+     *          3 == PIANO.getFigli().size().
      */
     @Test
-    public void testGetNumero() {
-        System.out.println("getNumero");
-        Piano instance = null;
-        int expResult = 0;
-        int result = instance.getNumero();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    void testCostruttoreEGetter() {
+        assertEquals(NUMERO, PIANO.getNumero());
+
+        assertTrue(PIANO.getAule().contains(AULA1));
+        assertTrue(PIANO.getAule().contains(AULA2));
+        assertTrue(PIANO.getAule().contains(AULA3));
+        assertEquals(3, PIANO.getAule().size());
+
+        assertEquals("Piano " + NUMERO, PIANO.getEtichetta());
+
+        assertTrue(PIANO.getFigli().contains(AULA1));
+        assertTrue(PIANO.getFigli().contains(AULA2));
+        assertTrue(PIANO.getFigli().contains(AULA3));
+        assertEquals(3, PIANO.getFigli().size());
     }
 
     /**
-     * Test of getAule method, of class Piano.
-     */
-    @Test
-    public void testGetAule() {
-        System.out.println("getAule");
-        Piano instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.getAule();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of addAula method, of class Piano.
+     * @test
+     * @brief Metodo che testa addAula(Aula)
+     *
+     * ID: TC-PIA-02
+     * Test item: PIANO.addAula(aula4).
+     * Input: new Aula("CODICE4", "NOME4", "EDIFICIO4", 1, 105),
+     *        PIANO.addAula(aula4).
+     * Oracolo: true == PIANO.addAula(aula4),
+     *          true == PIANO.getAule().contains(aula4),
+     *          4 == PIANO.getAule().size().
      */
     @Test
     public void testAddAula() {
-        System.out.println("addAula");
-        Aula aula = null;
-        Piano instance = null;
-        boolean expResult = false;
-        boolean result = instance.addAula(aula);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Aula aula4 = new Aula("CODICE4", "NOME4", "EDIFICIO4", 1, 105);
+        assertTrue(PIANO.addAula(aula4));
+        assertTrue(PIANO.getAule().contains(aula4));
+        assertEquals(4, PIANO.getAule().size());
     }
 
     /**
-     * Test of removeAula method, of class Piano.
+     * @test
+     * @brief Metodo che testa removeAula(Aula)
+     *
+     * ID: TC-PIA-03
+     * Test item: PIANO.removeAula(AULA2).
+     * Input:   PIANO.removeAula(AULA2),
+     *          PIANO.removeAula(AULA2),
+     *          PIANO.removeAula(AULA3),
+     *          PIANO.removeAula(AULA1).
+     * Oracolo: true == PIANO.removeAula(AULA2),
+     *          false == PIANO.getAule().contains(AULA2),
+     *          true == PIANO.getAule().contains(AULA1),
+     *          true == PIANO.getAule().contains(AULA3),
+     *          2 == PIANO.getAule().size(),
+     *          
+     *          false == PIANO.removeAula(AULA2),
+     *          
+     *          true == PIANO.removeAula(AULA3),
+     *          false == PIANO.getAule().contains(AULA3),
+     *          true == PIANO.getAule().contains(AULA1),
+     *          1 == PIANO.getAule().size(),
+     * 
+     *          true == PIANO.removeAula(AULA1),
+     *          false == PIANO.getAule().contains(AULA1),
+     *          ture == PIANO.getAule().isEmpty().
      */
     @Test
     public void testRemoveAula() {
-        System.out.println("removeAula");
-        Aula aula = null;
-        Piano instance = null;
-        boolean expResult = false;
-        boolean result = instance.removeAula(aula);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        assertTrue(PIANO.removeAula(AULA2));
+        assertFalse(PIANO.getAule().contains(AULA2));
+        assertTrue(PIANO.getAule().contains(AULA1));
+        assertTrue(PIANO.getAule().contains(AULA3));
+        assertEquals(2, PIANO.getAule().size());
+
+        assertFalse(PIANO.removeAula(AULA2));
+
+        assertTrue(PIANO.removeAula(AULA3));
+        assertTrue(PIANO.getAule().contains(AULA1));
+        assertFalse(PIANO.getAule().contains(AULA3));
+        assertEquals(1, PIANO.getAule().size());
+
+        assertTrue(PIANO.removeAula(AULA1));
+        assertFalse(PIANO.getAule().contains(AULA1));
+        assertTrue(PIANO.getAule().isEmpty());
     }
 
-    /**
-     * Test of getEtichetta method, of class Piano.
-     */
-    @Test
-    public void testGetEtichetta() {
-        System.out.println("getEtichetta");
-        Piano instance = null;
-        String expResult = "";
-        String result = instance.getEtichetta();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getFigli method, of class Piano.
-     */
-    @Test
-    public void testGetFigli() {
-        System.out.println("getFigli");
-        Piano instance = null;
-        List<NodoAlberoAule> expResult = null;
-        List<NodoAlberoAule> result = instance.getFigli();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-    
 }
