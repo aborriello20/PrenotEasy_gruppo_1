@@ -43,12 +43,6 @@ public class CardAuleController implements Initializable {
     @FXML
     private Label capienzaLabel;
     @FXML
-    private Button prenotazioniButton;
-    @FXML
-    private Button modificaButton;
-    @FXML
-    private Button rimuoviButton;
-    @FXML
     private HBox card;
 
     /**
@@ -117,7 +111,7 @@ public class CardAuleController implements Initializable {
     private void prenotazioniButtonPressed(ActionEvent event) {
         System.out.println("Premuto");
         if(auleController !=null){
-            auleController.apriPrenotazioni(event);
+            auleController.apriPrenotazioniAula(aula);
             
         }
     }

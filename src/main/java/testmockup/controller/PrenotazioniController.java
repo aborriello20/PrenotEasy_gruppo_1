@@ -356,10 +356,10 @@ public class PrenotazioniController implements Initializable {
     
     private void initSpinners(){
         //INPUT
-        SpinnerValueFactory<Integer> valueFactoryOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        SpinnerValueFactory<Integer> valueFactoryOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
         inputOraInizio.setValueFactory(valueFactoryOraInizio);
         
-        SpinnerValueFactory<Integer> valueFactoryOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        SpinnerValueFactory<Integer> valueFactoryOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
         inputOraFine.setValueFactory(valueFactoryOraFine);
         
         SpinnerValueFactory<Integer> valueFactoryMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
@@ -369,10 +369,10 @@ public class PrenotazioniController implements Initializable {
         inputMinutoFine.setValueFactory(valueFactoryMinutiFine);
         
         //RICERCA
-        SpinnerValueFactory<Integer> valueFactoryRicercaOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        SpinnerValueFactory<Integer> valueFactoryRicercaOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
         inputRicercaOraInizio.setValueFactory(valueFactoryRicercaOraInizio);
         
-        SpinnerValueFactory<Integer> valueFactoryRicercaOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,24,12,1);
+        SpinnerValueFactory<Integer> valueFactoryRicercaOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
         inputRicercaOraFine.setValueFactory(valueFactoryRicercaOraFine);
         
         SpinnerValueFactory<Integer> valueFactoryRicercaMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
@@ -406,7 +406,7 @@ public class PrenotazioniController implements Initializable {
                 tilePrenotazioni.getChildren().add(card);
                 
             }catch(IOException e){
-                
+                e.printStackTrace();
             }
         }
         
@@ -419,17 +419,17 @@ public class PrenotazioniController implements Initializable {
     private void cercaPrenotazione(ActionEvent event) {
         tilePrenotazioni.getChildren().clear();
         
-        if(docenteRadioButton.isPressed()){
+        if(docenteRadioButton.isSelected()){
             ricercaPerDocente(searchbar.getText());
             return;
         }
         
-        if(aulaRadioButton.isPressed()){
+        if(aulaRadioButton.isSelected()){
             ricercaPerAula(searchbar.getText());
         }
     }
     
-    private void ricercaPerDocente(String docente){
+    public void ricercaPerDocente(String docente){
         tilePrenotazioni.getChildren().clear();
         
         for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
@@ -439,7 +439,7 @@ public class PrenotazioniController implements Initializable {
         }
     }
     
-    private void ricercaPerAula(String aula){
+    public void ricercaPerAula(String aula){
         tilePrenotazioni.getChildren().clear();
         
         for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){

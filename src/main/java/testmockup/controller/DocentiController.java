@@ -92,6 +92,8 @@ public class DocentiController implements Initializable {
     }
     
     
+    
+    
     /**
      * @brief Richiede l'apertura della schermata dedicata alle prenotazioni.
      * 
@@ -108,6 +110,12 @@ public class DocentiController implements Initializable {
         if(toolBarController !=null){
              toolBarController.apriPrenotazioni(event);
         }
+     }
+     
+     public void apriPrenotazioniDocente(Docente docente){
+         if(toolBarController!=null){
+             toolBarController.apriPrenotazioniDocente(docente);
+         }
      }
     
      
@@ -332,69 +340,14 @@ public class DocentiController implements Initializable {
         pannelloLaterale.setVisible(false);
         separatoreLaterale.setVisible(false);
     }
-
     
-    /**
-    * @brief Gestisce la selezione del criterio di ricerca tramite email.
-    *
-    * Il metodo viene associato all'attivazione del RadioButton relativo
-    * alla ricerca dei docenti attraverso il loro indirizzo email.
-    *
-    * Attualmente non contiene istruzioni operative.
-    *
-    * @param[in] event Evento generato dalla selezione del RadioButton.
-    *
-    * @note La gestione effettiva della ricerca tramite email deve ancora
-    *       essere implementata.
-    *
-    * @see cognomeRadioButtonPressed(ActionEvent)
-    * @see nomeRadioButtonPressed(ActionEvent)
-    */
-    @FXML
-    private void emailRadioButtonPressed(ActionEvent event) {
+    public void rimuoviDocente(Docente docente){
+        gestoreApplicazione.getGestoreDocenti().removeDocente(docente);     //booleano, sfrutta il tipo di ritorno
+        aggiornaDocentiCard();     
     }
 
-    
-    /**
-    * @brief Gestisce la selezione del criterio di ricerca tramite cognome.
-    *
-    * Il metodo viene associato all'attivazione del RadioButton relativo
-    * alla ricerca dei docenti attraverso il loro cognome.
-    *
-    * Attualmente non contiene istruzioni operative.
-    *
-    * @param[in] event Evento generato dalla selezione del RadioButton.
-    *
-    * @note La gestione effettiva della ricerca tramite cognome deve ancora
-    *       essere implementata.
-    *
-    * @see emailRadioButtonPressed(ActionEvent)
-    * @see nomeRadioButtonPressed(ActionEvent)
-    */
-    @FXML
-    private void cognomeRadioButtonPressed(ActionEvent event) {
-    }
-    
-    
-/**
-    * @brief Gestisce la selezione del criterio di ricerca tramite nome.
-    *
-    * Il metodo viene associato all'attivazione del RadioButton relativo
-    * alla ricerca dei docenti attraverso il loro nome.
-    *
-    * Attualmente non contiene istruzioni operative.
-    *
-    * @param[in] event Evento generato dalla selezione del RadioButton.
-    *
-    * @note La gestione effettiva della ricerca tramite nome deve ancora
-    *       essere implementata.
-    *
-    * @see cognomeRadioButtonPressed(ActionEvent)
-    * @see emailRadioButtonPressed(ActionEvent)
-    */
-    @FXML
-    private void nomeRadioButtonPressed(ActionEvent event) {
-    }
+
+    /*METODI PER POPOLARE*/
     
     public void aggiornaDocentiCard(){
         tileDocenti.getChildren().clear();
@@ -418,15 +371,15 @@ public class DocentiController implements Initializable {
                 tileDocenti.getChildren().add(card);
                 
             }catch(IOException e){
-                
+                e.printStackTrace();
             }
     }
     
-    public void rimuoviDocente(Docente docente){
-        gestoreApplicazione.getGestoreDocenti().removeDocente(docente);     //booleano, sfrutta il tipo di ritorno
-        aggiornaDocentiCard();     
-    }
 
+
+    
+    /*FUNZIONALITA DI RICERCA*/
+    
     @FXML
     private void cercaDocente(ActionEvent event) {
         tileDocenti.getChildren().clear();

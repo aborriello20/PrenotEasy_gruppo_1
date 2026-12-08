@@ -112,7 +112,7 @@ public class DocentiCardController implements Initializable {
     private void cercaPrenotazionePerDocente(ActionEvent event) {
         System.out.println("Premuto");
         if(docentiController !=null){
-            docentiController.apriPrenotazioni(event);
+            docentiController.apriPrenotazioniDocente(docente);
         }
     }
 

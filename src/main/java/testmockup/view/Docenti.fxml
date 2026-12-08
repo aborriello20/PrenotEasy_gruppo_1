@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -48,12 +48,12 @@
 
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <children>
-                                    <RadioButton fx:id="emailRadioButton" onAction="#emailRadioButtonPressed" text="Email">
+                                    <RadioButton fx:id="emailRadioButton" text="Email">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="ricercaRadio" />
                                  </toggleGroup></RadioButton>
-                                    <RadioButton fx:id="cognomeRadioButton" onAction="#cognomeRadioButtonPressed" text="Cognome" toggleGroup="$ricercaRadio" />
-                                    <RadioButton fx:id="nomeRadioButton" onAction="#nomeRadioButtonPressed" text="Nome" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="cognomeRadioButton" text="Cognome" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="nomeRadioButton" text="Nome" toggleGroup="$ricercaRadio" />
                                 </children>
                             </HBox>
                         </children>

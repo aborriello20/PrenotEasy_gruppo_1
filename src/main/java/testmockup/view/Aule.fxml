@@ -49,12 +49,12 @@
 
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <children>
-                                    <RadioButton fx:id="nomeRadioButton" onAction="#nomeRadioButtonPressed" text="Nome">
+                                    <RadioButton fx:id="nomeRadioButton" text="Nome">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="ricercaRadio" />
                                  </toggleGroup></RadioButton>
-                                    <RadioButton fx:id="codiceRadioButton" onAction="#codiceRadioButtonPressed" text="Codice" toggleGroup="$ricercaRadio" />
-                                    <RadioButton fx:id="capienzaRadioButton" onAction="#capienzaRadioButtonPressed" text="Capienza" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="codiceRadioButton" text="Codice" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="capienzaRadioButton" text="Capienza" toggleGroup="$ricercaRadio" />
                                 </children>
                             </HBox>
                         </children>

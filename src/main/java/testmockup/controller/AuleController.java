@@ -52,10 +52,6 @@ public class AuleController implements Initializable {
     @FXML
     private Label titoloPannelloLaterale;
     @FXML
-    private HBox campoCodiceUnivoco;
-    @FXML
-    private HBox campoPianoEdificio;
-    @FXML
     private Button confermaButton;
     @FXML
     private TreeView<NodoAlberoAule> treeEdifici;  //String per il test. Non so se saranno String alla fine.
@@ -89,6 +85,10 @@ public class AuleController implements Initializable {
     private TextField textInputPiano;
     @FXML
     private TextField textInputCapienza;
+    @FXML
+    private HBox campoCodiceUnivoco;
+    @FXML
+    private HBox campoPianoEdificio;
     
 
 
@@ -137,6 +137,12 @@ public class AuleController implements Initializable {
      if(toolBarController !=null){
          toolBarController.apriPrenotazioni(event);
      }   
+    }
+    
+    public void apriPrenotazioniAula(Aula aula){
+        if(toolBarController!=null){
+            toolBarController.apriPrenotazioniAula(aula);
+        }
     }
     
     
@@ -304,8 +310,18 @@ public class AuleController implements Initializable {
         String codice = textInputCodice.getText();
         String nome = textInputNome.getText();
         String edificio = textInputEdificio.getText();
-        int piano = Integer.parseInt(textInputPiano.getText());
-        int capienza = Integer.parseInt(textInputCapienza.getText());
+        
+        int piano;
+        int capienza;    
+        try{
+            piano = Integer.parseInt(textInputPiano.getText());
+            capienza = Integer.parseInt(textInputCapienza.getText());
+        } catch(NumberFormatException e){
+            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setVisible(true);
+            return;
+        }
+        
         
         if(nome.isEmpty() || edificio.isEmpty() || capienza <=0 || (!modalitaModifica && codice.isEmpty())){
             errorLabel.setText("Uno o più campi errati");
@@ -348,70 +364,15 @@ public class AuleController implements Initializable {
         separatoreLaterale.setVisible(false);
         pannelloLaterale.setVisible(false);
     }
-
     
     
-    /**
-     * @brief Gestisce la selezione del criterio di ricerca per nome dell'aula.
-     * 
-     * Il metodo viene associato all'attivazione del RadioButton
-     *  relativo alla ricerca per nome.
-     * 
-     * Attualmente non contiene istruzioni.
-     * 
-     * @param[in] event Evento generato dalla selezione del RadioButton.
-     * 
-     * @note La gestione effettiva della ricerca per nome deve ancora essere implementata.
-     * 
-     * @see codiceRadioButtonPressed(ActionEvent)
-     * @see capienzaRadioButtonPressed(ActionEvent)
-     * 
-     */
-    @FXML
-    private void nomeRadioButtonPressed(ActionEvent event) {
-    }
-
-        /**
-     * @brief Gestisce la selezione del criterio di ricerca per codice dell'aula.
-     * 
-     * Il metodo viene associato all'attivazione del RadioButton
-     *  relativo alla ricerca per codice.
-     * 
-     * Attualmente non contiene istruzioni.
-     * 
-     * @param[in] event Evento generato dalla selezione del RadioButton.
-     * 
-     * @note La gestione effettiva della ricerca per codice deve ancora essere implementata.
-     * 
-     * @see nomeRadioButtonPressed(ActionEvent)
-     * @see capienzaRadioButtonPressed(ActionEvent)
-     * 
-     */
-    @FXML
-    private void codiceRadioButtonPressed(ActionEvent event) {
+    public void rimuoviAula(Aula aula){
+        gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
+        aggiornaAuleCard();     
     }
     
     
-        /**
-     * @brief Gestisce la selezione del criterio di ricerca per capienza dell'aula.
-     * 
-     * Il metodo viene associato all'attivazione del RadioButton
-     *  relativo alla ricerca per capienza.
-     * 
-     * Attualmente non contiene istruzioni.
-     * 
-     * @param[in] event Evento generato dalla selezione del RadioButton.
-     * 
-     * @note La gestione effettiva della ricerca per capienza deve ancora essere implementata.
-     * 
-     * @see codiceRadioButtonPressed(ActionEvent)
-     * @see nomeRadioButtonPressed(ActionEvent)
-     * 
-     */
-    @FXML
-    private void capienzaRadioButtonPressed(ActionEvent event) {
-    }
-    
+    /*METODI PER POPOLARE*/
     
     private void aggiornaAlbero() {
 
@@ -450,37 +411,36 @@ public class AuleController implements Initializable {
     
     private void aggiungiAulaCard(Aula a){
         try{
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
-                Parent card = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
+            Parent card = loader.load();
                 
-                CardAuleController controller = loader.getController();
-                controller.setController(this);
-                controller.setCardAula(a);
-                
-                tileAule.getChildren().add(card);
-            }catch(IOException ex){}
+            CardAuleController controller = loader.getController();
+            controller.setController(this);
+            controller.setCardAula(a);
+              
+            tileAule.getChildren().add(card);
+        }catch(IOException ex){
+            ex.printStackTrace();
+        }
     }
-
-    public void rimuoviAula(Aula aula){
-        gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
-        aggiornaAuleCard();     
-    }
-
+ 
+    /*FUNZIONALITA DI RICERCA*/
+    
     @FXML
     private void cercaAula(ActionEvent event) {
         tileAule.getChildren().clear();
         
-        if(nomeRadioButton.isPressed()){
+        if(nomeRadioButton.isSelected()){
             ricercaPerNome(searchbar.getText());
             return;
         }
         
-        if(codiceRadioButton.isPressed()){
+        if(codiceRadioButton.isSelected()){
             ricercaPerCodice(searchbar.getText());
             return;
         }
         
-        if(capienzaRadioButton.isPressed()){
+        if(capienzaRadioButton.isSelected()){
             ricercaPerCapienza(searchbar.getText());
             
         }

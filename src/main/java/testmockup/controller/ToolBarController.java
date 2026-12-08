@@ -5,6 +5,8 @@
  */
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import testmockup.controller.MenuController;
 import java.io.IOException;
 import java.net.URL;
@@ -28,14 +30,6 @@ public class ToolBarController implements Initializable {
     
     @FXML
     private BorderPane mainBorderPane;
-    @FXML
-    private Button prenotazioniButton;
-    @FXML
-    private Button homeButton;
-    @FXML
-    private Button docentiButton;
-    @FXML
-    private Button auleButton;
 
     /**
     * @brief Inizializza il controller della barra di navigazione e carica la schermata iniziale.
@@ -155,7 +149,7 @@ public class ToolBarController implements Initializable {
     * @see DocentiController
     */
 
-    private void caricaVista(String fxml) {
+    private Object caricaVista(String fxml) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/" + fxml));
             Parent vista = loader.load();
@@ -184,11 +178,31 @@ public class ToolBarController implements Initializable {
             }
 
             mainBorderPane.setCenter(vista);
+            return controller;
         } catch (IOException ex) {
             ex.printStackTrace();
+            return null;
+        }
+    }
+    
+    public void apriPrenotazioniDocente(Docente docente){
+        Object controller = caricaVista("Prenotazioni.fxml");
+        
+        if(controller instanceof PrenotazioniController){
+            ((PrenotazioniController) controller).ricercaPerDocente(docente.getEmail());
+        }
+    }
+    
+    public void apriPrenotazioniAula(Aula aula){
+        Object controller = caricaVista("Prenotazioni.fxml");
+        
+        if(controller instanceof PrenotazioniController){
+            ((PrenotazioniController) controller).ricercaPerAula(aula.getCodice());
         }
     }
 
+    
+    
     
     
     
