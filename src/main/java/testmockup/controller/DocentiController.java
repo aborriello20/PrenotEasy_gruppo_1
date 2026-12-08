@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
@@ -20,6 +21,8 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 
 public class DocentiController implements Initializable {
@@ -413,6 +416,11 @@ public class DocentiController implements Initializable {
                 
             }
         }
+    }
+    
+    public void rimuoviDocente(Docente docente){
+        gestoreApplicazione.getGestoreDocenti().removeDocente(docente);     //booleano, sfrutta il tipo di ritorno
+        aggiornaDocentiCard();     
     }
    
 }

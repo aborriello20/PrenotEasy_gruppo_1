@@ -9,6 +9,9 @@
  */
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
+import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -23,18 +26,26 @@ import javafx.stage.Stage;
 
 public class ConfermaEliminazioneController implements Initializable {
     
+    private Docente docente=null;
+    private DocentiController docentiController;
     
+    private Aula aula=null;
+    private AuleController auleController;
+    
+    private Prenotazione prenotazione=null;
+    private PrenotazioniController prenotazioniController;
+     
 
     @FXML
     private Button annullaEliminazioneButton;
-    @FXML
-    private Button eliminaDocenteButton;
     @FXML
     private Label titoloLabel;
     @FXML
     private Label domandaLabel;
     @FXML
     private Text descrizioneLabel;
+    @FXML
+    private Button eliminaButton;
 
 /**
      * @brief Inizializza il controller della finestra di conferma eliminazione.
@@ -53,7 +64,28 @@ public class ConfermaEliminazioneController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-    }    
+    }   
+    
+    public void setDocente(Docente docente){
+        this.docente=docente;
+    }
+    public void setDocentiController(DocentiController controller){
+        docentiController=controller;
+    }
+    
+    public void setAula(Aula aula){
+        this.aula=aula;
+    }
+    public void setAuleController(AuleController controller){
+        auleController=controller;
+    }
+    
+    public void setPrenotazione(Prenotazione prenotazione){
+        this.prenotazione=prenotazione;
+    }
+    public void setPrenotazioniController(PrenotazioniController controller){
+        this.prenotazioniController=controller;
+    }
     
     /**
      * @brief Configura i testi visualizzati nella finestra di conferma.
@@ -119,9 +151,19 @@ public class ConfermaEliminazioneController implements Initializable {
      * @see chiudiFinestra(ActionEvent)
      */
     @FXML
-    private void eliminaDocenteButtonPressed(ActionEvent event) {
-        //ELIMINAZIONE...
+    private void eliminaButtonPressed(ActionEvent event) {
         
+        if(docente!=null){
+            docentiController.rimuoviDocente(docente);
+        }
+        if(aula != null){
+            auleController.rimuoviAula(aula);
+        }
+        
+        if(prenotazione != null){
+            prenotazioniController.rimuoviPrenotazione(prenotazione);
+            
+        }
         chiudiFinestra(event);
         
         

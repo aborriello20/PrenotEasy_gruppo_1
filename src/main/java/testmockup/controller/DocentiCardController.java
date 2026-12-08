@@ -164,16 +164,16 @@ public class DocentiCardController implements Initializable {
      */
     @FXML
     private void eliminaDocenteButtonPressed(ActionEvent event) {
-        System.out.println("Tasto premuto");
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
-            ConfermaEliminazioneController controller = loader.getController();
+            ConfermaEliminazioneController controllerEliminazione = loader.getController();
             
-            controller.setView("Rimuovi Docente", "Sei sicuro di voler eliminare il docente?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questo docente.");
+            controllerEliminazione.setView("Rimuovi Docente", "Sei sicuro di voler eliminare il docente?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questo docente.");
             
-            
+            controllerEliminazione.setDocente(docente);
+            controllerEliminazione.setDocentiController(controller);
             
             Stage stage = new Stage();
             stage.setTitle("Conferma Eliminazione");
@@ -181,9 +181,11 @@ public class DocentiCardController implements Initializable {
         
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.show();
+            
         } catch (IOException ex) {
             ex.printStackTrace();
         }
+        
     }
     
     

@@ -413,6 +413,9 @@ public class AuleController implements Initializable {
     
     }
 
-
+    public void rimuoviAula(Aula aula){
+        gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
+        aggiornaAuleCard();     
+    }
     
 }

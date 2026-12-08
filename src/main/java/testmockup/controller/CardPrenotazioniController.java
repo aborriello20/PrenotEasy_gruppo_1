@@ -143,10 +143,12 @@ public class CardPrenotazioniController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
-            ConfermaEliminazioneController controller = loader.getController();
+            ConfermaEliminazioneController controllerEliminazione = loader.getController();
             
-            controller.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.");
+            controllerEliminazione.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.");
             
+            controllerEliminazione.setPrenotazione(prenotazione);
+            controllerEliminazione.setPrenotazioniController(controller);
             
             
             Stage stage = new Stage();

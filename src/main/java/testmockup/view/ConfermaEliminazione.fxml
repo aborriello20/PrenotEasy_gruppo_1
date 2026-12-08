@@ -57,7 +57,7 @@
             <HBox alignment="CENTER" prefHeight="67.0" prefWidth="490.0" spacing="35.0">
                <children>
                   <Button fx:id="annullaEliminazioneButton" mnemonicParsing="false" onAction="#annullaEliminazioneButtonPressed" prefHeight="43.0" prefWidth="90.0" text="Annulla" />
-                  <Button fx:id="eliminaDocenteButton" mnemonicParsing="false" onAction="#eliminaDocenteButtonPressed" prefHeight="43.0" prefWidth="90.0" text="Elimina" />
+                  <Button fx:id="eliminaButton" mnemonicParsing="false" onAction="#eliminaButtonPressed" prefHeight="43.0" prefWidth="90.0" text="Elimina" />
                </children>
             </HBox>
          </children>

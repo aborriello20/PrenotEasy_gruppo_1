@@ -416,5 +416,10 @@ public class PrenotazioniController implements Initializable {
             }
         }
     }
+        
+        public void rimuoviPrenotazione(Prenotazione prenotazione){
+        gestoreApplicazione.getGestorePrenotazioni().removePrenotazione(prenotazione);     //booleano, sfrutta il tipo di ritorno
+        aggiornaPrenotazioniCard();     
+    }
 
 }
