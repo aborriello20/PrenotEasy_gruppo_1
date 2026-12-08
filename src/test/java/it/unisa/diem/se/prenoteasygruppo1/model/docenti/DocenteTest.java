@@ -125,53 +125,31 @@ public class DocenteTest {
     
     /**
      * @test
-     * @brief Metodo che verifica se l'oggetto docente è uguale a un oggetto nullo
+     * @brief Metodo che verifica il metodo equals
      * 
      * ID: TC-DOC-06
      * Test item: Docente(String, String, String), equals(Object)
-     * Input: new Docente(NOME,COGNOME,EMAIL)
-     *       docente.equals(null)
-     * Oracolo: docente.equals(null)=false
+     * Input:   new Docente(NOME,COGNOME,EMAIL),
+     *          docente.equals(null),
+     *          docente.equals(docente)
+     *          docente.equals(d)
+     *          
+     * Oracolo: false == docente.equals(null),
+     *          true == docente.equals(docente)
+     *          false == docente.equals(d)
      * 
      */
     @Test
-    void testEquals1() { 
-        assertFalse(docente.equals(null));        
-    }
-    
-    /**
-     * @test
-     * @brief Metodo che verifica se l'oggetto docente è uguale a sé stesso
-     * 
-     * ID: TC-DOC-07
-     * Test item: Docente(String, String, String), equals(Object)
-     * Input: new Docente(NOME,COGNOME,EMAIL)
-     *       docente.equals(true)
-     * Oracolo: docente.equals(docente)=true
-     * 
-     */
-    @Test
-    void testEquals2() { 
-        assertTrue(docente.equals(docente));        
-    }
-    
-    /**
-     * @test
-     * @brief Metodo che verifica se l'oggetto docente è uguale a un oggetto che ha solo l'email uguale
-     * 
-     * ID: TC-DOC-08
-     * Test item: Docente(String, String, String), equals(Object)
-     * Input: new Docente(NOME,COGNOME,EMAIL)
-     *       docente.equals(true)
-     * Oracolo: docente.equals(docente)=true
-     * 
-     */
-    @Test
-    void testEquals3() { 
+    void testEquals() { 
+        assertFalse(docente.equals(null));
+
+        assertTrue(docente.equals(docente));  
+
         Docente d= new Docente ("diverso","diverso",EMAIL);
-        assertTrue(docente.equals(d));        
+        assertTrue(docente.equals(d));   
+        
+        assertFalse(docente.equals(EMAIL));
     }
-    
     
     /**
      * @test
