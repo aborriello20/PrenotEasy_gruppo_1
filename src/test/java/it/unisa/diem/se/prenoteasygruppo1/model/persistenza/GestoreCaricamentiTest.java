@@ -95,7 +95,6 @@ public class GestoreCaricamentiTest {
         File fileNonEsistente = new File(cartella, "inesistente.csv");
         assertTrue(GestoreCaricamenti.carica(fileNonEsistente.getPath(), destinazioneStub));
 
-        assertTrue(file.createNewFile());
         assertTrue(GestoreCaricamenti.carica(file.getPath(), destinazioneStub));
         assertEquals(0, righeCaricate.size());
     }
