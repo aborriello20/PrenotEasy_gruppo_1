@@ -53,10 +53,16 @@ public class GestoreCaricamentiTest {
         };
 
         file = new File(cartella, "dati.csv");
+        try{
+            file.createNewFile();
+        }catch(IOException ex){
+            return;
+        }
     }
 
     @AfterEach
     public void tearDown() {
+        file.delete();
         file = null;
         righeCaricate = null;
         destinazioneStub = null;
@@ -151,11 +157,15 @@ public class GestoreCaricamentiTest {
      * Input: GestoreCaricamenti.carica(null, destinazioneStub),
      *        GestoreCaricamenti.carica("", destinazioneStub),
      *        GestoreCaricamenti.carica(file.getPath(), null),
-     *        GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub).
+     *        GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub),
+     *        file.setReadable(false),
+     *        GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
+ 
      * Oracolo: false == GestoreCaricamenti.carica(null, destinazioneStub),
      *          false == GestoreCaricamenti.carica("", destinazioneStub),
      *          false == GestoreCaricamenti.carica(file.getPath(), null),
-     *          false == GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub).
+     *          false == GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub),
+     *          false == GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
      */
     @Test
     public void testCaricaParametriNonValidi() {
@@ -171,5 +181,8 @@ public class GestoreCaricamentiTest {
         //provo a caricare una cartella 
         assertFalse(GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub));
 
+        //provo a passare un file non leggibile
+        file.setReadable(false);
+        assertFalse(GestoreCaricamenti.carica(file.getPath(), destinazioneStub));
     }
 }
