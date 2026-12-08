@@ -1,9 +1,7 @@
 package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.IntGestoreAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
-import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniAule;
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreSalvataggi;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniDocenti;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +40,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      * @brief La lista in memoria contenente i docenti gestiti dal sistema.
      * @details Modella la relazione di composizione verso le istanze della classe @ref Docente.
      */
-    private final List<Docente> docenti = new ArrayList<>();
+    private final List<Docente> docenti;
 
     /**
      * @brief Riferimento all'interfaccia per la gestione delle prenotazioni associate ai docenti.
@@ -62,28 +60,9 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      * @post L'istanza di @ref GestoreDocenti viene creata e la collezione dei docenti viene inizializzata vuota.
      */
     public GestoreDocenti(IntPrenotazioniDocenti prenotazioni, String nomeFile) {
-        // TODO
+        this.docenti = new ArrayList<>();
         this.prenotazioni = prenotazioni;
         this.nomeFile = nomeFile;
-    }
-
-    /**
-     * @brief Inserisce un docente nella collezione in memoria senza effettuare il salvataggio su file.
-     * 
-     * @details Metodo di utilità interno utilizzato sia dal metodo pubblico di aggiunta 
-     *          sia dalla procedura di caricamento da file CSV.
-     * 
-     * @param[in] docente L'istanza di @ref Docente da inserire nella collezione.
-     * 
-     * @pre @p docente non deve essere @c null.
-     * 
-     * @post Se restituisce @c true, l'oggetto @p docente viene aggiunto alla lista dei docenti in memoria.
-     * 
-     * @return @c true se l'inserimento in memoria ha avuto successo; @c false altrimenti.
-     */
-    private boolean inserisci(Docente docente) {
-        // TODO: non salva (usato da addDocente e fromRow)
-        return false;
     }
 
     /**
@@ -98,8 +77,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      * @return @c true se l'operazione di salvataggio su file è riuscita; @c false in caso di errore di I/O.
      */
     private boolean salva() {
-        // TODO
-        return false;
+        return GestoreSalvataggi.salva(nomeFile, docenti);
     }
 
     /**
@@ -107,8 +85,31 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public Docente getDocentiConEmail(String email) {
-        // TODO
-        return null;
+        int index = docenti.indexOf(new Docente("temp", "temp", email));
+        if (index == -1)
+            return null;
+        return docenti.get(index);
+    }
+
+    /**
+     * @brief Inserisce un docente nella collezione in memoria senza effettuare il salvataggio su file.
+     * 
+     * @details Metodo di utilità interno utilizzato sia dal metodo pubblico di aggiunta 
+     *          sia dalla procedura di caricamento da file CSV.
+     * 
+     * @param[in] docente L'istanza di @ref Docente da inserire nella collezione.
+     * 
+     * @pre @p docente non deve essere @c null.
+     * 
+     * @post Se restituisce @c true, l'oggetto @p docente viene aggiunto alla lista dei docenti in memoria.
+     * 
+     * @return @c true se l'inserimento in memoria ha avuto successo;
+     *         @c false se il docente è già presente, se già esiste un docente con quella mail o se si verifica un errore.
+     */
+    private boolean inserisci(Docente docente) {
+        if (docenti.contains(docente))
+            return false;
+        return docenti.add(docente);
     }
 
     // metodi IntGestoreDocenti
@@ -118,9 +119,11 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public boolean addDocente(Docente docente) {
-        // TODO: controllo duplicati con getDocentiConEmail(email) != null,
-        //       poi inserisci(...) e salva()
-        return false;
+        boolean flag = inserisci(docente);
+        if (flag)
+            flag = salva();
+        return flag;
+
     }
 
     /**
@@ -129,8 +132,12 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public boolean modificaDocente(Docente docenteVecchio, String nuovoNome, String nuovoCognome) {
-        // TODO: modifica e salva()
-        return false;
+        if (docenti.contains(docenteVecchio) && nuovoNome!=null && nuovoCognome!=null){
+            docenteVecchio.setNome(nuovoNome);
+            docenteVecchio.setCognome(nuovoCognome);
+            return salva();
+        }else 
+            return false;
     }
 
     /**
@@ -139,9 +146,11 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public boolean removeDocente(Docente docente) {
-        // TODO: prima prenotazioni.removePrenotazioni(docente),
-        //       poi rimozione del docente e salva()
-        return false;
+        if (docenti.remove(docente)){
+            prenotazioni.removePrenotazioni(docente);
+            return salva();
+        }else 
+            return false;
     }
 
     /**
@@ -149,8 +158,19 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public List<Docente> getDocentiConNome(String nome) {
-        // TODO
-        return null;
+        List<Docente> docentiConNome = new ArrayList<>();
+        if (nome == null || docenti == null) {
+            return docentiConNome;
+        }
+
+        String filtro = nome.toLowerCase();
+
+        for (Docente d : docenti) {
+            if (d.getNome() != null && d.getNome().toLowerCase().contains(filtro)) {
+                docentiConNome.add(d);
+            }
+        }
+        return docentiConNome;
     }
 
     /**
@@ -158,8 +178,19 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public List<Docente> getDocentiConCognome(String cognome) {
-        // TODO
-        return null;
+        List<Docente> docentiConCognome = new ArrayList<>();
+        if (cognome == null || docenti == null) {
+            return docentiConCognome;
+        }
+
+        String filtro = cognome.toLowerCase();
+
+        for (Docente d : docenti) {
+            if (d.getCognome() != null && d.getCognome().toLowerCase().contains(filtro)) {
+                docentiConCognome.add(d);
+            }
+        }
+        return docentiConCognome;
     }
 
     /**
@@ -167,8 +198,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public List<Docente> getDocenti() {
-        // TODO
-        return null;
+        return docenti;
     }
 
     /**
@@ -176,7 +206,18 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public boolean fromRow(String row) {
-        // TODO: costruisce un Docente dalla riga e usa inserisci(...)
-        return false;
+        //verifico che la String passata non sia null
+        if (row == null) return false;
+        
+        String[] campi = row.split(";");
+        //verifico che esistano 3 capi e che nessuno di questi sia null
+        if (campi.length !=3 || 
+            campi[0].isEmpty() || campi[1].isEmpty() || campi[2].trim().isEmpty()) return false;
+        
+        //nome e cognome possono contenere spazi, email no (per questo invoco trim())
+        Docente d = new Docente(campi[0], campi[1], campi[2].trim());
+        
+        //inserisco SENZA SALVARE il Docente nella collezione
+        return inserisci(d);
     }
 }
