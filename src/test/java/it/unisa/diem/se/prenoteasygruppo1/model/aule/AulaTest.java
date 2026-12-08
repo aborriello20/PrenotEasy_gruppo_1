@@ -219,6 +219,7 @@ public class AulaTest {
      */
     @Test
     public void testEquals() {
+        assertFalse(aula.equals(new Piano(1)));
         assertFalse(aula.equals(null));
         assertFalse(aula.equals(new Aula("diverso", "diverso", "diverso", 0, 10)));
         assertTrue(aula.equals(aula));
