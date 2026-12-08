@@ -235,18 +235,28 @@ public class GestoreDocentiTest {
      *        gestore.getDocentiConCognome(null),
      *        gestore.getDocentiConNome("inesistente"),
      *        gestore.getDocentiConCognome("inesistente").
-     * Oracolo: 2 == perNome.size(),
+     * Oracolo: Collections.emptyList() == gestore.getDocentiConNome("maria")
+     *          Collections.emptyList() == gestore.getDocentiConCognome("luca")
+     *          2 == perNome.size(),
      *          true == perNome.contains(docente2),
      *          true == perNome.contains(docente1),
+     *          null, gestore.getDocentiConNome(null),
+     * 
      *          1 == perCognome.size(),
      *          true == perCognome.contains(docente3),
      *          0 == gestore.getDocentiConNome(null).size(),
+     *          null, gestore.getDocentiConCognome(null)
+     * 
      *          0 == gestore.getDocentiConCognome(null).size(),
      *          0 == gestore.getDocentiConNome("inesistente").size(),
      *          0 == gestore.getDocentiConCognome("inesistente").size().
      */
     @Test
     public void testRicercheNomeECognome() {
+        //caso con collezione docenti vuota
+        assertEquals(Collections.emptyList(), gestore.getDocentiConNome("maria"));
+        assertEquals(Collections.emptyList(), gestore.getDocentiConCognome("luca"));
+
         gestore.addDocente(docente1);
         gestore.addDocente(docente2);
         gestore.addDocente(docente3);
@@ -256,9 +266,13 @@ public class GestoreDocentiTest {
         assertTrue(perNome.contains(docente2));
         assertTrue(perNome.contains(docente1));
 
-        List<Docente> perCognome = gestore.getDocentiConCognome("luca");
+        assertEquals(Collections.emptyList(), gestore.getDocentiConNome(null));
+
+        List<Docente> perCognome = gestore.getDocentiConCognome("e luc");
         assertEquals(1, perCognome.size());
         assertTrue(perCognome.contains(docente3));
+
+        assertEquals(Collections.emptyList(), gestore.getDocentiConCognome(null));
 
         assertEquals(0, gestore.getDocentiConNome(null).size());
         assertEquals(0, gestore.getDocentiConCognome(null).size());
@@ -309,6 +323,8 @@ public class GestoreDocentiTest {
         assertTrue(gestore.fromRow("Anna Maria;Bianchi;  am.bianchi@unisa.it  "));
         assertFalse(gestore.fromRow("Mario;Rossi"));
         assertFalse(gestore.fromRow(";Rossi;m.rossi@unisa.it"));
+        assertFalse(gestore.fromRow("Mario;;m.rossi@unisa.it"));
+        assertFalse(gestore.fromRow(" ; ; ;"));
         assertFalse(gestore.fromRow(null));
 
         assertEquals(1, gestore.getDocenti().size());

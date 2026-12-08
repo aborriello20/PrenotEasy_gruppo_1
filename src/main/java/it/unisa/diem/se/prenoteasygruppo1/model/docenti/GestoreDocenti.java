@@ -159,7 +159,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
     @Override
     public List<Docente> getDocentiConNome(String nome) {
         List<Docente> docentiConNome = new ArrayList<>();
-        if (nome == null || docenti == null) {
+        if (nome == null || docenti.isEmpty()) {
             return docentiConNome;
         }
 
@@ -179,7 +179,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
     @Override
     public List<Docente> getDocentiConCognome(String cognome) {
         List<Docente> docentiConCognome = new ArrayList<>();
-        if (cognome == null || docenti == null) {
+        if (cognome == null || docenti.isEmpty()) {
             return docentiConCognome;
         }
 

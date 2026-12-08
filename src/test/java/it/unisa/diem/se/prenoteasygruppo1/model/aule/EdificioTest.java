@@ -195,4 +195,18 @@ public class EdificioTest {
     public void testGetEtichetta() {
         assertEquals("Edificio " + NOME, edificio.getEtichetta());
     }
+
+    /**
+     * @test
+     * @brief Metodo che testa toString()
+     *
+     * ID: TC-EDI-04
+     * Test item: edificio.toString().
+     * Input: edificio.toString().
+     * Oracolo: ("Edificio " + NOME).equals(edificio.toString()).
+     */
+    @Test
+    public void testToString() {
+        assertEquals("Edificio " + NOME, edificio.toString());
+    }
 }
