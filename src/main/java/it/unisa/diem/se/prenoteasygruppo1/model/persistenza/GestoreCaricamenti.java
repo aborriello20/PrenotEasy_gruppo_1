@@ -1,5 +1,10 @@
 package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+
 /**
  * @file GestoreCaricamenti.java
  * @brief Questo file contiene l'implementazione della classe GestoreCaricamenti
@@ -51,7 +56,45 @@ public class GestoreCaricamenti {
      * @see Caricabile::fromRow(String)
      */
     public static boolean carica(String nomeFile, Caricabile destinazione) {
-        // TODO
-        return false;
+        if (nomeFile == null || nomeFile.trim().isEmpty() || destinazione == null) {
+            return false;
+        }
+
+        //se il file non esiste, non faccio niente e non notifico erorri
+        File file = new File(nomeFile);
+        if (!file.exists()) {
+            return true;
+        }
+
+        //se il file è una cartella, non faccio niente e notifico un errore
+        if (file.isDirectory() || !file.canRead()) {
+            return false;
+        }
+
+        boolean ok = true;
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            String intestazione = br.readLine();
+            
+            //se intestazione è null il file è vuoto, quindi non carico niente
+            if (intestazione == null) {
+                return true;
+            }
+
+            String riga;
+            while ((riga = br.readLine()) != null) {
+                //il catch serve se in future implementazioni decideremo di far lanciare a fromRow una RuntimeException
+                try {
+                    if (!destinazione.fromRow(riga)) {
+                        ok = false;
+                    }
+                } catch (RuntimeException ex) { 
+                    ok = false;
+                }
+            }
+        }catch (IOException ex) {
+            return false;
+        }
+
+        return ok;
     }
 }
