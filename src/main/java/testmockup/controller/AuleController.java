@@ -441,10 +441,15 @@ public class AuleController implements Initializable {
     
     public void aggiornaAuleCard(){
         tileAule.getChildren().clear();
-        
-        List<Aula> aule = gestoreApplicazione.getGestoreAule().getAule();
-        for(Aula a : aule){
-            try{
+
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
+           aggiungiAulaCard(a); 
+        }
+    
+    }
+    
+    private void aggiungiAulaCard(Aula a){
+        try{
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
                 Parent card = loader.load();
                 
@@ -454,8 +459,6 @@ public class AuleController implements Initializable {
                 
                 tileAule.getChildren().add(card);
             }catch(IOException ex){}
-        }
-    
     }
 
     public void rimuoviAula(Aula aula){

@@ -403,8 +403,12 @@ public class PrenotazioniController implements Initializable {
         public void aggiornaPrenotazioniCard(){
         tilePrenotazioni.getChildren().clear();
         
-        List<Prenotazione> prenotazioni = gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni();
-        for(Prenotazione p : prenotazioni){
+        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            aggiungiPrenotazioneCard(p);
+        }
+    }
+        
+        private void aggiungiPrenotazioneCard(Prenotazione p){
             try{
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardPrenotazioni.fxml"));
                 Parent card = loader.load();
@@ -420,7 +424,6 @@ public class PrenotazioniController implements Initializable {
                 
             }
         }
-    }
         
         public void rimuoviPrenotazione(Prenotazione prenotazione){
         gestoreApplicazione.getGestorePrenotazioni().removePrenotazione(prenotazione);     //booleano, sfrutta il tipo di ritorno

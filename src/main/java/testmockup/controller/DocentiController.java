@@ -399,9 +399,14 @@ public class DocentiController implements Initializable {
     public void aggiornaDocentiCard(){
         tileDocenti.getChildren().clear();
         
-        List<Docente> docenti = gestoreApplicazione.getGestoreDocenti().getDocenti();
-        for(Docente d : docenti){
-            try{
+        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
+            aggiungiDocenteCard(d);
+        }
+    }
+    
+    
+    private void aggiungiDocenteCard(Docente d) {
+        try{
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/DocentiCard.fxml"));
                 Parent card = loader.load();
                 
@@ -415,12 +420,21 @@ public class DocentiController implements Initializable {
             }catch(IOException e){
                 
             }
-        }
     }
     
     public void rimuoviDocente(Docente docente){
         gestoreApplicazione.getGestoreDocenti().removeDocente(docente);     //booleano, sfrutta il tipo di ritorno
         aggiornaDocentiCard();     
+    }
+
+    @FXML
+    private void cercaDocente(ActionEvent event) {
+        tileDocenti.getChildren().clear();
+        
+        if(nomeRadioButton.isSelected()){
+            
+            return;
+        }
     }
    
 }

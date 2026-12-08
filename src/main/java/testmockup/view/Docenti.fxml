@@ -63,7 +63,7 @@
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
 
-                            <TextField fx:id="searchbar" maxWidth="Infinity" prefWidth="515.0" promptText="Cerca docente..." HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="searchbar" maxWidth="Infinity" onAction="#cercaDocente" prefWidth="515.0" promptText="Cerca docente..." HBox.hgrow="ALWAYS" />
 
                         </children>
                     </HBox>
