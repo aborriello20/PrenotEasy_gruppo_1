@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.AuleController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.AuleController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -64,7 +64,7 @@
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
 
-                            <TextField fx:id="searchbar" maxWidth="Infinity" prefWidth="515.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="searchbar" maxWidth="Infinity" onAction="#cercaAula" prefWidth="515.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
 
                         </children>
                     </HBox>

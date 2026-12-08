@@ -465,5 +465,53 @@ public class AuleController implements Initializable {
         gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
         aggiornaAuleCard();     
     }
+
+    @FXML
+    private void cercaAula(ActionEvent event) {
+        tileAule.getChildren().clear();
+        
+        if(nomeRadioButton.isPressed()){
+            ricercaPerNome(searchbar.getText());
+            return;
+        }
+        
+        if(codiceRadioButton.isPressed()){
+            ricercaPerCodice(searchbar.getText());
+            return;
+        }
+        
+        if(capienzaRadioButton.isPressed()){
+            ricercaPerCapienza(searchbar.getText());
+            
+        }
+    }
     
+    private void ricercaPerNome(String nome){
+        tileAule.getChildren().clear();
+        
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
+            if(a.getNome().equals(nome)){
+                aggiungiAulaCard(a);
+            }
+        }
+    }
+    
+    private void ricercaPerCodice(String codice){
+        tileAule.getChildren().clear();
+        
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
+            if(a.getCodice().equals(codice)){
+                aggiungiAulaCard(a);
+            }     
+        }
+    }
+    
+    private void ricercaPerCapienza(String capienza){
+        
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
+            if(a.getCapienza()==Integer.parseInt(capienza)){
+                aggiungiAulaCard(a);
+            }
+        }
+    }
 }
