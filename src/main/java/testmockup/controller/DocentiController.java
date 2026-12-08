@@ -2,8 +2,10 @@
 
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -342,7 +344,26 @@ public class DocentiController implements Initializable {
     private void nomeRadioButtonPressed(ActionEvent event) {
     }
     
-    
+    public void aggiornaDocentiCard(){
+        tileDocenti.getChildren().clear();
+        
+        List<Docente> docenti = gestoreApplicazione.getGestoreDocenti().getDocenti();
+        for(Docente d : docenti){
+            try{
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/DocentiCard.fxml"));
+                Parent card = loader.load();
+                
+                DocentiCardController controller = loader.getController();
+                
+                controller.setCardDocente(d);
+                
+                tileDocenti.getChildren().add(card);
+                
+            }catch(IOException e){
+                
+            }
+        }
+    }
     
     
 

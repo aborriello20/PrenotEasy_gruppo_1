@@ -9,6 +9,7 @@
  */
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -19,8 +20,10 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -28,6 +31,7 @@ import javafx.stage.Stage;
 public class DocentiCardController implements Initializable {
     
     private DocentiController controller;
+    private Docente docente;
 
     @FXML
     private Button prenotazioniButton;
@@ -35,6 +39,16 @@ public class DocentiCardController implements Initializable {
     private Button modificaDocenteButton;
     @FXML
     private Button eliminaDocenteButton;
+    @FXML
+    private HBox card;
+    @FXML
+    private Label inizialeLabel;
+    @FXML
+    private Label cognomeLabel;
+    @FXML
+    private Label nomeLabel;
+    @FXML
+    private Label emailLabel;
 
     /**
      * @brief Inizializza il controller della card docente.
@@ -170,6 +184,17 @@ public class DocentiCardController implements Initializable {
         } catch (IOException ex) {
             ex.printStackTrace();
         }
+    }
+    
+    
+    public HBox setCardDocente(Docente docente){
+        this.docente=docente;
+        
+        cognomeLabel.setText(docente.getCognome());
+        nomeLabel.setText(docente.getNome());
+        nomeLabel.setText(docente.getEmail());
+        inizialeLabel.setText(String.valueOf(docente.getNome().charAt(0)));
+        return card;
     }
     
 }

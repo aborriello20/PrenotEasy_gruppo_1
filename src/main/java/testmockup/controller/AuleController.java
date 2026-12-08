@@ -370,6 +370,8 @@ public class AuleController implements Initializable {
     
     private void aggiornaAlbero() {
 
+        treeEdifici.setRoot(null);
+        
         TreeItem<NodoAlberoAule> root = new TreeItem<>();
 
         List<Edificio> edifici = gestoreApplicazione.getGestoreAule().getEdifici();

@@ -9,12 +9,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox alignment="CENTER_LEFT" maxHeight="170.0" maxWidth="362.0" minHeight="170.0" minWidth="362.0" prefHeight="170.0" prefWidth="362.0" spacing="14.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiCardController">
+<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="170.0" maxWidth="362.0" minHeight="170.0" minWidth="362.0" prefHeight="170.0" prefWidth="362.0" spacing="14.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiCardController">
    <padding>
       <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
    </padding>
    <children>
-      <Label alignment="CENTER" prefHeight="130.0" prefWidth="130.0" styleClass="avatar-circle" text="M" textAlignment="CENTER">
+      <Label fx:id="inizialeLabel" alignment="CENTER" prefHeight="130.0" prefWidth="130.0" styleClass="avatar-circle" text="M" textAlignment="CENTER">
          <font>
             <Font name="System Bold" size="54.0" />
          </font>
@@ -24,7 +24,7 @@
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="surname-badge">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label styleClass="surname-label" text="Rossi" />
+                  <Label fx:id="cognomeLabel" styleClass="surname-label" text="Rossi" />
                </children>
                <padding>
                   <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
@@ -33,7 +33,7 @@
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label styleClass="name-label" text="Mario" />
+                  <Label fx:id="nomeLabel" styleClass="name-label" text="Mario" />
                </children>
                <padding>
                   <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
@@ -42,7 +42,7 @@
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label styleClass="email-label" text="rossimario@example.com" />
+                  <Label fx:id="emailLabel" styleClass="email-label" text="rossimario@example.com" />
                </children>
                <padding>
                   <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
