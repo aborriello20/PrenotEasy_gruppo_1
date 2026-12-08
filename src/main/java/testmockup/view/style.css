@@ -1,0 +1,59 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 8-dic-2026, 21.10.25
+    Author     : Renyl
+*/
+
+.root {
+    -blu-scuro:      #2b3252;   /* header card, pulsanti principali, titoli */
+    -grigio-chiaro:  #ededf2;   /* sfondo toolbar e card docenti */
+    -lavanda:        #e0e4f8;   /* riquadro ricorrenza, avatar */
+    -verde:          #6aa84f;   /* aggiungi / prenotazioni */
+    -giallo:         #f1c232;   /* modifica */
+    -rosso:          #cc0000;   /* elimina */
+    -bordo:          #c8c8d0;
+
+    -fx-font-family: "Segoe UI", "Helvetica", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: white;
+}
+
+.toolBarButton{
+    -fx-background-color: transparent;
+    -fx-text-fill: -blu-scuro;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 24;
+    -fx-cursor: hand;
+}
+
+.toolBar {
+    -fx-background-color: -grigio-chiaro;
+}
+
+.toolBarElement:hover {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: white;
+    -fx-underline: true;
+    
+}
+
+.toolBarElement:pressed {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: #f1c232;
+}
+
+.toolBarButton:hover {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: white;
+    -fx-underline: true;
+}
+.toolBarButton:pressed {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: #f1c232;
+    -fx-underline: true;
+}

@@ -30,6 +30,14 @@ public class ToolBarController implements Initializable {
     
     @FXML
     private BorderPane mainBorderPane;
+    @FXML
+    private Button homeButton;
+    @FXML
+    private Button prenotazioniButton;
+    @FXML
+    private Button docentiButton;
+    @FXML
+    private Button auleButton;
 
     /**
     * @brief Inizializza il controller della barra di navigazione e carica la schermata iniziale.

@@ -39,7 +39,6 @@ public class TestMockUp extends Application {
         
         
         Scene scene = new Scene(root);
-        
         stage.setTitle("PrenotEasy");
         stage.setScene(scene);
         stage.show();
