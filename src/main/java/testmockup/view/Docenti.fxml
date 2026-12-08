@@ -127,7 +127,7 @@
                                     <Font size="18.0" />
                                  </font>
                               </Label>
-                              <TextField promptText="Mario" />
+                              <TextField fx:id="textInputNome" promptText="Mario" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
@@ -150,7 +150,7 @@
                                     <Font size="18.0" />
                                  </font>
                               </Label>
-                              <TextField promptText="Rossi" />
+                              <TextField fx:id="textInputCognome" promptText="Rossi" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
@@ -173,7 +173,7 @@
                                     <Font size="18.0" />
                                  </font>
                               </Label>
-                              <TextField promptText="mario@example.com" />
+                              <TextField fx:id="textInputEmail" promptText="mario@example.com" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>

@@ -27,6 +27,7 @@ public class DocentiController implements Initializable {
     private boolean modalitaModifica;    //indica se il pannello laterale è settato per la modifica o per l'aggiunta
     private ToolBarController toolBarController;
     private GestoreApplicazione gestoreApplicazione;
+    private Docente daModificare;
     
     @FXML
     private VBox pannelloLaterale;
@@ -57,6 +58,12 @@ public class DocentiController implements Initializable {
     private TextField searchbar;
     @FXML
     private Label errorLabel;
+    @FXML
+    private TextField textInputNome;
+    @FXML
+    private TextField textInputCognome;
+    @FXML
+    private TextField textInputEmail;
 
     
     
@@ -112,6 +119,7 @@ public class DocentiController implements Initializable {
       * Associa le proprietà @c managed e @c visible del campo email.
       * Imposta la modalità di modifica a @c false.
       * Inizializza le card dei docenti nell'elenco.
+      * Inizializza la Label di errore.
       * 
       * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
       *     alla classe radice, oppure @c null se non specificato.
@@ -134,6 +142,8 @@ public class DocentiController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         
         
+        errorLabel.setVisible(false);
+        errorLabel.managedProperty().bind(errorLabel.visibleProperty());
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
         pannelloLaterale.setVisible(false);
         
@@ -187,6 +197,12 @@ public class DocentiController implements Initializable {
      * @see confermaButtonPressed(ActionEvent)
      */
     private void mostraAggiuntaDocente() {
+        daModificare=null;
+        
+        textInputNome.clear();
+        textInputCognome.clear();
+        textInputEmail.clear();
+        
         modalitaModifica=false;
         pannelloLaterale.setVisible(true);
         separatoreLaterale.setVisible(true);
@@ -195,6 +211,7 @@ public class DocentiController implements Initializable {
         confermaButton.setText("Aggiungi");
 
         campoEmail.setVisible(true);
+        errorLabel.setVisible(false);
     }
     
     
@@ -217,15 +234,21 @@ public class DocentiController implements Initializable {
      * @see mostraAggiuntaDocente()
      * @see confermaButtonPressed(ActionEvent)
      */
-    public void mostraModificaDocente() {
+    public void mostraModificaDocente(Docente daModificare) {
+        this.daModificare=daModificare;
         modalitaModifica=true;
-        pannelloLaterale.setVisible(true);
-        separatoreLaterale.setVisible(true);
-
+        
         titoloPannelloLaterale.setText("Modifica docente");
         confermaButton.setText("Salva");
+        
+        textInputNome.setText(daModificare.getNome());
+        textInputCognome.setText(daModificare.getCognome());
 
         campoEmail.setVisible(false);
+        errorLabel.setVisible(false);
+        
+        pannelloLaterale.setVisible(true);
+        separatoreLaterale.setVisible(true);
     }
 
     /** 
@@ -251,11 +274,36 @@ public class DocentiController implements Initializable {
      */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
-        if(modalitaModifica){
-        //logica per salvare le modifiche sull'elemento della list
-        }else{
-        //logica per aggiungere un elemento alla list
+        String nome = textInputNome.getText();
+        String cognome = textInputCognome.getText();
+        String email = textInputEmail.getText();
+
+        if (nome.isEmpty() || cognome.isEmpty() || (!modalitaModifica && email.isEmpty())) {
+            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setVisible(true);
+            return;
         }
+
+        errorLabel.setVisible(false);
+        
+        
+        if(modalitaModifica){
+            //logica per salvare le modifiche sull'elemento della list
+            if(gestoreApplicazione.getGestoreDocenti().modificaDocente(daModificare, nome, cognome)){
+            
+            }else{}
+        
+        
+        }else{
+            //logica per aggiungere un elemento alla list
+            if(gestoreApplicazione.getGestoreDocenti().addDocente(new Docente(nome,cognome,email))){
+        
+            }else{}
+        }
+        
+        aggiornaDocentiCard();
+        pannelloLaterale.setVisible(false);
+        separatoreLaterale.setVisible(false);
     }
     
     
