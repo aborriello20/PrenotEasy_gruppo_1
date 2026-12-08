@@ -102,7 +102,7 @@
                         </Label>
                      </children>
                   </HBox>
-                  <ScrollPane prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                      <content>
                         <TilePane fx:id="tileAule" />
                      </content>
