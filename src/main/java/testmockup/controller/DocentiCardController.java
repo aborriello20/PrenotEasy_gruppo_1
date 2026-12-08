@@ -192,7 +192,7 @@ public class DocentiCardController implements Initializable {
         
         cognomeLabel.setText(docente.getCognome());
         nomeLabel.setText(docente.getNome());
-        nomeLabel.setText(docente.getEmail());
+        emailLabel.setText(docente.getEmail());
         inizialeLabel.setText(String.valueOf(docente.getNome().charAt(0)));
         return card;
     }
