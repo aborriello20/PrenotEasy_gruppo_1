@@ -27,7 +27,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 
-public class CardAuleController implements Initializable {
+public class AuleCardController implements Initializable {
     
     private Aula aula;
     private AuleController auleController;

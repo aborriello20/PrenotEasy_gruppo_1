@@ -419,10 +419,10 @@ public class AuleController implements Initializable {
     
     private void aggiungiAulaCard(Aula a){
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/AuleCard.fxml"));
             Parent card = loader.load();
                 
-            CardAuleController controller = loader.getController();
+            AuleCardController controller = loader.getController();
             controller.setController(this);
             controller.setCardAula(a);
               

@@ -26,7 +26,7 @@ import javafx.stage.Stage;
 import testmockup.controller.PrenotazioniController;
 
 
-public class CardPrenotazioniController implements Initializable {
+public class PrenotazioniCardController implements Initializable {
 
     private Prenotazione prenotazione;
     

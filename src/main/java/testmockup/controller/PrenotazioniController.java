@@ -395,10 +395,10 @@ public class PrenotazioniController implements Initializable {
         
         private void aggiungiPrenotazioneCard(Prenotazione p){
             try{
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardPrenotazioni.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/PrenotazioniCard.fxml"));
                 Parent card = loader.load();
                 
-                CardPrenotazioniController controller = loader.getController();
+                PrenotazioniCardController controller = loader.getController();
                 
                 controller.setController(this);
                 controller.setCardPrenotazione(p);
