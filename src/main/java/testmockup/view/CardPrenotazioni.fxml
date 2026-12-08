@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="613.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardPrenotazioniController">
+<VBox fx:id="card" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="613.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardPrenotazioniController">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="82.0" prefWidth="595.0" spacing="14.0">
          <padding>
@@ -19,12 +19,12 @@
          <children>
             <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="2.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Label text="Analisi Matematica II">
+                  <Label fx:id="nomeLabel" text="Analisi Matematica II">
                      <font>
                         <Font name="System Bold" size="24.0" />
                      </font>
                   </Label>
-                  <Label text="Lezione">
+                  <Label fx:id="tipoLabel" text="Lezione">
                      <font>
                         <Font name="System Bold Italic" size="14.0" />
                      </font>
@@ -65,7 +65,7 @@
                               <Image url="@../../../../../../Downloads/user.png" />
                            </image>
                         </ImageView>
-                        <Label minWidth="-Infinity" text="Mario Rossi">
+                        <Label fx:id="docenteNomeCognomeLabel" minWidth="-Infinity" text="Mario Rossi">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
@@ -79,7 +79,7 @@
                               <Image url="@../../../../../../Downloads/training.png" />
                            </image>
                         </ImageView>
-                        <Label minWidth="-Infinity" text="Aula 105" />
+                        <Label fx:id="aulaNomeCodiceLabel" minWidth="-Infinity" text="Aula 105" />
                      </children>
                   </HBox>
                </children>
@@ -97,7 +97,7 @@
                         <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="8.0">
                            <children>
                               <Label text="Mercoledì" />
-                              <Label text="13/12/2026" />
+                              <Label fx:id="dataLabel" text="13/12/2026" />
                            </children>
                         </VBox>
                      </children>
@@ -109,7 +109,7 @@
                               <Image url="@../../../../../../Downloads/clock.png" />
                            </image>
                         </ImageView>
-                        <Label minWidth="-Infinity" text="14:30 - 16:30" />
+                        <Label fx:id="oraLabel" minWidth="-Infinity" text="14:30 - 16:30" />
                      </children>
                   </HBox>
                </children>

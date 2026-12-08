@@ -1,7 +1,9 @@
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
@@ -100,6 +102,7 @@ public class PrenotazioniController implements Initializable {
     
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
+        aggiornaPrenotazioniCard();
     }
 
    /**DA MODIFICARE: AGGIUNTO METODO INITSPINNERS PER INIZIALIZZARE GLI SPINNER PER SELEZIONE ORARIO
@@ -147,7 +150,6 @@ public class PrenotazioniController implements Initializable {
         modalitaModifica=false;
         
         initSpinners();
-        initCards();
     }    
 
     
@@ -393,29 +395,26 @@ public class PrenotazioniController implements Initializable {
         
     }
     
-    
-    /*METODI TEMPORANEI DI TEST*/
-    
-    private void initCards(){
-        for(int i=0;i<30;i++){
-            try {
+        public void aggiornaPrenotazioniCard(){
+        tilePrenotazioni.getChildren().clear();
+        
+        List<Prenotazione> prenotazioni = gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni();
+        for(Prenotazione p : prenotazioni){
+            try{
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardPrenotazioni.fxml"));
-                Parent vista = loader.load();
-            
-                CardPrenotazioniController cardController = loader.getController();
-                cardController.setController(this);
-            
-                tilePrenotazioni.getChildren().addAll(vista);
-            } catch (IOException ex) {
-                ex.printStackTrace();
+                Parent card = loader.load();
+                
+                CardPrenotazioniController controller = loader.getController();
+                
+                controller.setController(this);
+                controller.setCardPrenotazione(p);
+                
+                tilePrenotazioni.getChildren().add(card);
+                
+            }catch(IOException e){
+                
             }
         }
     }
-    
-    
-   
-        
-    
-    
-    
+
 }

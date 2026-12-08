@@ -404,7 +404,7 @@ public class AuleController implements Initializable {
                 Parent card = loader.load();
                 
                 CardAuleController controller = loader.getController();
-                
+                controller.setController(this);
                 controller.setCardAula(a);
                 
                 tileAule.getChildren().add(card);

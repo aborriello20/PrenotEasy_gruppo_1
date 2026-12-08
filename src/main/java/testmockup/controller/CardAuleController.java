@@ -85,7 +85,7 @@ public class CardAuleController implements Initializable {
      *
      * @see AuleController
      */
-    public void setAuleController(AuleController controller){
+    public void setController(AuleController controller){
         this.auleController=controller;
     }
     

@@ -8,6 +8,7 @@
  */
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -18,6 +19,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import testmockup.controller.PrenotazioniController;
@@ -25,13 +28,27 @@ import testmockup.controller.PrenotazioniController;
 
 public class CardPrenotazioniController implements Initializable {
 
-
+    private Prenotazione prenotazione;
     
     private PrenotazioniController controller;
     @FXML
     private Button modificaButton;
     @FXML
     private Button rimuoviButton;
+    @FXML
+    private VBox card;
+    @FXML
+    private Label nomeLabel;
+    @FXML
+    private Label tipoLabel;
+    @FXML
+    private Label docenteNomeCognomeLabel;
+    @FXML
+    private Label aulaNomeCodiceLabel;
+    @FXML
+    private Label dataLabel;
+    @FXML
+    private Label oraLabel;
     
     
     /**
@@ -141,5 +158,20 @@ public class CardPrenotazioniController implements Initializable {
         } catch (IOException ex) {
             ex.printStackTrace();
         }
+    }
+    
+    public VBox setCardPrenotazione(Prenotazione p){
+        this.prenotazione=p;
+        
+        nomeLabel.setText(p.getNomeAttivita());
+        tipoLabel.setText(String.valueOf(p.getTipoAttivita()));
+        docenteNomeCognomeLabel.setText(p.getDocente().getNome()+ " "+p.getDocente().getCognome());
+        aulaNomeCodiceLabel.setText(p.getAula().getEtichetta());
+        
+       dataLabel.setText(String.valueOf(p.getData()));
+       oraLabel.setText(String.valueOf(p.getOraInizio())+" - "+String.valueOf(p.getOraFine()));
+       
+        
+        return card;
     }
 }

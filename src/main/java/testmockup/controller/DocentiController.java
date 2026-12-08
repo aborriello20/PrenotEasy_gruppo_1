@@ -356,6 +356,7 @@ public class DocentiController implements Initializable {
                 
                 DocentiCardController controller = loader.getController();
                 
+                controller.setController(this);
                 controller.setCardDocente(d);
                 
                 tileDocenti.getChildren().add(card);
