@@ -9,12 +9,9 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
-
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * @brief Una singola aula
@@ -62,7 +59,6 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @throws IllegalArgumentException se @p capienza minore di 0
      */
     public Aula(String codice, String nome, String edificio,int piano, int capienza) {
-        // TODO: verificare l'invariante capienza > 0
         this.codice = codice;
         this.nome = nome;
         this.edificio = edificio;
@@ -157,7 +153,6 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @throws IllegalArgumentException se @p capienza maggiore di 0(verifica dell'invariante ancora da implementare)
      */
     void setCapienza(int capienza) {
-        // TODO: rispettare capienza > 0
         if(capienza>0){
             this.capienza=capienza;
         } else {
