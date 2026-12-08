@@ -101,6 +101,7 @@ public class AuleController implements Initializable {
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
         aggiornaAlbero();
+        aggiornaAuleCard();
     }
     
     
@@ -170,7 +171,6 @@ public class AuleController implements Initializable {
         
         modalitaModifica=false;
         
-        initCards();
     }    
 
     /**
@@ -393,22 +393,24 @@ public class AuleController implements Initializable {
         root.getChildren().forEach(edificio -> edificio.setExpanded(true));
     }
 
-        /*METODI TEMPORANEI DI TEST*/
     
-
-    private void initCards(){
-        for(int i=0;i<30;i++){
-            try {
+    public void aggiornaAuleCard(){
+        tileAule.getChildren().clear();
+        
+        List<Aula> aule = gestoreApplicazione.getGestoreAule().getAule();
+        for(Aula a : aule){
+            try{
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/CardAule.fxml"));
-                Parent vista = loader.load();
-            
-                CardAuleController cardController = loader.getController();
-                cardController.setAuleController(this);   
-                tileAule.getChildren().addAll(vista);
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
+                Parent card = loader.load();
+                
+                CardAuleController controller = loader.getController();
+                
+                controller.setCardAula(a);
+                
+                tileAule.getChildren().add(card);
+            }catch(IOException ex){}
         }
+    
     }
 
 

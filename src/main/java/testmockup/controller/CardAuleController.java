@@ -8,6 +8,7 @@
  */
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -21,12 +22,14 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 
 public class CardAuleController implements Initializable {
     
+    private Aula aula;
     private AuleController auleController;
     
     @FXML
@@ -45,6 +48,8 @@ public class CardAuleController implements Initializable {
     private Button modificaButton;
     @FXML
     private Button rimuoviButton;
+    @FXML
+    private HBox card;
 
     /**
      * @brief Inizializza il controller della card aula.
@@ -186,6 +191,19 @@ public class CardAuleController implements Initializable {
         }
     }
 
+    
+    public HBox setCardAula(Aula aula){
+        this.aula=aula;
+        
+        nomeLabel.setText(aula.getNome());
+        codiceUnivocoLabel.setText(aula.getCodice());
+        edificioLabel.setText(aula.getEdificio());
+        pianoLabel.setText("Piano"+aula.getPiano());
+        capienzaLabel.setText(String.valueOf(aula.getCapienza()));
+        
+        return card;
+    }
+    
 
     
     

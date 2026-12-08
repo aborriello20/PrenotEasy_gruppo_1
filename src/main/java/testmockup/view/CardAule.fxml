@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox alignment="CENTER_LEFT" maxHeight="210.0" maxWidth="568.0" minHeight="188.0" minWidth="437.0" prefHeight="210.0" prefWidth="524.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardAuleController">
+<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="210.0" maxWidth="568.0" minHeight="188.0" minWidth="437.0" prefHeight="210.0" prefWidth="524.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.CardAuleController">
    <padding>
       <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
    </padding>
