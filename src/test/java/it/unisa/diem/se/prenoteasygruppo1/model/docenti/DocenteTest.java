@@ -4,10 +4,7 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -189,8 +186,9 @@ public class DocenteTest {
      */
     @Test
     void testHashCode() { 
-        Docente d= new Docente ("diverso","diverso",EMAIL);
-        assertEquals(docente.hashCode(),EMAIL.hashCode());        
+        Docente d = new Docente ("diverso","diverso","d.diverso@unisa.it");
+        assertEquals(docente.hashCode(),EMAIL.hashCode());
+        assertNotEquals(d.hashCode(), docente.hashCode());        
     }
     
     
