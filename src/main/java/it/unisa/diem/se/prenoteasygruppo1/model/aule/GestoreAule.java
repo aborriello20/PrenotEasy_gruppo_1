@@ -10,6 +10,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
  * @author Antonio
  */
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreSalvataggi;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniAule;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -54,7 +55,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     /**
      * @brief Costruttore.
      *
-     * Il gestore parte nasce vuoto. Può essere popolato dal file
+     * Il gestore nasce vuoto. Può essere popolato dal file
      * con fromRow(), oppure dal controller con addAula().
      *
      *
@@ -64,7 +65,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
      * @param nomeFile     percorso del file delle aule
      */
     public GestoreAule(IntPrenotazioniAule prenotazioni, String nomeFile) {
-        // TODO
+        
         this.prenotazioni = prenotazioni;
         this.nomeFile = nomeFile;
     }
@@ -85,9 +86,22 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
      * @return @c true se l'aula è stata inserita, @c false altrimenti
      */
     private boolean inserisci(Aula aula) {
-        // TODO: sola logica di inserimento, senza salvare
-        //       (usato da addAula e da fromRow)
-        return false;
+    if (getAuleConCodice(aula.getCodice()) != null) {
+            return false;
+        }
+
+        for (Edificio e : edifici) {
+            if (e.getNome().equals(aula.getEdificio())) {
+                return e.addAula(aula);
+            }
+        }
+
+        Edificio nuovoEdificio = new Edificio(aula.getEdificio());
+        if (nuovoEdificio.addAula(aula)) {
+            edifici.add(nuovoEdificio);
+            return true;
+        }
+        return false;    
     }
 
     /**
@@ -101,64 +115,99 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
      * @see Scrivibile
      */
     private boolean salva() {
-        // TODO: salva su nomeFile
-        return false;
+        return GestoreSalvataggi.salva(nomeFile, getAule());
     }
 
     // metodi RisolutoreAule
     @Override
     public Aula getAuleConCodice(String codice) {
-        // TODO
+        for (Edificio e: edifici) {
+            for (Aula a: e.getAule()){
+                if (a.getCodice().equals(codice)) {
+                    return a;
+                }
+            
+            }
+        }
         return null;
     }
 
     // metodi IntGestoreAule
     @Override
     public List<Aula> getAule() {
-        // TODO
-        return null;
+        List<Aula> aule = new ArrayList<>();
+        for (Edificio e: edifici) {
+            aule.addAll(e.getAule());
+        }
+        return aule;
     }
 
     @Override
     public List<Aula> getAuleConNome(String nome) {
-        // TODO
-        return null;
+        List<Aula> auleConNome = new ArrayList<>();
+        String filtro = nome.toLowerCase();
+        for (Aula a: getAule()) {
+            if (a.getNome().toLowerCase().contains(filtro)){
+                auleConNome.add(a);
+            }
+        }
+        
+        return auleConNome;
     }
 
     @Override
     public List<Aula> getAuleConCapienzaMinima(int capienza) {
-        // TODO
-        return null;
+        List<Aula> auleConCapienza = new ArrayList<>();
+        for (Aula a: getAule()) {
+            if (a.getCapienza() >= capienza){
+                    auleConCapienza.add(a);
+            }
+        }
+        return auleConCapienza;
     }
 
     @Override
     public List<Aula> getAuleIn(String edificio) {
-        // TODO
-        return null;
+        for (Edificio e: edifici) {
+            if (e.getNome().equals(edificio)) {
+                return e.getAule();
+            }
+        }
+        return new ArrayList<>();
     }
 
     @Override
     public List<Aula> getAuleIn(String edificio, int piano) {
-        // TODO
-        return null;
+        for (Edificio e : edifici) {
+                if (e.getNome().equals(edificio)) {
+                    Piano p = e.getPiano(piano);
+                    if (p != null) {
+                        return p.getAule();
+                    }
+                    return new ArrayList<>();
+                }
+            }
+            return new ArrayList<>();
     }
 
     @Override
     public List<Aula> getAuleDisponibili(LocalDate data, LocalTime oraInizio,
                                          LocalTime oraFine) {
-        // TODO: getAule() meno prenotazioni.getAuleOccupate(...)
-        return null;
+        List<Aula> disponibili = getAule();
+        disponibili.removeAll(prenotazioni.getAuleOccupate(data, oraInizio, oraFine));
+        return disponibili;
     }
 
     @Override
     public List<Edificio> getEdifici() {
-        // TODO
-        return null;
+        return edifici;
     }
 
     @Override
     public boolean addAula(Aula aula) {
-        // TODO: inserisci(...) e poi salva()
+        if (inserisci(aula)) {
+            return salva();
+        }
         return false;
     }
 
@@ -176,17 +225,60 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     public boolean modificaAula(Aula aula, String nuovoNome,
                                 String nuovoEdificio, int nuovoPiano,
                                 int nuovaCapienza) {
-        // TODO: se cambiano edificio/piano: remove, set, add nell'albero;
-        //       salva(); se il salvataggio fallisce, annullare la modifica
-        return false;
-    }
+    
+        if (aula == null || !getAule().contains(aula)
+                || nuovoNome == null || nuovoEdificio == null || nuovaCapienza <= 0) {
+            return false;
+        }
 
+        boolean spostata = !aula.getEdificio().equals(nuovoEdificio) || aula.getPiano() != nuovoPiano;
+
+        if (spostata) {
+            for (Edificio e : edifici) {
+                if (e.getNome().equals(aula.getEdificio())) {
+                    e.removeAula(aula);
+                    if (e.getPiani().isEmpty()) {
+                        edifici.remove(e);
+                    }
+                    break;
+                }
+            }
+        }
+
+        aula.setNome(nuovoNome);
+        aula.setEdificio(nuovoEdificio);
+        aula.setPiano(nuovoPiano);
+        aula.setCapienza(nuovaCapienza);
+
+        if (spostata) {
+            inserisci(aula);
+        }
+
+        return salva();
+    }
+        
+        
     
     @Override
     public boolean removeAula(Aula aula) {
-        // TODO: prima prenotazioni.removePrenotazioni(aula),
-        //       poi rimozione dell'aula e salva()
+        if (!getAule().contains(aula)) {
         return false;
+        }
+        
+        prenotazioni.removePrenotazioni(aula);
+        
+        for(Edificio e: edifici) {
+            if (e.getNome().equals(aula.getEdificio())) {
+                e.removeAula(aula);
+                if(e.getPiani().isEmpty()) {
+                    edifici.remove(e);
+                }
+                break;
+            }
+            
+        }
+        
+        return salva();
     }
 
     // metodi Caricabile
@@ -209,7 +301,26 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
      */
     @Override
     public boolean fromRow(String row) {
-        // TODO: costruisce un'Aula dalla riga e usa inserisci(...)
-        return false;
+        // verifico che la String passata non sia null
+        if (row == null) return false;
+
+        String[] campi = row.split(";");
+        // verifico che esistano 5 campi e che i campi testuali non siano vuoti
+        if (campi.length != 5 ||
+            campi[0].trim().isEmpty() || campi[1].isEmpty() || campi[2].isEmpty()) {
+            return false;
+        }
+
+        try {
+            // converto piano e capienza e costruisco l'Aula (verifica capienza > 0)
+            int piano = Integer.parseInt(campi[3].trim());
+            int capienza = Integer.parseInt(campi[4].trim());
+            Aula a = new Aula(campi[0].trim(), campi[1], campi[2], piano, capienza);
+
+            // inserisco SENZA SALVARE l'Aula nell'albero
+            return inserisci(a);
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
     }
 }
