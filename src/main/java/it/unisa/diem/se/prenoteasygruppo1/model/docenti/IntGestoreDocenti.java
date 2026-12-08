@@ -2,10 +2,6 @@ package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
 import java.util.List;
 
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.RisolutoreAule;
-
 /**
  * @file IntGestoreDocenti.java
  * @brief Questo file contiene la dichiarazione dell'interfaccia IntGestoreDocenti.
