@@ -13,10 +13,10 @@ import it.unisa.diem.se.prenoteasygruppo1.model.aule.RisolutoreAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.RisolutoreDocenti;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreSalvataggi;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /** @class GestorePrenotazioni 
  *  @brief Classe concreta per la gestione ed il controllo di sovrapposizione delle prenotazioni. 
@@ -32,8 +32,13 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
 
     private String nomeFile; ///< Il percorso o il nome del file CSV per la persistenza delle prenotazioni.
 
-    
-    private final List<Prenotazione> prenotazioni; ///< La collezione in memoria delle istanze di @ref Prenotazione.
+    /**  
+     * @brief La collezione in memoria delle istanze di @ref Prenotazione. 
+     * 
+     * Questa collezione mantiene negli stessi bucket prenotazioni 
+     * che potenzialmente sono parte di una prenotazione ricorrente
+     */
+    private final Map<Integer,ArrayList<Prenotazione>> prenotazioni;
 
     // associazioni verso i risolutori (1), impostate con setRisolutori
     private RisolutoreAule risolutoreAule; ///< Il risolutore per l'associazione con le istanze di @ref Aula.
@@ -49,8 +54,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      * @post Viene creata un'istanza di @ref GestorePrenotazioni con la collezione delle prenotazioni vuota. 
      */    
     public GestorePrenotazioni(String nomeFile) {
-        // TODO
-        prenotazioni = new ArrayList<>();
+        this.prenotazioni= new HashMap<>();
         this.nomeFile = nomeFile;
     }
 
@@ -70,7 +74,6 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      * @post I riferimenti ai risolutori interni vengono associati alle istanze fornite. 
      */
     public void setRisolutori(RisolutoreAule aule, RisolutoreDocenti docenti) {
-        // TODO
         this.risolutoreAule = aule;
         this.risolutoreDocenti = docenti;
     }
@@ -89,10 +92,18 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      * @return @c true se il docente è libero nella fascia oraria indicata; 
      *         @c false se ha già una prenotazione sovrapposta. 
      */
-    private boolean docenteLiberoIn(Docente docente, LocalDate data,
-                                    LocalTime oraInizio, LocalTime oraFine) {
-        // TODO
-        return false;
+    private boolean docenteLiberoIn(Docente docente, LocalDate data,LocalTime oraInizio, LocalTime oraFine) {
+        for (List<Prenotazione> lp: this.prenotazioni.values()){
+            for(Prenotazione p: lp){
+                if(p.getDocente().equals(docente) &&
+                        p.getData().equals(data)&&
+                        oraInizio.isBefore(p.getOraFine()) && 
+                        p.getOraInizio().isBefore(oraFine)){
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     /**
@@ -109,11 +120,39 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      * @return @c true se l'aula è libera nella fascia oraria indicata; 
      *         @c false se è già prenotata. 
      */
-    private boolean aulaLiberaIn(Aula aula, LocalDate data,
-                                 LocalTime oraInizio, LocalTime oraFine) {
-        // TODO
-        return false;
+    private boolean aulaLiberaIn(Aula aula, LocalDate data,LocalTime oraInizio, LocalTime oraFine) {
+        for (List<Prenotazione> lp: this.prenotazioni.values()){
+            for(Prenotazione p: lp){
+                if(p.getAula().equals(aula) &&
+                        p.getData().equals(data)&&
+                        oraInizio.isBefore(p.getOraFine()) && 
+                        p.getOraInizio().isBefore(oraFine)){
+                    return false;
+                }
+            }
+        }
+        return true;
     }
+    
+    /**
+     * @brief Controlla se la prenotazione può essere aggiunta alla collezione
+     *  
+     * 
+     * @param[in] prenotazione un'istanza di @ref Prenotazione. 
+     * 
+     * @pre @p prenotazione non deve essere @c null. 
+     * 
+     * 
+     * @return @c true se la prenotazione non collide con nessun'altra, @c false altrimenti. 
+     */
+    private boolean isAccettabile(Prenotazione prenotazione){
+    
+        LocalDate data= prenotazione.getData();
+        LocalTime inizio= prenotazione.getOraInizio();
+        LocalTime fine= prenotazione.getOraFine();
+        return this.aulaLiberaIn(prenotazione.getAula(), data, inizio, fine) && this.docenteLiberoIn(prenotazione.getDocente(), data, inizio, fine);
+    }
+    
 
     /**
      * @brief Inserisce una nuova prenotazione nella collezione in memoria senza effettuare la persistenza su file. 
@@ -130,8 +169,43 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      * @return @c true se l'inserimento nella lista in memoria ha avuto successo; @c false altrimenti. 
      */ 
     private boolean inserisci(Prenotazione prenotazione) {
-        // TODO: non salva (usato da addPrenotazione e da fromRow)
+        
+        if (this.isAccettabile(prenotazione)){
+            int chiave= this.calcolaChiave(prenotazione);
+            if (this.prenotazioni.containsKey(chiave)){
+                this.prenotazioni.get(chiave).add(prenotazione);
+            }else{
+                ArrayList<Prenotazione> al=new ArrayList<>();
+                al.add(prenotazione);
+                this.prenotazioni.put(chiave,al);
+            }
+            return true;
+        }
         return false;
+    }
+    
+    
+     /**
+     * @brief Calcola la chiave che la prenotazione deve avere nella mappa in cui è memorizzata
+     * 
+     * @details la chiave è rappresentativa di tutte le informazioni permanenti della prenotazione
+     * e non inerenti ai suoi campi di data e ora
+     * 
+     * @param[in] prenotazione L'istanza di @ref Prenotazione da inserire. 
+     * 
+     * @pre @p prenotazione non deve essere @c null. 
+     * 
+     * @post la chiave non è un valore nullo
+     * 
+     * @return l'intero che la prenotazione deve avere per chiave
+     */ 
+    private int calcolaChiave(Prenotazione prenotazione){
+        int hash=17;
+        hash=hash*31+ prenotazione.getAula().hashCode() ;
+        hash=hash*31+ prenotazione.getDocente().hashCode() ;
+        hash=hash*31+ prenotazione.getNomeAttivita().hashCode() ;
+        hash=hash*31+ prenotazione.getTipoAttivita().hashCode() ;
+        return hash;
     }
 
     /** 
@@ -144,9 +218,8 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      * 
      * @return @c true se la scrittura su file è avvenuta correttamente; @c false in caso di errore I/O.
      */
-    private boolean salva() {
-        // TODO: salva su nomeFile (es. con GestoreSalvataggi)
-        return false;
+    private boolean salva() {        
+        return GestoreSalvataggi.salva(nomeFile, this.getPrenotazioni() );
     }
 
     /** 
@@ -154,19 +227,44 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean addPrenotazione(Prenotazione prenotazione) {
-        // TODO: controllo conflitti, inserisci(...) e salva()
-        return false;
+       boolean flag=this.inserisci(prenotazione);
+       if (!flag){
+           return false;
+       }
+       return this.salva();
     }
 
     /** 
      * @copydoc IntGestorePrenotazioni::addPrenotazione(Prenotazione, LocalDate)
      */
     @Override
-    public boolean addPrenotazione(Prenotazione prenotazione,
-                                   LocalDate dataDiFine) {
+    public boolean addPrenotazione(Prenotazione prenotazione,LocalDate dataDiFine) {
         // TODO: costruire tutte le occorrenze, verificare i conflitti di
         //       ciascuna, inserirle solo se tutte libere, salva() una volta
-        return false;
+        ArrayList<Prenotazione> al= new ArrayList<>();
+        Docente doc= prenotazione.getDocente();
+        Aula a=prenotazione.getAula();
+        TipoAttivita ta= prenotazione.getTipoAttivita();
+        String na=prenotazione.getNomeAttivita();
+        LocalTime inizio = prenotazione.getOraInizio();
+        LocalTime fine = prenotazione.getOraFine();
+        for(LocalDate d= prenotazione.getData(); d.isBefore(dataDiFine)||d.equals(dataDiFine);d=d.plusDays(7)){
+            Prenotazione p= new Prenotazione(doc,a,ta,na,d,inizio,fine);
+            if(this.isAccettabile(p)){
+                al.add(p);
+            } else{
+                return false;
+            }
+        }
+        
+        boolean flag=true;
+        for (Prenotazione p : al){
+            flag=this.inserisci(prenotazione);
+        }
+        if (!flag) return false;
+      
+        
+        return this.salva();
     }
 
     /**
@@ -180,7 +278,14 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
                                         LocalDate nuovaData,
                                         LocalTime nuovaOraInizio,
                                         LocalTime nuovaOraFine) {
-        // TODO: controllo conflitti escludendo la prenotazione stessa, salva()
+        this.removePrenotazione(prenotazione);
+        Prenotazione nuovaPrenotazione= new Prenotazione (nuovoDocente,nuovaAula,nuovoTipoAttivita, nuovoNomeAttivita, nuovaData,nuovaOraInizio,nuovaOraFine);
+        boolean flag = this.inserisci(nuovaPrenotazione);
+        if (flag){
+            return true;
+        } else {
+            this.inserisci(prenotazione);
+        }
         return false;
     }
 
@@ -189,8 +294,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean removePrenotazione(Prenotazione prenotazione) {
-        // TODO
-        return false;
+        return this.getPrenotazioni().remove(prenotazione);
     }
 
     /**   
@@ -198,8 +302,11 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean removePrenotazioni(Docente docente) {
-        // TODO
-        return false;
+        boolean flag=true;
+        for (Prenotazione p: this.getPrenotazioniConDocente(docente)){
+            flag= this.removePrenotazione(p);
+        }
+        return flag;
     }
 
     /**
@@ -207,7 +314,12 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean removePrenotazioni(Aula aula) {
-        // TODO
+        boolean flag=true;
+        for (Prenotazione p: this.getPrenotazioni()){
+            if (p.getAula().equals(aula)){
+                flag=this.removePrenotazione(p);
+            }
+        }
         return false;
     }
 
@@ -216,7 +328,10 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean searchPrenotazione(Prenotazione prenotazione) {
-        // TODO
+        for(Prenotazione p: this.getPrenotazioni()){
+            if(p.equals(prenotazione))
+                return true;
+        }
         return false;
     }
 
@@ -227,8 +342,13 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     public List<Prenotazione> searchPrenotazione(LocalDate data,
                                                  LocalTime oraInizio,
                                                  LocalTime oraFine) {
-        // TODO
-        return null;
+        ArrayList<Prenotazione> al = new ArrayList<>(); 
+        for(Prenotazione p: this.getPrenotazioni()){
+            if(p.getData().equals(data) && oraInizio.isBefore(p.getOraFine()) && 
+                        p.getOraInizio().isBefore(oraFine))
+                al.add(p);
+        }
+        return al;
     }
 
     /** 
@@ -236,8 +356,11 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public List<Prenotazione> getPrenotazioni() {
-        // TODO
-        return null;
+        ArrayList <Prenotazione> al = new ArrayList<>();
+        for (List<Prenotazione> lp: this.prenotazioni.values()){
+            al.addAll(lp);
+        }
+        return al;
     }
 
     /**  
@@ -246,8 +369,12 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     @Override
     public List<Aula> getAuleOccupate(LocalDate data, LocalTime oraInizio,
                                       LocalTime oraFine) {
-        // TODO
-        return null;
+        HashSet <Aula> al = new HashSet<>();
+        for (Prenotazione p: this.getPrenotazioni()){
+            al.add(p.getAula());
+        }
+        return new LinkedList<Aula>(al);
+
     }
 
     /**  
@@ -255,8 +382,12 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public List<Prenotazione> getPrenotazioniConDocente(Docente docente) {
-        // TODO
-        return null;
+        ArrayList<Prenotazione> al = new ArrayList<>(); 
+        for(Prenotazione p: this.getPrenotazioni()){
+            if(p.getDocente().equals(docente))
+                al.add(p);
+        }
+        return al;
     }
 
     /** 
@@ -264,8 +395,18 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean isRicorrente(Prenotazione p) {
-        // TODO
-        return false;
+        Docente doc= p.getDocente();
+        Aula a=p.getAula();
+        TipoAttivita ta= p.getTipoAttivita();
+        String na=p.getNomeAttivita();
+        LocalTime inizio = p.getOraInizio();
+        LocalTime fine = p.getOraFine();
+        ArrayList<Prenotazione> al = this.prenotazioni.get(this.calcolaChiave(p));
+            
+        Prenotazione succ= new Prenotazione(doc,a,ta,na,p.getData().plusDays(7),inizio,fine);
+        Prenotazione prec= new Prenotazione(doc,a,ta,na,p.getData().plusDays(7),inizio,fine);
+        return al.contains(succ)||al.contains(prec);
+        
     }
 
     /** 
@@ -273,8 +414,24 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public LocalDate inizioRicorrenza(Prenotazione p) {
-        // TODO
-        return null;
+        LocalDate inizioRicorrenza =p.getData();
+        
+        Docente doc= p.getDocente();
+        Aula a=p.getAula();
+        TipoAttivita ta= p.getTipoAttivita();
+        String na=p.getNomeAttivita();
+        LocalTime inizio = p.getOraInizio();
+        LocalTime fine = p.getOraFine();
+        ArrayList<Prenotazione> al = this.prenotazioni.get(this.calcolaChiave(p));
+        
+        Prenotazione succ= new Prenotazione(doc,a,ta,na,p.getData().minusDays(7),inizio,fine);
+        while (al.contains(succ)){
+            inizioRicorrenza=inizioRicorrenza.minusDays(7);
+            succ.setData(inizioRicorrenza.minusDays(7));
+            
+        }
+        
+        return inizioRicorrenza;
     }
 
     /** 
@@ -282,8 +439,24 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public LocalDate fineRicorrenza(Prenotazione p) {
-        // TODO
-        return null;
+        LocalDate fineRicorrenza =p.getData();
+        
+        Docente doc= p.getDocente();
+        Aula a=p.getAula();
+        TipoAttivita ta= p.getTipoAttivita();
+        String na=p.getNomeAttivita();
+        LocalTime inizio = p.getOraInizio();
+        LocalTime fine = p.getOraFine();
+        ArrayList<Prenotazione> al = this.prenotazioni.get(this.calcolaChiave(p));
+        
+        Prenotazione succ= new Prenotazione(doc,a,ta,na,p.getData().plusDays(7),inizio,fine);
+        while (al.contains(succ)){
+            fineRicorrenza=fineRicorrenza.plusDays(7);
+            succ.setData(fineRicorrenza.plusDays(7));
+            
+        }
+        
+        return fineRicorrenza;
     }
 
     /**
@@ -293,6 +466,10 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     public boolean fromRow(String row) {
         // TODO: risolvere aula e docente con i risolutori (altrimenti false),
         //       controllare i conflitti, poi inserisci(...)
+        String campi[]= row.split(";");
+        
+        
+        //this.inserisci(new Prenotazione(campi[]));
         return false;
     }
 }
