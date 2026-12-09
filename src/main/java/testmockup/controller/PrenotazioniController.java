@@ -22,6 +22,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory;
@@ -42,7 +43,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private Docente docenteSelezionato=null;
     
     private DocentiCardController docentiCardController;
-    
+    private TipoAttivita tipoAttivitaSelezionato = null;
     @FXML
     private Button aggiungiButton;
     @FXML
@@ -156,6 +157,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         modalitaModifica=false;
         
         initSpinners();
+        initMenuAttivita();
     }    
 
         
@@ -197,10 +199,20 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         
         SpinnerValueFactory<Integer> valueFactoryRicercaMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
         inputRicercaMinutoFine.setValueFactory(valueFactoryRicercaMinutiFine);
-        
-        
-        
     }
+    
+    private void initMenuAttivita() {
+        menuInputAttivita.getItems().clear();               // toglie "Lezione" e "Action 2"
+        for (TipoAttivita t : TipoAttivita.values()) {
+            String etichetta = t.name().charAt(0) + t.name().substring(1).toLowerCase();
+            MenuItem item = new MenuItem(etichetta);
+            item.setOnAction(e -> {
+            tipoAttivitaSelezionato = t;
+            menuInputAttivita.setText(etichetta);
+        });
+        menuInputAttivita.getItems().add(item);
+    }
+}
     
     @Override
     public void aggiornaCards(){
@@ -338,12 +350,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
-        String nomeAttivita = textInputNome.getText();
-        TipoAttivita tipoAttivita=null;
-        tipoAttivita = TipoAttivita.valueOf(menuInputAttivita.getText());
-        
-        
-        
+        String nomeAttivita = textInputNome.getText().trim();
+        TipoAttivita tipoAttivita=tipoAttivitaSelezionato;
         Docente d = docenteSelezionato;
         Aula a = aulaSelezionata;
         LocalDate giorno = dateInputDataInizio.getValue();
@@ -352,8 +360,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         LocalTime orarioInizio = LocalTime.of(inputOraInizio.getValue(),inputMinutoInizio.getValue());
         LocalTime orarioFine = LocalTime.of(inputOraFine.getValue(), inputMinutoFine.getValue());
         
-        if(nomeAttivita.isEmpty() || tipoAttivita==null || d==null || a==null || fineRicorrenza.isBefore(giorno) || orarioFine.isBefore(orarioInizio)){
-            errorLabel.setText("Uno o più campi errati");
+        if(nomeAttivita.isEmpty() || tipoAttivita==null || d==null || a==null || (fineRicorrenza != null && fineRicorrenza.isBefore(giorno) ) || !orarioFine.isAfter(orarioInizio)){
+            errorLabel.setText("Errore input");
             errorLabel.setVisible(true);
             return;
         }
@@ -365,11 +373,11 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
             ok = gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine);
   
         }else{
-            ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine));
-            }
+            ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine), fineRicorrenza);
+        }
         
         if(!ok){
-            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setText("Errore aggiunta/modifica");
             errorLabel.setVisible(true);
         }
     }

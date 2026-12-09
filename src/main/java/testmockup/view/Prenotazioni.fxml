@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -301,7 +301,7 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <Label fx:id="errorLabel" prefHeight="18.0" prefWidth="114.0" text="Err" textAlignment="CENTER">
+                  <Label fx:id="errorLabel" prefHeight="18.0" prefWidth="114.0" textAlignment="CENTER">
                      <font>
                         <Font size="18.0" />
                      </font>
