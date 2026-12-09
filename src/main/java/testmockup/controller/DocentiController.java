@@ -412,30 +412,22 @@ public class DocentiController implements Initializable {
     private void ricercaPerNome(String nome){
         tileDocenti.getChildren().clear();
         
-        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
-            if(d.getNome().equalsIgnoreCase(nome)){
+        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocentiConNome(nome)){
                 aggiungiDocenteCard(d);
-            }
         }
     }
     
     private void ricercaPerCognome(String cognome){
         tileDocenti.getChildren().clear();
         
-        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
-            if(d.getCognome().equalsIgnoreCase(cognome)){
+        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocentiConCognome(cognome)){
+ 
                 aggiungiDocenteCard(d);
-            }
         }
     }
    
      private void ricercaPerEmail(String email){
         tileDocenti.getChildren().clear();
-        
-        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
-            if(d.getEmail().equalsIgnoreCase(email)){
-                aggiungiDocenteCard(d);
-            }
-        }
+                aggiungiDocenteCard(gestoreApplicazione.getGestoreDocenti().getDocentiConEmail(email));
     }
 }
