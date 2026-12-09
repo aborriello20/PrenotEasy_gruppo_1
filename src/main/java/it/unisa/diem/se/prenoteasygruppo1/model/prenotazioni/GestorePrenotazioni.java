@@ -259,7 +259,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
         
         boolean flag=true;
         for (Prenotazione p : al){
-            flag=this.inserisci(prenotazione);
+            flag=this.inserisci(p);
         }
         if (!flag) return false;
       
@@ -294,8 +294,16 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean removePrenotazione(Prenotazione prenotazione) {
-        return this.getPrenotazioni().remove(prenotazione);
+    int chiave = this.calcolaChiave(prenotazione);
+    List<Prenotazione> bucket = this.prenotazioni.get(chiave);
+    if (bucket == null || !bucket.remove(prenotazione)) {
+        return false;
     }
+    if (bucket.isEmpty()) {
+        this.prenotazioni.remove(chiave);
+    }
+    return this.salva();
+}
 
     /**   
      * @copydoc IntGestorePrenotazioni::removePrenotazioni
