@@ -349,8 +349,8 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     public void rimuovi(Object obj){
         if(!(obj instanceof Docente)) return;
         Docente d = (Docente) obj;
-        
-        gestoreApplicazione.getGestoreDocenti().removeDocente(d);     //booleano, sfrutta il tipo di ritorno
+        gestoreApplicazione.getGestorePrenotazioni().removePrenotazioni(d);
+        gestoreApplicazione.getGestoreDocenti().removeDocente(d); 
         aggiornaCards();     
     }
     

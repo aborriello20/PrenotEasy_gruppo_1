@@ -414,9 +414,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     @Override
     public void rimuovi(Object obj){
         if(!(obj instanceof Aula)) return;
-        Aula aula = (Aula) obj;
-        
-        gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
+        Aula a = (Aula) obj;
+        gestoreApplicazione.getGestorePrenotazioni().removePrenotazioni(a);
+        gestoreApplicazione.getGestoreAule().removeAula(a);     //booleano, sfrutta il tipo di ritorno
         aggiornaCards();    
     }    
     
