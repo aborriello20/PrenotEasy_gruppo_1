@@ -298,5 +298,44 @@ public class PrenotazioneTest {
         assertEquals(atteso, prenotazione.toRow());
     }
 
-    
+    /**
+     * @test
+     * @brief Metodo che testa equals e hashCode
+     *
+     * ID: TC-PRE-15
+     * Test item:   equals(Object),
+     *              hashcode()
+     * Input:   new Prenotazione(...),
+     *          prenotazione.equals(DOCENTE),
+     *          prenotazione.equals(prenotazione),
+     *          prenotazione.equals(null),
+     *          prenotazione.equals(new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE)),
+     *          prenotazione.equals(new Prenotazione(DOCENTE, AULA, TIPO, "diverso", DATA, ORA_INIZIO, ORA_FINE)),
+     *          
+     *          prenotazione.hashCode(),
+     *          new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE).hashCode(),
+     *          prenotazione.hashCode(),
+     *          new Prenotazione(DOCENTE, AULA, TIPO, "diverso", DATA, ORA_INIZIO, ORA_FINE).hashCode());
+     *          
+     * Oracolo: false == prenotazione.equals(DOCENTE),
+     *          true == prenotazione.equals(prenotazione),
+     *          false == prenotazione.equals(null),
+     *          true == prenotazione.equals(new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE)),
+     *          false == prenotazione.equals(new Prenotazione(DOCENTE, AULA, TIPO, "diverso", DATA, ORA_INIZIO, ORA_FINE)),
+     * 
+     *          prenotazione.hashCode() != new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE).hashCode(),
+     *          prenotazione.hashCode() != new Prenotazione(DOCENTE, AULA, TIPO, "diverso", DATA, ORA_INIZIO, ORA_FINE).hashCode().
+     */
+    @Test
+    void testEqual(){
+        assertFalse(prenotazione.equals(DOCENTE));
+        assertTrue(prenotazione.equals(prenotazione));
+        assertFalse(prenotazione.equals(null));
+        assertTrue(prenotazione.equals(new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE)));
+        assertFalse(prenotazione.equals(new Prenotazione(DOCENTE, AULA, TIPO, "diverso", DATA, ORA_INIZIO, ORA_FINE)));
+        
+        assertEquals(prenotazione.hashCode(), new Prenotazione(DOCENTE, AULA, TIPO, NOME_ATTIVITA, DATA, ORA_INIZIO, ORA_FINE).hashCode());
+        assertNotEquals(prenotazione.hashCode(), new Prenotazione(DOCENTE, AULA, TIPO, "diverso", DATA, ORA_INIZIO, ORA_FINE).hashCode());
+    }
+
 }

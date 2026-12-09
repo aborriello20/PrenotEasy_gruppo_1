@@ -14,6 +14,7 @@ import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
  
 /**
  * @brief Classe che rappresenta la prenotazione di un'aula da parte di un docente.
@@ -212,5 +213,40 @@ public class Prenotazione implements Scrivibile {
     public String toRow() {
         // TODO: salvare solo codice aula ed email docente
         return docente.getEmail()+";"+aula.getCodice()+";"+tipoAttivita+";"+nomeAttivita+";"+data+";"+oraInizio+";"+oraFine;
+    }
+
+    /**
+     * @brief Verifica se due prenotazioni sono uguali
+     * @param[in] obj L'oggetto da confrontare con this.
+     * 
+     * @post Lo stato interno di @p obj rimane del tutto inalterato.
+     * 
+     * @returns @c true se la prenotazione e @p obj sono uguali,
+     *          @c false altrimenti
+     * 
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || !obj.getClass().equals(getClass())) return false;
+        
+        Prenotazione temp = (Prenotazione) obj;
+        return  docente.equals(temp.getDocente()) && aula.equals(temp.getAula()) 
+                && tipoAttivita == temp.getTipoAttivita() && nomeAttivita.equals(temp.getNomeAttivita()) 
+                && data.equals(temp.getData()) && oraInizio.equals(temp.getOraInizio()) && oraFine.equals(temp.getOraFine());
+    }
+
+    /** @brief Calcola il codice hash per l'istanza corrente di @ref Prenotazione. 
+     * 
+     * @details Il valore hash viene generato combinando tutti i campi significativi 
+     * dell'oggetto (@c docente, @c aula, @c tipoAttivita, @c nomeAttivita, 
+     * @c data, @c oraInizio e @c oraFine), in coerenza con il metodo @ref equals. 
+     * 
+     * @post Lo stato interno dell'oggetto rimane del tutto inalterato. 
+     * 
+     * @return Un valore intero (@c int) rappresentante il codice hash della prenotazione. 
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(docente, aula, tipoAttivita, nomeAttivita, data, oraInizio, oraFine); 
     }
 }
