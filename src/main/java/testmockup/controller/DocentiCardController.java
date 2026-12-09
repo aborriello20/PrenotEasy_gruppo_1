@@ -70,12 +70,12 @@ public class DocentiCardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         modalitaSelezione=false;
-        selezionatoButton.visibleProperty().bind(selezionatoButton.managedProperty());
+        selezionatoButton.managedProperty().bind(selezionatoButton.visibleProperty());
         selezionatoButton.setVisible(false); 
         
-        prenotazioniButton.visibleProperty().bind(prenotazioniButton.managedProperty());
-        modificaDocenteButton.visibleProperty().bind(modificaDocenteButton.managedProperty());
-        eliminaDocenteButton.visibleProperty().bind(eliminaDocenteButton.managedProperty());
+        prenotazioniButton.managedProperty().bind(prenotazioniButton.visibleProperty());
+        modificaDocenteButton.managedProperty().bind(modificaDocenteButton.visibleProperty());
+        eliminaDocenteButton.managedProperty().bind(eliminaDocenteButton.visibleProperty());
         
     }  
     
@@ -215,6 +215,7 @@ public class DocentiCardController implements Initializable {
 
     @FXML
     private void selezionatoButtonPressed(ActionEvent event) {
+        docentiController.setDocenteSelezionato(docente);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
         

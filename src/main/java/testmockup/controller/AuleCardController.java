@@ -71,12 +71,12 @@ public class AuleCardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         modalitaSelezione=false;
-        selezionatoButton.visibleProperty().bind(selezionatoButton.managedProperty());
+        selezionatoButton.managedProperty().bind(selezionatoButton.visibleProperty());
         selezionatoButton.setVisible(false); 
         
-        prenotazioniButton.visibleProperty().bind(prenotazioniButton.managedProperty());
-        modificaButton.visibleProperty().bind(modificaButton.managedProperty());
-        rimuoviButton.visibleProperty().bind(rimuoviButton.managedProperty());
+        prenotazioniButton.managedProperty().bind(prenotazioniButton.visibleProperty());
+        modificaButton.managedProperty().bind(modificaButton.visibleProperty());
+        rimuoviButton.managedProperty().bind(rimuoviButton.visibleProperty());
     } 
     
     public Aula getAula(){
@@ -222,6 +222,7 @@ public class AuleCardController implements Initializable {
 
     @FXML
     private void selezionatoButtonPressed(ActionEvent event) {
+        auleController.setAulaSelezionata(aula);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
     }

@@ -33,6 +33,9 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     private Docente docente=null;
     private DocentiCardController docentiCardController;
     
+    private boolean modalitaSelezione = false;
+    private Docente docenteSelezionato=null;
+    
     @FXML
     private VBox pannelloLaterale;
     @FXML
@@ -158,6 +161,10 @@ public class DocentiController implements Initializable, IntControllerPrincipale
                 
                 docentiCardController.setController(this);
                 docentiCardController.setCardDocente(d);
+                
+                if(modalitaSelezione){
+                    docentiCardController.setSelectionMode();
+                }
                 
                 tileDocenti.getChildren().add(card);
                 
@@ -316,24 +323,19 @@ public class DocentiController implements Initializable, IntControllerPrincipale
 
         errorLabel.setVisible(false);
         
+        boolean ok;
         if(modalitaModifica){
             //logica per salvare le modifiche sull'elemento della list
-            if(gestoreApplicazione.getGestoreDocenti().modificaDocente(docente, nome, cognome)){
-            
-            }else{
-                errorLabel.setText("Uno o più campi errati");
-                errorLabel.setVisible(true);
-            }
-        
-        
+            ok = gestoreApplicazione.getGestoreDocenti().modificaDocente(docente, nome, cognome);
+           
         }else{
             //logica per aggiungere un elemento alla list
-            if(gestoreApplicazione.getGestoreDocenti().addDocente(new Docente(nome,cognome,email))){
+            ok = gestoreApplicazione.getGestoreDocenti().addDocente(new Docente(nome,cognome,email));
+        }
         
-            }else{
-                errorLabel.setText("Uno o più campi errati");
-                errorLabel.setVisible(true);
-            }
+        if(!ok){
+            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setVisible(true);
         }
         
         aggiornaCards();
@@ -403,4 +405,22 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         tileDocenti.getChildren().clear();
                 aggiungiCard(gestoreApplicazione.getGestoreDocenti().getDocentiConEmail(email));
     }
+     
+     
+    public void setModalitaSelezione(boolean modalitaSelezione){
+        this.modalitaSelezione=modalitaSelezione;
+    }
+     
+    public Docente getDocenteSelezionato(){
+        return docenteSelezionato;
+    } 
+    
+    public void setDocenteSelezionato(Docente d){
+        this.docenteSelezionato=d;
+    }
+     
 }
+
+    
+
+

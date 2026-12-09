@@ -43,6 +43,10 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     private Aula aula=null;
     private TreeItem<NodoAlberoAule> ultimoSelezionato = null;
     private AuleCardController auleCardController;
+    
+    private boolean modalitaSelezione = false;
+    private Aula aulaSelezionata = null;
+    
     @FXML
     private Button aggiungiButton;
     @FXML
@@ -212,6 +216,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
             auleCardController = loader.getController();
             auleCardController.setController(this);
             auleCardController.setCardAula(a);
+            if(modalitaSelezione)
+                auleCardController.setSelectionMode();
+            
               
             tileAule.getChildren().add(card);
         }catch(IOException ex){
@@ -354,7 +361,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
             return;
         }
         
-        
+        boolean ok;
         if(nome.isEmpty() || edificio.isEmpty() || capienza <=0 || (!modalitaModifica && codice.isEmpty())){
             errorLabel.setText("Uno o più campi errati");
             errorLabel.setVisible(true);
@@ -363,9 +370,14 @@ public class AuleController implements Initializable, IntControllerPrincipale {
             errorLabel.setVisible(false);
            
             if(modalitaModifica){
-                gestoreApplicazione.getGestoreAule().modificaAula(aula, nome, edificio, piano, capienza);
+                ok = gestoreApplicazione.getGestoreAule().modificaAula(aula, nome, edificio, piano, capienza);
             } else {
-                gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
+                ok = gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
+            }
+            
+            if(!ok){
+                errorLabel.setText("Uno o più campi errati");
+                errorLabel.setVisible(true);
             }
             
             aggiornaCards();
@@ -513,5 +525,17 @@ public class AuleController implements Initializable, IntControllerPrincipale {
             ricercaPerPiano(e.getNome(), p.getNumero());
             }
         
+    }
+    
+    public void setModalitaSelezione(boolean modalitaSelezione){
+        this.modalitaSelezione=modalitaSelezione;
+    }
+    
+    public Aula getAulaSelezionata(){
+        return aulaSelezionata;
+    }
+    
+    public void setAulaSelezionata(Aula a){
+        this.aulaSelezionata=a;
     }
 }

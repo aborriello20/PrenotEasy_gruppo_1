@@ -137,11 +137,9 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     * @see initCards()
     */
     @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        
-        StringProperty docenteDaModificare = new SimpleStringProperty(docenteSelezionato.getCognome());
-        docenteSelezionatoLabel.textProperty().bind(docenteDaModificare);
-        
+    public void initialize(URL url, ResourceBundle rb) {      
+        docenteSelezionatoLabel.setText("Nessun Docente");
+        aulaSelezionataLabel.setText("Nessuna Aula");
         
         ricercaPerDataBox.managedProperty().bind(ricercaPerDataBox.visibleProperty());
         ricercaPerDataBox.setVisible(false);
@@ -362,18 +360,20 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         
         errorLabel.setVisible(false);
         
+        boolean ok;
         if(modalitaModifica){
-            if(!(gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine))){
-                errorLabel.setText("Uno o più campi errati");
-                errorLabel.setVisible(true);
-            }
+            ok = gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine);
+  
         }else{
-            if(!(gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine)))){
-                errorLabel.setText("Uno o più campi errati");
-                errorLabel.setVisible(true);
+            ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine));
             }
+        
+        if(!ok){
+            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setVisible(true);
         }
     }
+    
     
     
     /**
@@ -531,13 +531,21 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     }
 
     @FXML
-    private void selezionaAulaButtonPressed(ActionEvent event) {
-        aulaSelezionata=toolBarController.selezionaAula();
+    private void selezionaAulaButtonPressed(ActionEvent event) {     
+        Aula a =toolBarController.selezionaAula();
+        if(a!=null){
+            aulaSelezionata=a;
+            aulaSelezionataLabel.setText(aulaSelezionata.getNome()+" - "+aulaSelezionata.getCodice());
+        }
     }
 
     @FXML
     private void selezionaDocenteButtonPressed(ActionEvent event) {
-        docenteSelezionato=toolBarController.selezionaDocente();
+        Docente d =toolBarController.selezionaDocente();
+        if(d!=null){
+            docenteSelezionato=d;
+            docenteSelezionatoLabel.setText(docenteSelezionato.getCognome()+" "+docenteSelezionato.getNome());
+        }
     }
 
 }

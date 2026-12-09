@@ -9,12 +9,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="170.0" maxWidth="362.0" minHeight="170.0" minWidth="362.0" prefHeight="170.0" prefWidth="362.0" spacing="14.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiCardController">
+<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="170.0" maxWidth="362.0" minHeight="170.0" minWidth="362.0" prefHeight="170.0" prefWidth="362.0" spacing="14.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiCardController">
    <padding>
       <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
    </padding>
    <children>
-      <Label fx:id="inizialeLabel" alignment="CENTER" prefHeight="130.0" prefWidth="94.0" styleClass="avatar-circle" text="M" textAlignment="CENTER">
+      <Label fx:id="inizialeLabel" alignment="CENTER" prefHeight="130.0" prefWidth="123.0" styleClass="avatar-circle" text="M" textAlignment="CENTER">
          <font>
             <Font name="System Bold" size="54.0" />
          </font>
@@ -75,7 +75,7 @@
             </Button>
          </children>
       </VBox>
-      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" text="Seleziona" />
+      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="25.0" prefWidth="142.0" text="Seleziona" />
    </children>
    <effect>
       <ColorAdjust />

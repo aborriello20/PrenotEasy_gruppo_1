@@ -11,13 +11,19 @@ import testmockup.controller.MenuController;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -210,26 +216,65 @@ public class ToolBarController implements Initializable {
     }
     
     public Aula selezionaAula(){
-        Object obj = caricaVista("Aule.fxml");
-        AuleController controller = (AuleController) obj;
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/Aule.fxml"));
+            Parent root = loader.load();
+            AuleController c = loader.getController();
+            
+            c.setModalitaSelezione(true);                 
+            c.setToolBarController(this);
+            c.setGestoreApplicazione(gestoreApplicazione); 
+
+            Scene scene = new Scene(root);
+            scene.getStylesheets().addAll(mainBorderPane.getScene().getStylesheets());
+
+            Stage dialog = new Stage();
+            dialog.initOwner(mainBorderPane.getScene().getWindow());
+            dialog.initModality(Modality.WINDOW_MODAL);
+            dialog.setTitle("Seleziona docente");
+            dialog.setScene(scene);
+            dialog.showAndWait();    
+            
+            return c.getAulaSelezionata();
+            
+            
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            return null;
+        }
         
-        AuleCardController cardController = controller.getCardController();
-        cardController.setSelectionMode();
         
-        return cardController.getAula();
         
     }
     
     
-    public Docente selezionaDocente(){
-        Object obj = caricaVista("Docenti.fxml");
-        DocentiController controller = (DocentiController) obj;
-        
-        DocentiCardController cardController = controller.getCardController();
-        cardController.setSelectionMode();
-        
-        return cardController.getDocente();
+    public Docente selezionaDocente() {
+    try {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/Docenti.fxml"));
+        Parent root = loader.load();
+        DocentiController c = loader.getController();
+
+        c.setModalitaSelezione(true);                 
+        c.setToolBarController(this);
+        c.setGestoreApplicazione(gestoreApplicazione); 
+
+        Scene scene = new Scene(root);
+        scene.getStylesheets().addAll(mainBorderPane.getScene().getStylesheets());
+
+        Stage dialog = new Stage();
+        dialog.initOwner(mainBorderPane.getScene().getWindow());
+        dialog.initModality(Modality.WINDOW_MODAL);
+        dialog.setTitle("Seleziona docente");
+        dialog.setScene(scene);
+        dialog.showAndWait();                          // si ferma qui finché la finestra non si chiude
+
+        return c.getDocenteSelezionato();              // null se l'utente ha chiuso senza scegliere
+    } catch (IOException ex) {
+        ex.printStackTrace();
+        return null;
     }
+}
+
 
     
     
