@@ -483,6 +483,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean fromRow(String row) {
+        if (row==null) return false;
         String campi[]= row.split(";");
         Docente d=this.risolutoreDocenti.getDocentiConEmail(campi[0]);
         if (d==null) return false;
