@@ -467,9 +467,15 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
         // TODO: risolvere aula e docente con i risolutori (altrimenti false),
         //       controllare i conflitti, poi inserisci(...)
         String campi[]= row.split(";");
+        Docente d=this.risolutoreDocenti.getDocentiConEmail(campi[0]);
+        if (d==null) return false;
+        Aula a=this.risolutoreAule.getAulaConCodice(campi[1]);
+        if (a==null) return false;
         
-        
-        //this.inserisci(new Prenotazione(campi[]));
-        return false;
+        Prenotazione p = new Prenotazione(d,a,TipoAttivita.valueOf(campi[2]),campi[3],LocalDate.parse(campi[4]),LocalTime.parse(campi[5]), LocalTime.parse(campi[6]));
+        if (!this.isAccettabile(p)) return false;
+
+        this.inserisci(p);
+        return true;
     }
 }
