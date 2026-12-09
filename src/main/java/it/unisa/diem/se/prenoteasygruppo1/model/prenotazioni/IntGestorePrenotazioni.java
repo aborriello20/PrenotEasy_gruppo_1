@@ -77,8 +77,8 @@ public interface IntGestorePrenotazioni {
      * lasciare invariata la fascia oraria non genera un falso conflitto.
      *
      * @pre @p prenotazione != null e la prenotazione è registrata
-     * @post se il risultato è @c true, la prenotazione ha i nuovi valori
-     *       e lo stato è salvato su file
+     * @post se il risultato è @c true, al posto della vechcia prenotazione
+     *       ne è presente una con i nuovi valori e lo stato è salvato su file
      * @post se il risultato è @c false, la prenotazione e lo stato del
      *       gestore sono identici a quelli precedenti alla chiamata
      *
@@ -144,7 +144,7 @@ public interface IntGestorePrenotazioni {
     /**
      * @brief Cerca le prenotazioni di una data in una fascia oraria.
      *
-     * Sono considerati accettabili tutte le prenotazioni che ricadono anche solo parzialmente nella fascia oraria
+     * Sono incluse tutte le prenotazioni che ricadono anche solo parzialmente nella fascia oraria
      * 
      * @param[in] data      giorno di interesse
      * @param[in] oraInizio ora di inizio della fascia
