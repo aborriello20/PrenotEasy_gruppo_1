@@ -144,6 +144,8 @@ public interface IntGestorePrenotazioni {
     /**
      * @brief Cerca le prenotazioni di una data in una fascia oraria.
      *
+     * Sono considerati accettabili tutte le prenotazioni che ricadono anche solo parzialmente nella fascia oraria
+     * 
      * @param[in] data      giorno di interesse
      * @param[in] oraInizio ora di inizio della fascia
      * @param[in] oraFine   ora di fine della fascia

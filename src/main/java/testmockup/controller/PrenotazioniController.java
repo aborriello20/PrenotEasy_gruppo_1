@@ -363,12 +363,15 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         errorLabel.setVisible(false);
         
         if(modalitaModifica){
-            if((gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine))){
+            if(!(gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine))){
                 errorLabel.setText("Uno o più campi errati");
                 errorLabel.setVisible(true);
             }
         }else{
-        //Implementazione aggiunta prenotazione
+            if(!(gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine)))){
+                errorLabel.setText("Uno o più campi errati");
+                errorLabel.setVisible(true);
+            }
         }
     }
     
