@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.18" orientation="VERTICAL" prefHeight="460.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.MenuController">
+<SplitPane dividerPositions="0.18" orientation="VERTICAL" prefHeight="460.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.MenuController">
   <items>
     <AnchorPane maxHeight="80.0" minHeight="80.0" minWidth="0.0" prefHeight="80.0" prefWidth="820.0" SplitPane.resizableWithParent="false">
          <children>
@@ -59,9 +59,9 @@
                   <Insets bottom="35.0" left="35.0" right="35.0" top="35.0" />
                </padding>
                <children>
-                  <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" style="-fx-background-color: lightgrey;" HBox.hgrow="ALWAYS">
+                  <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: darkbllightgreyue;">
+                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
@@ -94,9 +94,9 @@
                         </VBox>
                      </children>
                   </VBox>
-                  <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" style="-fx-background-color: lightgrey;" HBox.hgrow="ALWAYS">
+                  <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: ;">
+                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
@@ -129,9 +129,9 @@
                         </VBox>
                      </children>
                   </VBox>
-                  <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" style="-fx-background-color: lightgrey;" HBox.hgrow="ALWAYS">
+                  <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: darkbllightgreyue;">
+                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>

@@ -48,12 +48,12 @@
 
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <children>
-                                    <RadioButton fx:id="emailRadioButton" text="Email">
+                                    <RadioButton fx:id="nomeRadioButton" text="Nome">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="ricercaRadio" />
                                  </toggleGroup></RadioButton>
                                     <RadioButton fx:id="cognomeRadioButton" text="Cognome" toggleGroup="$ricercaRadio" />
-                                    <RadioButton fx:id="nomeRadioButton" text="Nome" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="emailRadioButton" text="Email" toggleGroup="$ricercaRadio" />
                                 </children>
                             </HBox>
                         </children>

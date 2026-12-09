@@ -170,9 +170,13 @@ public class PrenotazioniCardController implements Initializable {
         docenteNomeCognomeLabel.setText(p.getDocente().getNome()+ " "+p.getDocente().getCognome());
         aulaNomeCodiceLabel.setText(p.getAula().getEtichetta());
         
-       dataLabel.setText(String.valueOf(p.getData()));
-       oraLabel.setText(String.valueOf(p.getOraInizio())+" - "+String.valueOf(p.getOraFine()));
+        dataLabel.setText(String.valueOf(p.getData()));
+        oraLabel.setText(String.valueOf(p.getOraInizio())+" - "+String.valueOf(p.getOraFine()));
        
+        if(controller.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(p)){
+            
+            return card;
+        }
         
         return card;
     }

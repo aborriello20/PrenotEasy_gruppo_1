@@ -31,29 +31,3 @@ and open the template in the editor.
     -fx-cursor: hand;
 }
 
-.toolBar {
-    -fx-background-color: -grigio-chiaro;
-}
-
-.toolBarElement:hover {
-    -fx-background-color: -blu-scuro;
-    -fx-text-fill: white;
-    -fx-underline: true;
-    
-}
-
-.toolBarElement:pressed {
-    -fx-background-color: -blu-scuro;
-    -fx-text-fill: #f1c232;
-}
-
-.toolBarButton:hover {
-    -fx-background-color: -blu-scuro;
-    -fx-text-fill: white;
-    -fx-underline: true;
-}
-.toolBarButton:pressed {
-    -fx-background-color: -blu-scuro;
-    -fx-text-fill: #f1c232;
-    -fx-underline: true;
-}

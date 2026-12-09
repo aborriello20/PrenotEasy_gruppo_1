@@ -10,9 +10,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="card" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="613.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniCardController">
+<VBox fx:id="card" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="613.0" styleClass="cardBox" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniCardController">
    <children>
-      <HBox alignment="CENTER_LEFT" prefHeight="82.0" prefWidth="595.0" spacing="14.0">
+      <HBox alignment="CENTER_LEFT" prefHeight="82.0" prefWidth="595.0" spacing="14.0" styleClass="boxTitoloCard">
          <padding>
             <Insets left="20.0" right="20.0" />
          </padding>
@@ -21,12 +21,12 @@
                <children>
                   <Label fx:id="nomeLabel" text="Analisi Matematica II">
                      <font>
-                        <Font name="System Bold" size="24.0" />
+                        <Font name="System Bold" size="28.0" />
                      </font>
                   </Label>
                   <Label fx:id="tipoLabel" text="Lezione">
                      <font>
-                        <Font name="System Bold Italic" size="14.0" />
+                        <Font name="System Bold" size="19.0" />
                      </font>
                   </Label>
                </children>
@@ -67,7 +67,7 @@
                         </ImageView>
                         <Label fx:id="docenteNomeCognomeLabel" minWidth="-Infinity" text="Mario Rossi">
                            <font>
-                              <Font name="System Bold" size="12.0" />
+                              <Font name="System Bold" size="18.0" />
                            </font>
                         </Label>
                      </children>
@@ -79,7 +79,10 @@
                               <Image url="@../../../../../../Downloads/training.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="aulaNomeCodiceLabel" minWidth="-Infinity" text="Aula 105" />
+                        <Label fx:id="aulaNomeCodiceLabel" minWidth="-Infinity" text="Aula 105">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font></Label>
                      </children>
                   </HBox>
                </children>
@@ -96,8 +99,14 @@
                         </ImageView>
                         <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="8.0">
                            <children>
-                              <Label text="Mercoledì" />
-                              <Label fx:id="dataLabel" text="13/12/2026" />
+                              <Label prefHeight="30.0" prefWidth="106.0" text="Mercoledì">
+                                 <font>
+                                    <Font name="System Bold" size="18.0" />
+                                 </font></Label>
+                              <Label fx:id="dataLabel" text="13/12/2026">
+                                 <font>
+                                    <Font size="15.0" />
+                                 </font></Label>
                            </children>
                         </VBox>
                      </children>
@@ -109,7 +118,10 @@
                               <Image url="@../../../../../../Downloads/clock.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="oraLabel" minWidth="-Infinity" text="14:30 - 16:30" />
+                        <Label fx:id="oraLabel" minWidth="-Infinity" text="14:30 - 16:30">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font></Label>
                      </children>
                   </HBox>
                </children>
@@ -123,10 +135,17 @@
                               <Image url="@../../../../../../Downloads/calendar.png" />
                            </image>
                         </ImageView>
-                        <Label text="Singola" />
+                        <Label fx:id="ricorrenzaLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="101.0" text="Singola">
+                           <font>
+                              <Font size="18.0" />
+                           </font></Label>
+                        <Label fx:id="infoRicorrenzaLabel" prefHeight="55.0" prefWidth="100.0">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
                      </children>
                   </VBox>
-                  <Label />
                </children>
             </VBox>
          </children>

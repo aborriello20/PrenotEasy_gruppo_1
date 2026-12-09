@@ -132,6 +132,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {  
+        nomeRadioButton.setSelected(true);
+        
         edificioTitoloLabel.managedProperty().bind(edificioTitoloLabel.visibleProperty());
         edificioTitoloLabel.setVisible(false);
         
@@ -418,6 +420,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         aggiornaCards();    
     }    
     
+    
+    
     /*RICERCA*/
     
     @FXML
@@ -437,19 +441,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         
         if(capienzaRadioButton.isSelected()){
             ricercaPerCapienza(input);
-            return;
-        }
-        ricercaGenerica(input);
-    }
-    
-    private void ricercaGenerica(String input){
-        tileAule.getChildren().clear();
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-            if(a.getNome().equalsIgnoreCase(input)||a.getCodice().equalsIgnoreCase(input)||a.getCapienza() == Integer.parseInt(input)){
-                aggiungiCard(a);
-            }
         }
     }
+
     
     private void ricercaPerNome(String nome){
         tileAule.getChildren().clear();

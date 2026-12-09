@@ -2,6 +2,8 @@ package testmockup.controller;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.GestoreDocenti;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.IntGestoreDocenti;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.TipoAttivita;
 import java.io.IOException;
@@ -172,7 +174,9 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         aggiornaCards();
     }
     
-        
+    public GestoreApplicazione getGestoreApplicazione(){
+        return gestoreApplicazione;
+    }
     private void initSpinners(){
         //INPUT
         SpinnerValueFactory<Integer> valueFactoryOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
@@ -373,13 +377,15 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
             ok = gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine);
   
         }else{
-            ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine), fineRicorrenza);
+            ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine),fineRicorrenza);
         }
         
         if(!ok){
             errorLabel.setText("Errore aggiunta/modifica");
             errorLabel.setVisible(true);
         }
+        
+        aggiornaCards();
     }
     
     
@@ -434,9 +440,12 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     
     public void ricercaPerDocente(String docente){
         tilePrenotazioni.getChildren().clear();
-        
+        IntGestoreDocenti gd = gestoreApplicazione.getGestoreDocenti();
+                
         for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
-            if(p.getDocente().getNome().equalsIgnoreCase(docente) || p.getDocente().getCognome().equalsIgnoreCase(docente) || p.getDocente().getEmail().equalsIgnoreCase(docente)){
+            if(gd.getDocentiConNome(docente).contains(p.getDocente()) ||
+                    gd.getDocentiConCognome(docente).contains(p.getDocente()) ||
+                    gd.getDocentiConEmail(docente).equals(p.getDocente())){
                 aggiungiCard(p);
             }
         }
@@ -446,7 +455,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         tilePrenotazioni.getChildren().clear();
         
         for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
-            if(p.getAula().getNome().equalsIgnoreCase(aula) || p.getAula().getCodice().equalsIgnoreCase(aula)){
+            if(gestoreApplicazione.getGestoreAule().getAuleConNome(aula).contains(p.getAula()) ||
+                gestoreApplicazione.getGestoreAule().getAulaConCodice(aula).equals(p.getAula())){
                 aggiungiCard(p);
             }
         }

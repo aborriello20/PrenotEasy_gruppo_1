@@ -107,6 +107,8 @@ public class DocentiController implements Initializable, IntControllerPrincipale
       */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        nomeRadioButton.setSelected(true);
+        
         errorLabel.setVisible(false);
         errorLabel.managedProperty().bind(errorLabel.visibleProperty());
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
@@ -372,16 +374,6 @@ public class DocentiController implements Initializable, IntControllerPrincipale
             return;
         }
         
-    }
-    
-    private void ricercaGenerica(String input){
-        tileDocenti.getChildren().clear();
-        
-        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
-            if(d.getNome().equalsIgnoreCase(input) || d.getCognome().equalsIgnoreCase(input) || d.getEmail().equalsIgnoreCase(input)){
-                aggiungiCard(d);
-            }
-        }
     }
     
     private void ricercaPerNome(String nome){
