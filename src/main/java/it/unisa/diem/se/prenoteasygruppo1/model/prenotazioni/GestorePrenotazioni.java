@@ -258,7 +258,6 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
         }
         
         if (al.isEmpty()) return false;
-        boolean flag=true;
         for (Prenotazione p : al){
             this.inserisci(p);
         }
