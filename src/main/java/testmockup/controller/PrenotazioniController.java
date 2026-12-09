@@ -38,14 +38,18 @@ import javafx.scene.layout.VBox;
 public class PrenotazioniController implements Initializable, IntControllerPrincipale {
 
     private boolean modalitaModifica;
+    
     private GestoreApplicazione gestoreApplicazione;
     private ToolBarController toolBarController;
+    private DocentiCardController docentiCardController;
+    
+    private TipoAttivita tipoAttivitaSelezionato = null;
     private Prenotazione prenotazione = null;
     private Aula aulaSelezionata=null;
     private Docente docenteSelezionato=null;
     
-    private DocentiCardController docentiCardController;
-    private TipoAttivita tipoAttivitaSelezionato = null;
+    
+    
     @FXML
     private Button aggiungiButton;
     @FXML
@@ -85,8 +89,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     @FXML
     private Spinner<Integer> inputMinutoFine;
     @FXML
-    private HBox errorLabelFineRicorrenza;
-    @FXML
     private Label errorLabel;
     @FXML
     private DatePicker inputRicercaData;
@@ -105,11 +107,15 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     @FXML
     private DatePicker dateInputDataInizio;
     @FXML
-    private HBox dateInputDataFine;
-    @FXML
     private Label aulaSelezionataLabel;
     @FXML
     private Label docenteSelezionatoLabel;
+    @FXML
+    private Button selezionaAulaButton;
+    @FXML
+    private Button ricorrenzaButton;
+    @FXML
+    private VBox boxInputFineRicorrenza;
     
     /*INIZIALIZZAZIONE E SET*/
 
@@ -140,7 +146,13 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     * @see initCards()
     */
     @Override
-    public void initialize(URL url, ResourceBundle rb) {      
+    public void initialize(URL url, ResourceBundle rb) {
+        ricorrenzaButton.managedProperty().bind(ricorrenzaButton.visibleProperty());
+        ricorrenzaButton.setVisible(true);
+        
+        boxInputFineRicorrenza.managedProperty().bind(boxInputFineRicorrenza.visibleProperty());
+        boxInputFineRicorrenza.setVisible(false);
+        
         docenteSelezionatoLabel.setText("Nessun Docente");
         aulaSelezionataLabel.setText("Nessuna Aula");
         
@@ -293,9 +305,22 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      public void mostraAggiunta() {
         prenotazione = null;
          
+        
+        textInputNome.clear();
+        docenteSelezionatoLabel.setText("Nessun Docente");
+        docenteSelezionato=null;
+        
+        aulaSelezionataLabel.setText("Nessuna Aula");
+        aulaSelezionata=null;
+        
+        dateInputDataInizio.setValue(null);
+        
         modalitaModifica=false;
         pannelloLaterale.setVisible(true);
         separatoreLaterale.setVisible(true);
+        
+        boxInputFineRicorrenza.setVisible(false);
+        ricorrenzaButton.setVisible(true);
 
         titoloPannelloLaterale.setText("Aggiungi Prenotazione");
         confermaButton.setText("Aggiungi");    
@@ -322,11 +347,27 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         if(!(obj instanceof Prenotazione)) return;
         
         Prenotazione daModificare = (Prenotazione) obj;
+        this.prenotazione=daModificare;
         
         modalitaModifica=true;
         pannelloLaterale.setVisible(true);
         separatoreLaterale.setVisible(true);
 
+        textInputNome.setText(prenotazione.getNomeAttivita());
+        docenteSelezionato = prenotazione.getDocente();
+        docenteSelezionatoLabel.setText(docenteSelezionato.getCognome() + " "+ docenteSelezionato.getNome());
+        
+        
+        aulaSelezionata = prenotazione.getAula();
+        aulaSelezionataLabel.setText(aulaSelezionata.getNome()+" - "+aulaSelezionata.getCodice());
+        
+        dateInputDataInizio.setValue(prenotazione.getData());
+        
+        
+        
+        
+        boxInputFineRicorrenza.setVisible(false);
+        ricorrenzaButton.setVisible(false);
         titoloPannelloLaterale.setText("Modifica Prenotazione");
         confermaButton.setText("Salva");   
     }
@@ -354,12 +395,14 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
+        LocalDate fineRicorrenza=null;
+        
         String nomeAttivita = textInputNome.getText().trim();
         TipoAttivita tipoAttivita=tipoAttivitaSelezionato;
         Docente d = docenteSelezionato;
         Aula a = aulaSelezionata;
         LocalDate giorno = dateInputDataInizio.getValue();
-        LocalDate fineRicorrenza = inputFineRicorrenza.getValue();
+        fineRicorrenza = inputFineRicorrenza.getValue();
         
         LocalTime orarioInizio = LocalTime.of(inputOraInizio.getValue(),inputMinutoInizio.getValue());
         LocalTime orarioFine = LocalTime.of(inputOraFine.getValue(), inputMinutoFine.getValue());
@@ -377,7 +420,11 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
             ok = gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine);
   
         }else{
-            ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine),fineRicorrenza);
+            if(fineRicorrenza!=null){
+                ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d, a, tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine),fineRicorrenza);
+            } else{
+                ok = gestoreApplicazione.getGestorePrenotazioni().addPrenotazione(new Prenotazione(d,a,tipoAttivita,nomeAttivita,giorno,orarioInizio,orarioFine));
+            }
         }
         
         if(!ok){
@@ -564,6 +611,12 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
             docenteSelezionato=d;
             docenteSelezionatoLabel.setText(docenteSelezionato.getCognome()+" "+docenteSelezionato.getNome());
         }
+    }
+
+    @FXML
+    private void ricorrenzaButtonPressed(ActionEvent event) {
+        ricorrenzaButton.setVisible(false);
+        boxInputFineRicorrenza.setVisible(true);
     }
 
 }
