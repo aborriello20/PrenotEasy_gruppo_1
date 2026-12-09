@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="card" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="613.0" styleClass="cardBox" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniCardController">
+<VBox fx:id="card" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="620.0" styleClass="cardBox" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniCardController">
    <children>
       <HBox alignment="CENTER_LEFT" prefHeight="82.0" prefWidth="595.0" spacing="14.0" styleClass="boxTitoloCard">
          <padding>
@@ -126,24 +126,23 @@
                   </HBox>
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+            <VBox alignment="CENTER" prefHeight="198.0" prefWidth="154.0">
                <children>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                  <VBox alignment="CENTER" prefHeight="198.0" prefWidth="144.0" spacing="10.0">
                      <children>
                         <ImageView fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../../../../../../Downloads/calendar.png" />
                            </image>
                         </ImageView>
-                        <Label fx:id="ricorrenzaLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="101.0" text="Singola">
+                        <Label fx:id="ricorrenzaLabel" alignment="BOTTOM_CENTER" contentDisplay="CENTER" prefHeight="30.0" prefWidth="101.0" text="Singola">
                            <font>
-                              <Font size="18.0" />
+                              <Font name="System Bold" size="18.0" />
                            </font></Label>
-                        <Label fx:id="infoRicorrenzaLabel" prefHeight="55.0" prefWidth="100.0">
+                        <Label fx:id="infoRicorrenzaLabel" alignment="TOP_CENTER" contentDisplay="TOP" prefHeight="80.0" prefWidth="100.0">
                            <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Label>
+                              <Font size="11.0" />
+                           </font></Label>
                      </children>
                   </VBox>
                </children>

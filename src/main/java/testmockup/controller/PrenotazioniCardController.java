@@ -49,6 +49,10 @@ public class PrenotazioniCardController implements Initializable {
     private Label dataLabel;
     @FXML
     private Label oraLabel;
+    @FXML
+    private Label ricorrenzaLabel;
+    @FXML
+    private Label infoRicorrenzaLabel;
     
     
     /**
@@ -174,10 +178,25 @@ public class PrenotazioniCardController implements Initializable {
         oraLabel.setText(String.valueOf(p.getOraInizio())+" - "+String.valueOf(p.getOraFine()));
        
         if(controller.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(p)){
-            
+            ricorrenzaLabel.setText("Ricorrenza\nSettimanale");
+        
+            Prenotazione ultimaPrenotazione = null;
+            for(Prenotazione prenotazione : controller.getGestoreApplicazione().getGestorePrenotazioni().getPrenotazioni()){
+                if(prenotazione.getDocente().equals(p.getDocente())
+                    && prenotazione.getAula().equals(p.getAula())
+                    && prenotazione.getData().isAfter(p.getData())){
+                        if(ultimaPrenotazione == null || prenotazione.getData().isAfter(ultimaPrenotazione.getData()))
+                            ultimaPrenotazione = prenotazione;
+                        }   
+            }
+            infoRicorrenzaLabel.setText("Dal "+p.getData()+"\nfino al "+ultimaPrenotazione.getData());
+            //modifica icona
             return card;
         }
         
+        
+        ricorrenzaLabel.setText("Singola");
+        //modifica icona
         return card;
     }
 }
