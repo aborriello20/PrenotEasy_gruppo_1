@@ -42,7 +42,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     private GestoreApplicazione gestoreApplicazione;   
     private Aula aula=null;
     private TreeItem<NodoAlberoAule> ultimoSelezionato = null;
-    
+    private AuleCardController auleCardController;
     @FXML
     private Button aggiungiButton;
     @FXML
@@ -160,6 +160,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         aggiornaCards();
     }
     
+    public AuleCardController getCardController(){
+        return auleCardController;
+    }
     
     private void aggiornaAlbero() {
 
@@ -196,6 +199,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         }
         aggiornaAlbero();
     }
+    
     @Override
     public void aggiungiCard(Object obj){
         if(!(obj instanceof Aula)) return;
@@ -205,9 +209,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/AuleCard.fxml"));
             Parent card = loader.load();
                 
-            AuleCardController controller = loader.getController();
-            controller.setController(this);
-            controller.setCardAula(a);
+            auleCardController = loader.getController();
+            auleCardController.setController(this);
+            auleCardController.setCardAula(a);
               
             tileAule.getChildren().add(card);
         }catch(IOException ex){

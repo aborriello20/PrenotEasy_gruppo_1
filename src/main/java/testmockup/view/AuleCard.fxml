@@ -98,5 +98,6 @@
             </Button>
          </children>
       </VBox>
+      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" text="Seleziona" />
    </children>
 </HBox>

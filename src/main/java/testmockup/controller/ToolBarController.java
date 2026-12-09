@@ -208,6 +208,28 @@ public class ToolBarController implements Initializable {
             ((PrenotazioniController) controller).ricercaPerAula(aula.getCodice());
         }
     }
+    
+    public Aula selezionaAula(){
+        Object obj = caricaVista("Aule.fxml");
+        AuleController controller = (AuleController) obj;
+        
+        AuleCardController cardController = controller.getCardController();
+        cardController.setSelectionMode();
+        
+        return cardController.getAula();
+        
+    }
+    
+    
+    public Docente selezionaDocente(){
+        Object obj = caricaVista("Docenti.fxml");
+        DocentiController controller = (DocentiController) obj;
+        
+        DocentiCardController cardController = controller.getCardController();
+        cardController.setSelectionMode();
+        
+        return cardController.getDocente();
+    }
 
     
     

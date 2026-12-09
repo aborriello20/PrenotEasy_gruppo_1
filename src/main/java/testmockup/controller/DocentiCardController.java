@@ -17,6 +17,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -29,7 +30,7 @@ import javafx.stage.Stage;
 
 
 public class DocentiCardController implements Initializable {
-    
+    private boolean modalitaSelezione;
     private DocentiController docentiController;
     private Docente docente;
 
@@ -49,6 +50,8 @@ public class DocentiCardController implements Initializable {
     private Label nomeLabel;
     @FXML
     private Label emailLabel;
+    @FXML
+    private Button selezionatoButton;
 
     /**
      * @brief Inizializza il controller della card docente.
@@ -66,8 +69,19 @@ public class DocentiCardController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        modalitaSelezione=false;
+        selezionatoButton.visibleProperty().bind(selezionatoButton.managedProperty());
+        selezionatoButton.setVisible(false); 
         
-    }    
+        prenotazioniButton.visibleProperty().bind(prenotazioniButton.managedProperty());
+        modificaDocenteButton.visibleProperty().bind(modificaDocenteButton.managedProperty());
+        eliminaDocenteButton.visibleProperty().bind(eliminaDocenteButton.managedProperty());
+        
+    }  
+    
+    public Docente getDocente(){
+        return docente;
+    }
     
     /**
      * @brief Imposta il riferimento al controller della schermata dei docenti.
@@ -197,6 +211,20 @@ public class DocentiCardController implements Initializable {
         emailLabel.setText(docente.getEmail());
         inizialeLabel.setText(String.valueOf(docente.getNome().charAt(0)));
         return card;
+    }
+
+    @FXML
+    private void selezionatoButtonPressed(ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+        
+    }
+    
+    public void setSelectionMode(){
+     selezionatoButton.setVisible(true);
+     prenotazioniButton.setVisible(false);
+     modificaDocenteButton.setVisible(false);
+     eliminaDocenteButton.setVisible(false);
     }
     
 }

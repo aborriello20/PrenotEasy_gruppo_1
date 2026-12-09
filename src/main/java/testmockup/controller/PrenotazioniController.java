@@ -1,6 +1,9 @@
 package testmockup.controller;
 
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
+import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.TipoAttivita;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
@@ -8,6 +11,8 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.beans.binding.Bindings;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -33,6 +38,10 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private GestoreApplicazione gestoreApplicazione;
     private ToolBarController toolBarController;
     private Prenotazione prenotazione = null;
+    private Aula aulaSelezionata=null;
+    private Docente docenteSelezionato=null;
+    
+    private DocentiCardController docentiCardController;
     
     @FXML
     private Button aggiungiButton;
@@ -91,13 +100,13 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     @FXML
     private MenuButton menuInputAttivita;
     @FXML
-    private TextField textInputDocente;
-    @FXML
-    private TextField textInputAula;
-    @FXML
     private DatePicker dateInputDataInizio;
     @FXML
     private HBox dateInputDataFine;
+    @FXML
+    private Label aulaSelezionataLabel;
+    @FXML
+    private Label docenteSelezionatoLabel;
     
     /*INIZIALIZZAZIONE E SET*/
 
@@ -129,6 +138,10 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        StringProperty docenteDaModificare = new SimpleStringProperty(docenteSelezionato.getCognome());
+        docenteSelezionatoLabel.textProperty().bind(docenteDaModificare);
+        
         
         ricercaPerDataBox.managedProperty().bind(ricercaPerDataBox.visibleProperty());
         ricercaPerDataBox.setVisible(false);
@@ -327,8 +340,33 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
+        String nomeAttivita = textInputNome.getText();
+        TipoAttivita tipoAttivita=null;
+        tipoAttivita = TipoAttivita.valueOf(menuInputAttivita.getText());
+        
+        
+        
+        Docente d = docenteSelezionato;
+        Aula a = aulaSelezionata;
+        LocalDate giorno = dateInputDataInizio.getValue();
+        LocalDate fineRicorrenza = inputFineRicorrenza.getValue();
+        
+        LocalTime orarioInizio = LocalTime.of(inputOraInizio.getValue(),inputMinutoInizio.getValue());
+        LocalTime orarioFine = LocalTime.of(inputOraFine.getValue(), inputMinutoFine.getValue());
+        
+        if(nomeAttivita.isEmpty() || tipoAttivita==null || d==null || a==null || fineRicorrenza.isBefore(giorno) || orarioFine.isBefore(orarioInizio)){
+            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setVisible(true);
+            return;
+        }
+        
+        errorLabel.setVisible(false);
+        
         if(modalitaModifica){
-        //Implementazione modifica Prenotazione
+            if((gestoreApplicazione.getGestorePrenotazioni().modificaPrenotazione(prenotazione, d, a, tipoAttivita, nomeAttivita, giorno, orarioInizio, orarioFine))){
+                errorLabel.setText("Uno o più campi errati");
+                errorLabel.setVisible(true);
+            }
         }else{
         //Implementazione aggiunta prenotazione
         }
@@ -487,6 +525,16 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private void aulaRadioButtonPressed(ActionEvent event) {
         searchbar.setVisible(true);
         ricercaPerDataBox.setVisible(false);
+    }
+
+    @FXML
+    private void selezionaAulaButtonPressed(ActionEvent event) {
+        aulaSelezionata=toolBarController.selezionaAula();
+    }
+
+    @FXML
+    private void selezionaDocenteButtonPressed(ActionEvent event) {
+        docenteSelezionato=toolBarController.selezionaDocente();
     }
 
 }

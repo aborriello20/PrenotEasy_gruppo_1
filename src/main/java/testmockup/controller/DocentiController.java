@@ -31,6 +31,7 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     private ToolBarController toolBarController;
     private GestoreApplicazione gestoreApplicazione;
     private Docente docente=null;
+    private DocentiCardController docentiCardController;
     
     @FXML
     private VBox pannelloLaterale;
@@ -133,6 +134,9 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         aggiornaCards();
     }
     
+    public DocentiCardController getCardController(){
+        return docentiCardController;
+    }
     
     @Override
     public void aggiornaCards(){
@@ -150,10 +154,10 @@ public class DocentiController implements Initializable, IntControllerPrincipale
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/DocentiCard.fxml"));
                 Parent card = loader.load();
                 
-                DocentiCardController controller = loader.getController();
+                docentiCardController = loader.getController();
                 
-                controller.setController(this);
-                controller.setCardDocente(d);
+                docentiCardController.setController(this);
+                docentiCardController.setCardDocente(d);
                 
                 tileDocenti.getChildren().add(card);
                 

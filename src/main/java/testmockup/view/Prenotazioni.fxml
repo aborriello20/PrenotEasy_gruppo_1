@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -189,7 +189,12 @@
                                     <Label text="Docente" />
                                  </children>
                               </HBox>
-                              <TextField fx:id="textInputDocente" prefHeight="26.0" prefWidth="106.0" />
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
+                                 <children>
+                                    <Label fx:id="docenteSelezionatoLabel" text="Label" />
+                                    <Button mnemonicParsing="false" onAction="#selezionaDocenteButtonPressed" text="Cerca Docente" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                         <VBox prefHeight="100.0" prefWidth="164.0">
@@ -200,7 +205,12 @@
                                     <Label text="Aula" />
                                  </children>
                               </HBox>
-                              <TextField fx:id="textInputAula" />
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
+                                 <children>
+                                    <Label fx:id="aulaSelezionataLabel" text="Label" />
+                                    <Button mnemonicParsing="false" onAction="#selezionaAulaButtonPressed" text="Cerca Aula" />
+                                 </children>
+                              </HBox>
                            </children>
                         </VBox>
                      </children>

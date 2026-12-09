@@ -16,6 +16,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -28,7 +29,7 @@ import javafx.stage.Stage;
 
 
 public class AuleCardController implements Initializable {
-    
+    private boolean modalitaSelezione = false;
     private Aula aula;
     private AuleController auleController;
     
@@ -44,6 +45,14 @@ public class AuleCardController implements Initializable {
     private Label capienzaLabel;
     @FXML
     private HBox card;
+    @FXML
+    private Button prenotazioniButton;
+    @FXML
+    private Button modificaButton;
+    @FXML
+    private Button rimuoviButton;
+    @FXML
+    private Button selezionatoButton;
 
     /**
      * @brief Inizializza il controller della card aula.
@@ -61,8 +70,18 @@ public class AuleCardController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        modalitaSelezione=false;
+        selezionatoButton.visibleProperty().bind(selezionatoButton.managedProperty());
+        selezionatoButton.setVisible(false); 
+        
+        prenotazioniButton.visibleProperty().bind(prenotazioniButton.managedProperty());
+        modificaButton.visibleProperty().bind(modificaButton.managedProperty());
+        rimuoviButton.visibleProperty().bind(rimuoviButton.managedProperty());
     } 
+    
+    public Aula getAula(){
+        return aula;
+    }
     
     
     /**
@@ -199,6 +218,19 @@ public class AuleCardController implements Initializable {
         capienzaLabel.setText(String.valueOf(aula.getCapienza()));
         
         return card;
+    }
+
+    @FXML
+    private void selezionatoButtonPressed(ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+    
+    public void setSelectionMode(){
+     selezionatoButton.setVisible(true);
+     prenotazioniButton.setVisible(false);
+     modificaButton.setVisible(false);
+     rimuoviButton.setVisible(false);
     }
     
 
