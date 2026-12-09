@@ -1,297 +1,478 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file GestorePrenotazioniTest.java
+ * @brief Il file contiene la classe che testa la classe GestorePrenotazioni.
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.RisolutoreAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
-import it.unisa.diem.se.prenoteasygruppo1.model.docenti.RisolutoreDocenti;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Arrays;
 import java.util.List;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
+ * @brief Test della classe GestorePrenotazioni.
  *
- * @author Antonio
+ * I risolutori di aule e docenti sono espressi come lambda (le interfacce
+ * hanno un solo metodo) e non servono altri stub. I test verificano il
+ * comportamento dichiarato nella documentazione, non l'implementazione corrente.
+ *
+ * @see GestorePrenotazioni
+ * @see Prenotazione
  */
 public class GestorePrenotazioniTest {
-    
+
+    @TempDir
+    File cartella;
+
+    private File file;
+    private GestorePrenotazioni gestore;
+
+    private Aula aula1;
+    private Aula aula2;
+    private Docente docente1;
+    private Docente docente2;
+
+    /** Prenotazione di default: docente1, aula1, DATA_1, 9:00-11:00. */
+    private Prenotazione base;
+
+    private final TipoAttivita TIPO_1 = TipoAttivita.LEZIONE;
+    private final String NOME_ATTIVITA_1 = "Ingegneria del Software";
+    private final LocalDate DATA_1 = LocalDate.of(2026, 12, 10);
+    private final LocalTime INIZIO_1 = LocalTime.of(9, 0);
+    private final LocalTime FINE_1 = LocalTime.of(11, 0);
+
     public GestorePrenotazioniTest() {
     }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
+
+    /**
+     * @brief Crea aule, docenti, la prenotazione di default e il gestore (vuoto)
+     *        con i risolutori basati su lambda.
+     */
     @BeforeEach
     public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
+        aula1 = new Aula("1", "AULA_1", "E1", 1, 100);
+        aula2 = new Aula("2", "AULA_2", "E1", 1, 50);
+        docente1 = new Docente("Mario", "Rossi", "m.rossi@unisa.it");
+        docente2 = new Docente("Anna Maria", "Bianchi", "am.bianchi@unisa.it");
+        base = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1, DATA_1, INIZIO_1, FINE_1);
+
+        file = new File(cartella, "prenotazioni.csv");
+        gestore = new GestorePrenotazioni(file.getPath());
+        gestore.setRisolutori(
+                //se codice è 1 restituisce aula1, altrimenti aula2
+                codice -> codice.equals("1") ? aula1 : codice.equals("2") ? aula2 : null,
+                //se email coincide con quella di docente1 resituisce docente 1
+                //se email coincide con quella di docente2 restituisce docente 2
+                email -> email.equals(docente1.getEmail()) ? docente1
+                        : email.equals(docente2.getEmail()) ? docente2 : null);
     }
 
     /**
-     * Test of setRisolutori method, of class GestorePrenotazioni.
+     * @test
+     * @brief Metodo che testa lo stato iniziale, addPrenotazione(Prenotazione) e il
+     *        rifiuto delle prenotazioni in conflitto
+     *
+     * ID: TC-GPR-01
+     * Test item: GestorePrenotazioni(String),
+     *            addPrenotazione(Prenotazione),
+     *            getPrenotazioni().
+     * Input: gestore.getPrenotazioni(),
+     *        gestore.addPrenotazione(base),
+     *        gestore.addPrenotazione(stessa aula, altro docente, 10:00-12:00),
+     *        gestore.addPrenotazione(stesso docente, altra aula, 10:00-12:00),
+     *        gestore.addPrenotazione(stessa aula, 11:00-12:00),
+     *        gestore.addPrenotazione(stessa aula, giorno successivo),
+     *        gestore.addPrenotazione(altra aula e altro docente, 9:00-11:00).
+     * Oracolo: true == gestore.getPrenotazioni().isEmpty(),
+     *          true == gestore.addPrenotazione(base),
+     *          false su conflitto di aula,
+     *          false su conflitto di docente,
+     *          true su fascia adiacente, su altra data e su aula e docente liberi,
+     *          4 == gestore.getPrenotazioni().size().
      */
     @Test
-    public void testSetRisolutori() {
-        System.out.println("setRisolutori");
-        RisolutoreAule aule = null;
-        RisolutoreDocenti docenti = null;
-        GestorePrenotazioni instance = null;
-        instance.setRisolutori(aule, docenti);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testAddPrenotazione() {
+        assertTrue(gestore.getPrenotazioni().isEmpty());
+        assertTrue(gestore.addPrenotazione(base));
+        assertEquals(1, gestore.getPrenotazioni().size());
+
+        // conflitto di aula 
+        assertFalse(gestore.addPrenotazione(new Prenotazione(docente2, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0))));
+        
+        // conflitto di docente
+        assertFalse(gestore.addPrenotazione(new Prenotazione(docente1, aula2, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0))));
+
+        // fascia adiacente
+        assertTrue(gestore.addPrenotazione(new Prenotazione(docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, FINE_1, LocalTime.of(12, 0))));
+        // altra data
+        assertTrue(gestore.addPrenotazione(new Prenotazione(docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1.plusDays(1), INIZIO_1, FINE_1)));
+        // aula e docenti liberi
+        assertTrue(gestore.addPrenotazione(new Prenotazione(docente2, aula2, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, INIZIO_1, FINE_1)));
+
+        assertEquals(4, gestore.getPrenotazioni().size());
+        assertTrue(gestore.searchPrenotazione(base));
     }
 
     /**
-     * Test of addPrenotazione method, of class GestorePrenotazioni.
+     * @test
+     * @brief Metodo che testa addPrenotazione(Prenotazione, LocalDate) per le
+     *        prenotazioni ricorrenti
+     *
+     * ID: TC-GPR-02
+     * Test item: addPrenotazione(Prenotazione, LocalDate),
+     *            getPrenotazioni().
+     * Input: gestore.addPrenotazione(base, DATA_1 + 14 giorni),
+     *        altro.addPrenotazione(base, DATA_1),
+     *        conflitto.addPrenotazione(base, DATA_1 + 14 giorni) con conflitto
+     *        sulla seconda occorrenza.
+     * Oracolo: true == gestore.addPrenotazione(base, DATA_1 + 14 giorni),
+     *          3 == gestore.getPrenotazioni().size() (DATA_1, +7, +14),
+     *          true == gestore.searchPrenotazione(occorrenza a +7 e a +14),
+     *          true e 1 occorrenza con dataDiFine == data iniziale,
+     *          false e nessuna occorrenza inserita con conflitto su una occorrenza.
      */
     @Test
-    public void testAddPrenotazione_Prenotazione() {
-        System.out.println("addPrenotazione");
-        Prenotazione prenotazione = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.addPrenotazione(prenotazione);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testAddPrenotazioneRicorrente() {
+        assertTrue(gestore.addPrenotazione(base, DATA_1.plusDays(14)));
+        assertEquals(3, gestore.getPrenotazioni().size());
+        assertTrue(gestore.searchPrenotazione(new Prenotazione(docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1.plusDays(7), INIZIO_1, FINE_1)));
+        assertTrue(gestore.searchPrenotazione(new Prenotazione(docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1.plusDays(14), INIZIO_1, FINE_1)));
+
+        GestorePrenotazioni altro = new GestorePrenotazioni(file.getPath());
+        assertTrue(altro.addPrenotazione(base, DATA_1));
+        assertEquals(1, altro.getPrenotazioni().size());
+
+        GestorePrenotazioni conflitto = new GestorePrenotazioni(file.getPath());
+        assertTrue(conflitto.addPrenotazione(new Prenotazione(docente2, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1.plusDays(7), INIZIO_1, FINE_1)));
+        assertFalse(conflitto.addPrenotazione(base, DATA_1.plusDays(14)));
+        assertEquals(1, conflitto.getPrenotazioni().size());
     }
 
     /**
-     * Test of addPrenotazione method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testAddPrenotazione_Prenotazione_LocalDate() {
-        System.out.println("addPrenotazione");
-        Prenotazione prenotazione = null;
-        LocalDate dataDiFine = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.addPrenotazione(prenotazione, dataDiFine);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of modificaPrenotazione method, of class GestorePrenotazioni.
+     * @test
+     * @brief Metodo che testa modificaPrenotazione(...) con modifica valida e in
+     *        conflitto
+     *
+     * ID: TC-GPR-03
+     * Test item: modificaPrenotazione(Prenotazione, Docente, Aula, TipoAttivita,
+     *                                 String, LocalDate, LocalTime, LocalTime),
+     *            searchPrenotazione(Prenotazione).
+     * Input: gestore.modificaPrenotazione(p2, docente2, aula1, ..., 9:00-11:00),
+     *        gestore.modificaPrenotazione(base, docente1, aula1, ..., 14:00-16:00).
+     * Oracolo: false se la nuova fascia è in conflitto con base,
+     *          true == gestore.searchPrenotazione(p2) dopo la modifica fallita
+     *          (la prenotazione originale viene ripristinata),
+     *          2 == gestore.getPrenotazioni().size(),
+     *          true su modifica valida,
+     *          false == gestore.searchPrenotazione(base),
+     *          true == gestore.searchPrenotazione(nuova prenotazione).
      */
     @Test
     public void testModificaPrenotazione() {
-        System.out.println("modificaPrenotazione");
-        Prenotazione prenotazione = null;
-        Docente nuovoDocente = null;
-        Aula nuovaAula = null;
-        TipoAttivita nuovoTipoAttivita = null;
-        String nuovoNomeAttivita = "";
-        LocalDate nuovaData = null;
-        LocalTime nuovaOraInizio = null;
-        LocalTime nuovaOraFine = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.modificaPrenotazione(prenotazione, nuovoDocente, nuovaAula, nuovoTipoAttivita, nuovoNomeAttivita, nuovaData, nuovaOraInizio, nuovaOraFine);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        Prenotazione p2 = new Prenotazione(docente2, aula2, TIPO_1, NOME_ATTIVITA_1, DATA_1, INIZIO_1, FINE_1);
+        assertTrue(gestore.addPrenotazione(base));
+        assertTrue(gestore.addPrenotazione(p2));
+
+        // conflitto: p2 verrebbe spostata nell'aula di base alla stessa ora
+        assertFalse(gestore.modificaPrenotazione(p2, docente2, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, INIZIO_1, FINE_1));
+        assertTrue(gestore.searchPrenotazione(p2));
+        assertEquals(2, gestore.getPrenotazioni().size());
+
+        // modifica valida
+        assertTrue(gestore.modificaPrenotazione(base, docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, LocalTime.of(14, 0), LocalTime.of(16, 0)));
+        assertFalse(gestore.searchPrenotazione(base));
+        assertTrue(gestore.searchPrenotazione(new Prenotazione(docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, LocalTime.of(14, 0), LocalTime.of(16, 0))));
+        assertEquals(2, gestore.getPrenotazioni().size());
     }
 
     /**
-     * Test of removePrenotazione method, of class GestorePrenotazioni.
+     * @test
+     * @brief Metodo che testa removePrenotazione(Prenotazione) e le rimozioni per
+     *        docente e per aula
+     *
+     * ID: TC-GPR-04
+     * Test item: removePrenotazione(Prenotazione),
+     *            removePrenotazioni(Docente),
+     *            removePrenotazioni(Aula),
+     *            getPrenotazioni().
+     * Input: gestore.removePrenotazione(nonPresente),
+     *        gestore.removePrenotazione(base),
+     *        gestore.removePrenotazioni(docente2),
+     *        gestore.removePrenotazioni(aula2).
+     * Oracolo: false == gestore.removePrenotazione(nonPresente),
+     *          true == gestore.removePrenotazione(base),
+     *          true == gestore.removePrenotazioni(docente2) e nessuna
+     *          prenotazione di docente2 rimasta,
+     *          true == gestore.removePrenotazioni(aula2) e nessuna
+     *          prenotazione in aula2 rimasta,
+     *          1 == gestore.getPrenotazioni().size().
      */
     @Test
-    public void testRemovePrenotazione() {
-        System.out.println("removePrenotazione");
-        Prenotazione prenotazione = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.removePrenotazione(prenotazione);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testRimozioni() {
+        Prenotazione p2 = new Prenotazione(docente2, aula1, TIPO_1, NOME_ATTIVITA_1, DATA_1,
+                LocalTime.of(12, 0), LocalTime.of(13, 0));
+        Prenotazione p3 = new Prenotazione(docente1, aula2, TIPO_1, NOME_ATTIVITA_1, DATA_1,
+                LocalTime.of(14, 0), LocalTime.of(15, 0));
+        Prenotazione p4 = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(1), INIZIO_1, FINE_1);
+        Prenotazione nonPresente = new Prenotazione(docente2, aula2, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1, INIZIO_1, FINE_1);
+        assertTrue(gestore.addPrenotazione(base));
+        assertTrue(gestore.addPrenotazione(p2));
+        assertTrue(gestore.addPrenotazione(p3));
+        assertTrue(gestore.addPrenotazione(p4));
+
+        assertFalse(gestore.removePrenotazione(nonPresente));
+        assertEquals(4, gestore.getPrenotazioni().size());
+
+        assertTrue(gestore.removePrenotazione(base));
+        assertFalse(gestore.searchPrenotazione(base));
+        assertEquals(3, gestore.getPrenotazioni().size());
+
+        assertTrue(gestore.removePrenotazioni(docente2));
+        assertTrue(gestore.getPrenotazioniConDocente(docente2).isEmpty());
+
+        assertTrue(gestore.removePrenotazioni(aula2));
+        assertFalse(gestore.searchPrenotazione(p3));
+
+        assertEquals(1, gestore.getPrenotazioni().size());
+        assertTrue(gestore.searchPrenotazione(p4));
     }
 
     /**
-     * Test of removePrenotazioni method, of class GestorePrenotazioni.
+     * @test
+     * @brief Metodo che testa le ricerche per prenotazione, per fascia oraria e per
+     *        docente, e getAuleOccupate(LocalDate, LocalTime, LocalTime)
+     *
+     * ID: TC-GPR-05
+     * Test item: searchPrenotazione(Prenotazione),
+     *            searchPrenotazione(LocalDate, LocalTime, LocalTime),
+     *            getPrenotazioniConDocente(Docente),
+     *            getAuleOccupate(LocalDate, LocalTime, LocalTime).
+     * Input: gestore.searchPrenotazione(base), gestore.searchPrenotazione(nonPresente),
+     *        gestore.searchPrenotazione(DATA_1, 10:00, 12:00),
+     *        gestore.searchPrenotazione(DATA_1, 11:00, 12:00),
+     *        gestore.searchPrenotazione(DATA_1 + 1, 10:00, 12:00),
+     *        gestore.getPrenotazioniConDocente(docente1 / docente2),
+     *        gestore.getAuleOccupate(DATA_1, 10:00, 12:00),
+     *        gestore.getAuleOccupate(DATA_1, 11:00, 12:00),
+     *        gestore.getAuleOccupate(DATA_1 + 1, 10:00, 12:00).
+     * Oracolo: true su prenotazione presente, false su non presente,
+     *          [base] per la fascia sovrapposta, vuota per fascia adiacente e
+     *          per altra data,
+     *          1 prenotazione per docente1, 0 per docente2,
+     *          [aula1] == getAuleOccupate sulla fascia sovrapposta,
+     *          lista vuota per fascia adiacente e per altra data.
      */
     @Test
-    public void testRemovePrenotazioni_Docente() {
-        System.out.println("removePrenotazioni");
-        Docente docente = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.removePrenotazioni(docente);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testRicerche() {
+        assertTrue(gestore.addPrenotazione(base));
+
+        assertTrue(gestore.searchPrenotazione(base));
+        assertFalse(gestore.searchPrenotazione(new Prenotazione(docente2, aula2, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, INIZIO_1, FINE_1)));
+
+        List<Prenotazione> sovrapposte = gestore.searchPrenotazione(
+                DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0));
+        assertEquals(1, sovrapposte.size());
+        assertTrue(sovrapposte.contains(base));
+        assertTrue(gestore.searchPrenotazione(DATA_1, FINE_1, LocalTime.of(12, 0)).isEmpty());
+        assertTrue(gestore.searchPrenotazione(
+                DATA_1.plusDays(1), LocalTime.of(10, 0), LocalTime.of(12, 0)).isEmpty());
+
+        assertEquals(1, gestore.getPrenotazioniConDocente(docente1).size());
+        assertTrue(gestore.getPrenotazioniConDocente(docente2).isEmpty());
+
+        assertEquals(Arrays.asList(aula1),
+                gestore.getAuleOccupate(DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0)));
+        assertTrue(gestore.getAuleOccupate(DATA_1, FINE_1, LocalTime.of(12, 0)).isEmpty());
+        assertTrue(gestore.getAuleOccupate(
+                DATA_1.plusDays(1), LocalTime.of(10, 0), LocalTime.of(12, 0)).isEmpty());
     }
 
     /**
-     * Test of removePrenotazioni method, of class GestorePrenotazioni.
+     * @test
+     * @brief Metodo che testa isRicorrente, inizioRicorrenza e fineRicorrenza,
+     *        incluse le prenotazioni singole e le ricorrenze con una sola occorrenza.
+     *
+     * ID: TC-GPR-06
+     * Test item: isRicorrente(Prenotazione),
+     *            inizioRicorrenza(Prenotazione),
+     *            fineRicorrenza(Prenotazione),
+     *            getPrenotazioni().
+     * Input: gestore.addPrenotazione(base, DATA_1 + 14 giorni),
+     *        gestore.addPrenotazione(singola),
+     *        gestore.isRicorrente(base),
+     *        gestore.isRicorrente(centrale),
+     *        gestore.isRicorrente(ultima),
+     *        gestore.isRicorrente(singola),
+     *        gestore.inizioRicorrenza(base),
+     *        gestore.inizioRicorrenza(centrale),
+     *        gestore.inizioRicorrenza(ultima),
+     *        gestore.inizioRicorrenza(singola),
+     *        gestore.fineRicorrenza(base),
+     *        gestore.fineRicorrenza(centrale),
+     *        gestore.fineRicorrenza(ultima),
+     *        gestore.fineRicorrenza(singola),
+     *        singolaRicorrenza.addPrenotazione(base, DATA_1).
+     * Oracolo: 4 == gestore.getPrenotazioni().size(),
+     *          true == isRicorrente per prima, centrale e ultima occorrenza,
+     *          false == isRicorrente(singola),
+     *          DATA_1 == inizioRicorrenza(base),
+     *          DATA_1 == inizioRicorrenza(centrale),
+     *          DATA_1 == inizioRicorrenza(ultima),
+     *          data della singola == inizioRicorrenza(singola),
+     *          DATA_1 + 14 == fineRicorrenza(base),
+     *          DATA_1 + 14 == fineRicorrenza(centrale),
+     *          DATA_1 + 14 == fineRicorrenza(ultima),
+     *          data della singola == fineRicorrenza(singola),
+     *          1 == singolaRicorrenza.getPrenotazioni().size() e
+     *          DATA_1 == inizioRicorrenza(base) == fineRicorrenza(base) con dataDiFine == DATA_1.
      */
     @Test
-    public void testRemovePrenotazioni_Aula() {
-        System.out.println("removePrenotazioni");
-        Aula aula = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.removePrenotazioni(aula);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    public void testRicorrenza() {
+        LocalDate dataSingola = DATA_1.plusDays(3);
+        Prenotazione centrale = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(7), INIZIO_1, FINE_1);
+        Prenotazione ultima = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(14), INIZIO_1, FINE_1);
+        Prenotazione singola = new Prenotazione(docente2, aula2, TipoAttivita.SEMINARIO,
+                "Seminario", dataSingola, INIZIO_1, FINE_1);
+
+        assertTrue(gestore.addPrenotazione(base, DATA_1.plusDays(14)));
+        assertTrue(gestore.addPrenotazione(singola));
+        assertEquals(4, gestore.getPrenotazioni().size());
+
+        assertTrue(gestore.isRicorrente(base));
+        assertTrue(gestore.isRicorrente(centrale));
+        assertTrue(gestore.isRicorrente(ultima));
+        assertFalse(gestore.isRicorrente(singola));
+
+        assertEquals(DATA_1, gestore.inizioRicorrenza(base));
+        assertEquals(DATA_1, gestore.inizioRicorrenza(centrale));
+        assertEquals(DATA_1, gestore.inizioRicorrenza(ultima));
+        assertEquals(dataSingola, gestore.inizioRicorrenza(singola));
+
+        assertEquals(DATA_1.plusDays(14), gestore.fineRicorrenza(base));
+        assertEquals(DATA_1.plusDays(14), gestore.fineRicorrenza(centrale));
+        assertEquals(DATA_1.plusDays(14), gestore.fineRicorrenza(ultima));
+        assertEquals(dataSingola, gestore.fineRicorrenza(singola));
+
+        // Ricorrenza con una sola occorrenza (dataDiFine == data iniziale)
+        GestorePrenotazioni singolaRicorrenza = new GestorePrenotazioni(file.getPath());
+        singolaRicorrenza.setRisolutori(
+                codice -> codice.equals("1") ? aula1 : codice.equals("2") ? aula2 : null,
+                email -> email.equals(docente1.getEmail()) ? docente1
+                        : email.equals(docente2.getEmail()) ? docente2 : null);
+        assertTrue(singolaRicorrenza.addPrenotazione(base, DATA_1));
+        assertEquals(1, singolaRicorrenza.getPrenotazioni().size());
+        assertEquals(DATA_1, singolaRicorrenza.inizioRicorrenza(base));
+        assertEquals(DATA_1, singolaRicorrenza.fineRicorrenza(base));
     }
 
     /**
-     * Test of searchPrenotazione method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testSearchPrenotazione_Prenotazione() {
-        System.out.println("searchPrenotazione");
-        Prenotazione prenotazione = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.searchPrenotazione(prenotazione);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of searchPrenotazione method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testSearchPrenotazione_3args() {
-        System.out.println("searchPrenotazione");
-        LocalDate data = null;
-        LocalTime oraInizio = null;
-        LocalTime oraFine = null;
-        GestorePrenotazioni instance = null;
-        List<Prenotazione> expResult = null;
-        List<Prenotazione> result = instance.searchPrenotazione(data, oraInizio, oraFine);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getPrenotazioni method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testGetPrenotazioni() {
-        System.out.println("getPrenotazioni");
-        GestorePrenotazioni instance = null;
-        List<Prenotazione> expResult = null;
-        List<Prenotazione> result = instance.getPrenotazioni();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getAuleOccupate method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testGetAuleOccupate() {
-        System.out.println("getAuleOccupate");
-        LocalDate data = null;
-        LocalTime oraInizio = null;
-        LocalTime oraFine = null;
-        GestorePrenotazioni instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.getAuleOccupate(data, oraInizio, oraFine);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of getPrenotazioniConDocente method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testGetPrenotazioniConDocente() {
-        System.out.println("getPrenotazioniConDocente");
-        Docente docente = null;
-        GestorePrenotazioni instance = null;
-        List<Prenotazione> expResult = null;
-        List<Prenotazione> result = instance.getPrenotazioniConDocente(docente);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of isRicorrente method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testIsRicorrente() {
-        System.out.println("isRicorrente");
-        Prenotazione p = null;
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.isRicorrente(p);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of inizioRicorrenza method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testInizioRicorrenza() {
-        System.out.println("inizioRicorrenza");
-        Prenotazione p = null;
-        GestorePrenotazioni instance = null;
-        LocalDate expResult = null;
-        LocalDate result = instance.inizioRicorrenza(p);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of fineRicorrenza method, of class GestorePrenotazioni.
-     */
-    @Test
-    public void testFineRicorrenza() {
-        System.out.println("fineRicorrenza");
-        Prenotazione p = null;
-        GestorePrenotazioni instance = null;
-        LocalDate expResult = null;
-        LocalDate result = instance.fineRicorrenza(p);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
-     * Test of fromRow method, of class GestorePrenotazioni.
+     * @test
+     * @brief Metodo che testa fromRow(String) su righe valide, con aula o docente
+     *        sconosciuti, in conflitto e non valide
+     *
+     * ID: TC-GPR-07
+     * Test item: fromRow(String),
+     *            getPrenotazioni().
+     * Input: gestore.fromRow(null),
+     *        gestore.fromRow("riga;incompleta"),
+     *        gestore.fromRow(riga con aula sconosciuta),
+     *        gestore.fromRow(riga con docente sconosciuto),
+     *        gestore.fromRow(base.toRow()),
+     *        gestore.fromRow(base.toRow()) (stessa riga, in conflitto).
+     * Oracolo: false su riga nulla, incompleta, con aula sconosciuta e con
+     *          docente sconosciuto,
+     *          true == gestore.fromRow(base.toRow()),
+     *          false sulla stessa riga inserita due volte,
+     *          1 == gestore.getPrenotazioni().size(),
+     *          true == gestore.searchPrenotazione(base),
+     *          false == file.exists() (fromRow non salva).
      */
     @Test
     public void testFromRow() {
-        System.out.println("fromRow");
-        String row = "";
-        GestorePrenotazioni instance = null;
-        boolean expResult = false;
-        boolean result = instance.fromRow(row);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        String riga = base.toRow();
+
+        assertFalse(gestore.fromRow(null));
+        assertFalse(gestore.fromRow("riga;incompleta"));
+        assertFalse(gestore.fromRow(riga.replace(";1;", ";99;")));
+        assertFalse(gestore.fromRow(riga.replace(docente1.getEmail(), "sconosciuto@unisa.it")));
+        assertTrue(gestore.getPrenotazioni().isEmpty());
+
+        assertTrue(gestore.fromRow(riga));
+        assertFalse(gestore.fromRow(riga));
+
+        assertEquals(1, gestore.getPrenotazioni().size());
+        assertTrue(gestore.searchPrenotazione(base));
+        assertFalse(file.exists());
     }
-    
+
+    /**
+     * @test
+     * @brief Metodo che testa il salvataggio su file tramite add, modifica e
+     *        rimozione, anche su percorso non valido
+     *
+     * ID: TC-GPR-08
+     * Test item: addPrenotazione(Prenotazione),
+     *            modificaPrenotazione(...),
+     *            removePrenotazione(Prenotazione),
+     *            salva().
+     * Input: gestore.addPrenotazione(base),
+     *        gestore.modificaPrenotazione(base, ..., 14:00-16:00),
+     *        gestore.removePrenotazione(modificata),
+     *        gestoreNonScrivibile.addPrenotazione(base).
+     * Oracolo: 2 == righeDopoAdd.size(),
+     *          base.getIntestazione() == righeDopoAdd.get(0),
+     *          base.toRow() == righeDopoAdd.get(1),
+     *          modificata.toRow() == righeDopoModifica.get(1),
+     *          0 == righe dopo la rimozione,
+     *          false == gestoreNonScrivibile.addPrenotazione(base).
+     */
+    @Test
+    public void testSalvataggio() throws IOException {
+        assertTrue(gestore.addPrenotazione(base));
+        List<String> righe = Files.readAllLines(file.toPath());
+        assertEquals(2, righe.size());
+        assertEquals(base.getIntestazione(), righe.get(0));
+        assertEquals(base.toRow(), righe.get(1));
+
+        Prenotazione modificata = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1, LocalTime.of(14, 0), LocalTime.of(16, 0));
+        assertTrue(gestore.modificaPrenotazione(base, docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, LocalTime.of(14, 0), LocalTime.of(16, 0)));
+        righe = Files.readAllLines(file.toPath());
+        assertEquals(2, righe.size());
+        assertEquals(modificata.toRow(), righe.get(1));
+
+        assertTrue(gestore.removePrenotazione(modificata));
+        assertEquals(0, Files.readAllLines(file.toPath()).size());
+
+        File percorso = new File(new File(cartella, "cartella_inesistente"), "prenotazioni.csv");
+        assertFalse(new GestorePrenotazioni(percorso.getPath()).addPrenotazione(base));
+    }
 }

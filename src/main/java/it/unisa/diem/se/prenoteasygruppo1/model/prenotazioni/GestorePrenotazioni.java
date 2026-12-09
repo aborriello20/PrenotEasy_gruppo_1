@@ -308,6 +308,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
         if (!flag) return false;
         return this.salva();
     }
+ 
 
     /**   
      * @copydoc IntGestorePrenotazioni::removePrenotazioni
