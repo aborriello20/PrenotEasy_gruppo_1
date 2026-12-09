@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="644.0" prefWidth="965.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
 
    <top>
       <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #273043;">
@@ -125,7 +125,7 @@
                         </VBox>
                         <VBox prefWidth="100.0" spacing="5.0" style="-fx-border-color: gray; -fx-padding: 10;" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label text="De Martino Renato Lorenzo"><font><Font name="System Bold" size="14.0" /></font></Label>
+                              <Label prefHeight="20.0" prefWidth="192.0" text="De Martino Renato Lorenzo"><font><Font name="System Bold" size="14.0" /></font></Label>
                               <Label text="Matricola: 0612710984" />
                            </children>
                         </VBox>
