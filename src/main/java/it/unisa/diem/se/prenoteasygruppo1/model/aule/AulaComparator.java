@@ -2,7 +2,7 @@
  * @file AulaComparator.java
  * @brief La classe fornisce i criteri per il confronto tra due istanze di Aula,
  * utilizzati l'ordinamento delle aule.
- *
+ * 
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
