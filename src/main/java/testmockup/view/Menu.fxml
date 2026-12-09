@@ -25,9 +25,9 @@
                               <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
                            </image>
                         </ImageView>
-                        <Label text="Home">
+                        <Label text="Home" textFill="#273043">
                            <font>
-                              <Font size="30.0" />
+                              <Font name="System Bold" size="32.0" />
                            </font>
                         </Label>
                      </children>
@@ -35,9 +35,9 @@
                   <Pane HBox.hgrow="ALWAYS" />
                   <HBox alignment="CENTER_RIGHT">
                      <children>
-                        <Button fx:id="creditiButton" alignment="CENTER" mnemonicParsing="false" onAction="#apriCrediti" prefHeight="35.0" prefWidth="170.0" text="Crediti">
+                        <Button fx:id="creditiButton" alignment="CENTER" mnemonicParsing="false" onAction="#apriCrediti" prefHeight="35.0" prefWidth="170.0" style="-fx-background-color: #273043;" text="Crediti" textFill="WHITE">
                            <font>
-                              <Font size="20.0" />
+                              <Font name="System Bold" size="23.0" />
                            </font>
                            <graphic>
                               <ImageView fitHeight="35.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true">
@@ -61,7 +61,7 @@
                <children>
                   <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: #273043;">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
@@ -71,9 +71,9 @@
                                     <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
                                  </image>
                               </ImageView>
-                              <Label text="Prenotazioni">
+                              <Label text="Prenotazioni" textFill="WHITE">
                                  <font>
-                                    <Font size="30.0" />
+                                    <Font name="System Bold" size="30.0" />
                                  </font>
                               </Label>
                            </children>
@@ -89,14 +89,17 @@
                                  </image>
                               </ImageView>
                               <Label text="Gestisci, visualizza e aggiungi nuove lezioni, esami, riunioni" textAlignment="CENTER" wrapText="true" />
-                              <Button fx:id="prenotazioniButton" mnemonicParsing="false" onAction="#apriPrenotazioni" text="Vai a prenotazioni &gt;" />
+                              <Button fx:id="prenotazioniButton" mnemonicParsing="false" onAction="#apriPrenotazioni" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: #273043;" text="Vai a prenotazioni &gt;" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font></Button>
                            </children>
                         </VBox>
                      </children>
                   </VBox>
                   <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: #273043;">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
@@ -106,7 +109,7 @@
                                     <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
                                  </image>
                               </ImageView>
-                              <Label text="Docenti">
+                              <Label text="Docenti" textFill="WHITE">
                                  <font>
                                     <Font size="30.0" />
                                  </font>
@@ -124,14 +127,17 @@
                                  </image>
                               </ImageView>
                               <Label text="Gestisci, visualizza e aggiungi nuovi docenti. " textAlignment="CENTER" wrapText="true" />
-                              <Button fx:id="docentiButton" mnemonicParsing="false" onAction="#apriDocenti" text="Vai a docenti &gt;" />
+                              <Button fx:id="docentiButton" mnemonicParsing="false" onAction="#apriDocenti" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: #273043;" text="Vai a docenti &gt;" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font></Button>
                            </children>
                         </VBox>
                      </children>
                   </VBox>
                   <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0">
+                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" style="-fx-background-color: #273043;">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
@@ -141,9 +147,9 @@
                                     <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
                                  </image>
                               </ImageView>
-                              <Label text="Aule">
+                              <Label text="Aule" textFill="WHITE">
                                  <font>
-                                    <Font size="30.0" />
+                                    <Font name="System Bold" size="30.0" />
                                  </font>
                               </Label>
                            </children>
@@ -159,7 +165,10 @@
                                  </image>
                               </ImageView>
                               <Label text="Gestisci, visualizza e aggiungi nuove aule, laboratori e spazi" textAlignment="CENTER" wrapText="true" />
-                              <Button fx:id="auleButton" mnemonicParsing="false" onAction="#apriAule" text="Vai a aule &gt;" />
+                              <Button fx:id="auleButton" mnemonicParsing="false" onAction="#apriAule" prefHeight="60.0" prefWidth="150.0" style="-fx-background-color: #273043;" text="Vai a aule &gt;" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="13.0" />
+                                 </font></Button>
                            </children>
                         </VBox>
                      </children>
