@@ -70,7 +70,10 @@ public class GestorePrenotazioniTest {
         file = new File(cartella, "prenotazioni.csv");
         gestore = new GestorePrenotazioni(file.getPath());
         gestore.setRisolutori(
+                //se codice è 1 restituisce aula1, altrimenti aula2
                 codice -> codice.equals("1") ? aula1 : codice.equals("2") ? aula2 : null,
+                //se email coincide con quella di docente1 resituisce docente 1
+                //se email coincide con quella di docente2 restituisce docente 2
                 email -> email.equals(docente1.getEmail()) ? docente1
                         : email.equals(docente2.getEmail()) ? docente2 : null);
     }
@@ -102,19 +105,23 @@ public class GestorePrenotazioniTest {
     public void testAddPrenotazione() {
         assertTrue(gestore.getPrenotazioni().isEmpty());
         assertTrue(gestore.addPrenotazione(base));
-
-        // conflitto di aula e conflitto di docente
-        assertFalse(gestore.addPrenotazione(new Prenotazione(docente2, aula1, TIPO_1,
-                NOME_ATTIVITA_1, DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0))));
-        assertFalse(gestore.addPrenotazione(new Prenotazione(docente1, aula2, TIPO_1,
-                NOME_ATTIVITA_1, DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0))));
         assertEquals(1, gestore.getPrenotazioni().size());
 
-        // fascia adiacente, altra data, aula e docente liberi
+        // conflitto di aula 
+        assertFalse(gestore.addPrenotazione(new Prenotazione(docente2, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0))));
+        
+        // conflitto di docente
+        assertFalse(gestore.addPrenotazione(new Prenotazione(docente1, aula2, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0))));
+
+        // fascia adiacente
         assertTrue(gestore.addPrenotazione(new Prenotazione(docente1, aula1, TIPO_1,
                 NOME_ATTIVITA_1, DATA_1, FINE_1, LocalTime.of(12, 0))));
+        // altra data
         assertTrue(gestore.addPrenotazione(new Prenotazione(docente1, aula1, TIPO_1,
                 NOME_ATTIVITA_1, DATA_1.plusDays(1), INIZIO_1, FINE_1)));
+        // aula e docenti liberi
         assertTrue(gestore.addPrenotazione(new Prenotazione(docente2, aula2, TIPO_1,
                 NOME_ATTIVITA_1, DATA_1, INIZIO_1, FINE_1)));
 
