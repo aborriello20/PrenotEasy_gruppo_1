@@ -154,14 +154,14 @@ public class ConfermaEliminazioneController implements Initializable {
     private void eliminaButtonPressed(ActionEvent event) {
         
         if(docente!=null){
-            docentiController.rimuoviDocente(docente);
+            docentiController.rimuovi(docente);
         }
         if(aula != null){
-            auleController.rimuoviAula(aula);
+            auleController.rimuovi(aula);
         }
         
         if(prenotazione != null){
-            prenotazioniController.rimuoviPrenotazione(prenotazione);
+            prenotazioniController.rimuovi(prenotazione);
             
         }
         chiudiFinestra(event);

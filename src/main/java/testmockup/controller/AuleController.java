@@ -36,7 +36,7 @@ import javafx.scene.layout.VBox;
  *
  * @author Renyl
  */
-public class AuleController implements Initializable {
+public class AuleController implements Initializable, IntControllerPrincipale {
     private boolean modalitaModifica;
     private ToolBarController toolBarController;
     private GestoreApplicazione gestoreApplicazione;   
@@ -93,60 +93,9 @@ public class AuleController implements Initializable {
     private HBox campoPianoEdificio;
 
 
+    
 
-    /**
-     * @brief Imposta il riferimento al controller della barra di navigazione.
-     * 
-     * Il metodo associa al controller delle aule un aggetto di @c ToolBarController,
-     *  consentendo alla schermata delle aule di utilizzare i metodi della classe @c ToolBarController
-     * 
-     * 
-     * @param[in] toolBarController Istanza del controller della barra di navigazione da associare
-     * 
-     * @post Il riferimento @p toolBarController viene assegnato all'attributo toolBarController della classe
-     * 
-     * @see ToolBarController
-     */
-    public void setToolBarController(ToolBarController toolBarController){
-        this.toolBarController=toolBarController;
-    }
-    
-    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
-        this.gestoreApplicazione=gestoreApplicazione;
-        aggiornaAlbero();
-        aggiornaAuleCard();
-    }
-    
-    
-    /**
-     * @brief Visualizza la schermata delle prenotazioni
-     * 
-     * In seguito alla pressione del pulsante prenotazioni, il metodo richiama
-     *  il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
-     * L'operazione viene eseguita solo se il riferimento al controller della
-     *  toolbar è stato impostato e non è @c null.
-     * 
-     * @param[in] event Evento generato dall'attivazione del pulsante prenotazioni
-     * 
-     * @post Se @p toolBarController non è @c null, viene invocato il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
-     * 
-     * @post Se @p toolBarController è @c null, non viene eseguita nessuna operazione.
-     * 
-     * @see ToolBarController:apriPrenotazioni(ActionEvent)
-     * @see setToolBarController(ToolBarController)
-     */
-    public void apriPrenotazioni(ActionEvent event){
-     if(toolBarController !=null){
-         toolBarController.apriPrenotazioni(event);
-     }   
-    }
-    
-    public void apriPrenotazioniAula(Aula aula){
-        if(toolBarController!=null){
-            toolBarController.apriPrenotazioniAula(aula);
-        }
-    }
-    
+    /*INIZIALIZAZIONE E SET*/
     
     /**
      * @brief Inizializza il controller della gestione delle aule
@@ -196,8 +145,109 @@ public class AuleController implements Initializable {
         
         modalitaModifica=false;
         
-    }    
+    }   
+    
+    
+    @Override
+    public void setToolBarController(ToolBarController toolBarController){
+        this.toolBarController=toolBarController;
+    }
+    
+    @Override
+    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
+        this.gestoreApplicazione=gestoreApplicazione;
+        aggiornaAlbero();
+        aggiornaCards();
+    }
+    
+    
+    private void aggiornaAlbero() {
 
+        treeEdifici.setRoot(null);
+        
+        TreeItem<NodoAlberoAule> root = new TreeItem<>();
+
+        List<Edificio> edifici = gestoreApplicazione.getGestoreAule().getEdifici();
+
+        for(Edificio e : edifici) {
+            TreeItem<NodoAlberoAule> edificio = new TreeItem<>(e);
+        
+            for(Piano p : e.getPiani()) {
+                TreeItem<NodoAlberoAule> piano = new TreeItem<>(p);
+                edificio.getChildren().add(piano);
+            }
+
+            root.getChildren().add(edificio);
+        }
+
+        treeEdifici.setRoot(root);
+        treeEdifici.setShowRoot(false);
+    
+        root.getChildren().forEach(edificio -> edificio.setExpanded(true));
+    }
+
+    
+    @Override
+    public void aggiornaCards(){
+        tileAule.getChildren().clear();
+
+        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
+           aggiungiCard(a); 
+        }
+        aggiornaAlbero();
+    }
+    @Override
+    public void aggiungiCard(Object obj){
+        if(!(obj instanceof Aula)) return;
+        Aula a = (Aula) obj;
+        
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/AuleCard.fxml"));
+            Parent card = loader.load();
+                
+            AuleCardController controller = loader.getController();
+            controller.setController(this);
+            controller.setCardAula(a);
+              
+            tileAule.getChildren().add(card);
+        }catch(IOException ex){
+            ex.printStackTrace();
+        }
+    }
+ 
+
+    
+    /*NAVIGAZIONE*/
+        
+    /**
+     * @brief Visualizza la schermata delle prenotazioni
+     * 
+     * In seguito alla pressione del pulsante prenotazioni, il metodo richiama
+     *  il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
+     * L'operazione viene eseguita solo se il riferimento al controller della
+     *  toolbar è stato impostato e non è @c null.
+     * 
+     * @param[in] event Evento generato dall'attivazione del pulsante prenotazioni
+     * 
+     * @post Se @p toolBarController non è @c null, viene invocato il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
+     * 
+     * @post Se @p toolBarController è @c null, non viene eseguita nessuna operazione.
+     * 
+     * @see ToolBarController:apriPrenotazioni(ActionEvent)
+     * @see setToolBarController(ToolBarController)
+     */
+    public void apriPrenotazioni(ActionEvent event){
+     if(toolBarController !=null){
+         toolBarController.apriPrenotazioni(event);
+     }   
+    }
+    
+    public void apriPrenotazioniAula(Aula aula){
+        if(toolBarController!=null){
+            toolBarController.apriPrenotazioniAula(aula);
+        }
+    }
+    
     /**
      * @brief Gestisce la pressionne del pulsante Aggiungi
      * 
@@ -213,27 +263,12 @@ public class AuleController implements Initializable {
      */
     @FXML
     private void aggiungiButtonPressed(ActionEvent event) {
-        mostraAggiuntaAule();
+        mostraAggiunta();
     }
 
-    /**
-     * @brief Mostra il pannello per l'aggiunta di una nuova aula.
-     * 
-     * Il metodo imposta @c modalitaModifica a @c false.
-     * Rende visibili il pannello laterale e il separatore verticale.
-     * Aggionra il titolo del pannello laterale e il testo del pulsante di conferma.
-     * Rende visibile il box per l'input del codice univoco.
-     * 
-     * @post @c Modalità modifica viene impostato a @c false
-     * @post Il pannello laterale e il separatore verticale vengono rei visibili.
-     * @post Il titolo del pannello laterale e il testo del pulsante di conferma vengono
-     *  impostati rispettivamente a @c "Aggiungi Aula" e @c "Aggiungi"
-     * @post Il campo relativo al codice univoco viene reso visibile
-     * 
-     * @see mostraModificaAule
-     * @see confermaButtonPressed(ActionEvent)
-     */
-    private void mostraAggiuntaAule() {
+
+    @Override
+    public void mostraAggiunta() {
         aula=null;
         
         textInputCodice.clear();
@@ -252,27 +287,12 @@ public class AuleController implements Initializable {
         codiceUnivocoBox.setVisible(true);
         errorLabel.setVisible(false);
     }
-    
-    
-    /**
-     * @brief Apre il pannello laterale per la modifica delle aule.
-     * 
-     * Il metodo imposta @c modalitaModifica a @c true.
-     * Rende visibili il pannello laterale e il separatore verticale.
-     * Aggiorna il titolo del pannello e il testo sul pulsante di conferma di modifica.
-     * Nasconte il campo per l'input del codice univoco.
-     * 
-     * @post @c modalitaModifica viene impostato a @c true
-     * @post Il pannello laterale e il separatore verticale vengono resi visibili.
-     * @post Il titolo del pannello viene impostato a @c "Modifica Aula"
-     * @post Il testo del pulsante viene impostato a @c "Salva"
-     * @post Il campo di input del codice univoco viene rese invisibile.
-     * 
-     * 
-     * @see mostraAggiuntaAule()
-     * @see confermaButtonPressed(ActionEvent)
-     */
-    public void mostraModificaAule(Aula daModificare) {
+
+    @Override
+    public void mostraModifica(Object obj) {
+        if(!(obj instanceof Aula)) return;
+        Aula daModificare = (Aula) obj;
+        
         this.aula=daModificare;
         modalitaModifica=true;
         
@@ -344,7 +364,7 @@ public class AuleController implements Initializable {
                 gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
             }
             
-            aggiornaAuleCard();
+            aggiornaCards();
             pannelloLaterale.setVisible(false);
             separatoreLaterale.setVisible(false);
     }
@@ -373,66 +393,16 @@ public class AuleController implements Initializable {
         pannelloLaterale.setVisible(false);
     }
     
-    
-    public void rimuoviAula(Aula aula){
+    @Override
+    public void rimuovi(Object obj){
+        if(!(obj instanceof Aula)) return;
+        Aula aula = (Aula) obj;
+        
         gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
-        aggiornaAuleCard();    
-    }
+        aggiornaCards();    
+    }    
     
-    
-    /*METODI PER POPOLARE*/
-    
-    private void aggiornaAlbero() {
-
-        treeEdifici.setRoot(null);
-        
-        TreeItem<NodoAlberoAule> root = new TreeItem<>();
-
-        List<Edificio> edifici = gestoreApplicazione.getGestoreAule().getEdifici();
-
-        for(Edificio e : edifici) {
-            TreeItem<NodoAlberoAule> edificio = new TreeItem<>(e);
-        
-            for(Piano p : e.getPiani()) {
-                TreeItem<NodoAlberoAule> piano = new TreeItem<>(p);
-                edificio.getChildren().add(piano);
-            }
-
-            root.getChildren().add(edificio);
-        }
-
-        treeEdifici.setRoot(root);
-        treeEdifici.setShowRoot(false);
-    
-        root.getChildren().forEach(edificio -> edificio.setExpanded(true));
-    }
-
-    
-    public void aggiornaAuleCard(){
-        tileAule.getChildren().clear();
-
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-           aggiungiAulaCard(a); 
-        }
-        aggiornaAlbero();
-    }
-    
-    private void aggiungiAulaCard(Aula a){
-        try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/AuleCard.fxml"));
-            Parent card = loader.load();
-                
-            AuleCardController controller = loader.getController();
-            controller.setController(this);
-            controller.setCardAula(a);
-              
-            tileAule.getChildren().add(card);
-        }catch(IOException ex){
-            ex.printStackTrace();
-        }
-    }
- 
-    /*FUNZIONALITA DI RICERCA*/
+    /*RICERCA*/
     
     @FXML
     private void cercaAula(ActionEvent event) {
@@ -458,55 +428,49 @@ public class AuleController implements Initializable {
     
     private void ricercaGenerica(String input){
         tileAule.getChildren().clear();
-        
         for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
             if(a.getNome().equalsIgnoreCase(input)||a.getCodice().equalsIgnoreCase(input)||a.getCapienza() == Integer.parseInt(input)){
-                aggiungiAulaCard(a);
+                aggiungiCard(a);
             }
         }
     }
     
     private void ricercaPerNome(String nome){
         tileAule.getChildren().clear();
-        
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConNome(nome)){
-            aggiungiAulaCard(a);
+            aggiungiCard(a);
         }
     }
     
     private void ricercaPerCodice(String codice){
         tileAule.getChildren().clear();
-                aggiungiAulaCard(gestoreApplicazione.getGestoreAule().getAuleConCodice(codice));
+                aggiungiCard(gestoreApplicazione.getGestoreAule().getAulaConCodice(codice));
     }
     
     private void ricercaPerCapienza(String capienza){
         tileAule.getChildren().clear();
-        
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConCapienzaMinima(Integer.parseInt(capienza))){
-                aggiungiAulaCard(a);   
+                aggiungiCard(a);   
         }
     }
     
     private void ricercaPerEdificio(String edificio){
         tileAule.getChildren().clear();
-        
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleIn(edificio)){
-                aggiungiAulaCard(a);
+                aggiungiCard(a);
         }
     }
     
     private void ricercaPerPiano(String edificio, int piano){
-        tileAule.getChildren().clear();
-        
+        tileAule.getChildren().clear(); 
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleIn(edificio, piano)){
-            aggiungiAulaCard(a);
+            aggiungiCard(a);
         }
     }
 
     @FXML
     private void gestisciSelezioneAlbero(MouseEvent event) {
-        TreeItem<NodoAlberoAule> selezionato = treeEdifici.getSelectionModel().getSelectedItem();
-        
+        TreeItem<NodoAlberoAule> selezionato = treeEdifici.getSelectionModel().getSelectedItem();  
         if(selezionato==null) return;
         
         if(selezionato==ultimoSelezionato){
@@ -517,7 +481,7 @@ public class AuleController implements Initializable {
             pianoTitoloLabel.setVisible(false);
             
             tileAule.getChildren().clear();
-            aggiornaAuleCard();
+            aggiornaCards();
             return;
         }
         ultimoSelezionato=selezionato;

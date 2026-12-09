@@ -136,7 +136,7 @@ public class AuleCardController implements Initializable {
      */
     @FXML
     private void modificaButtonPressed(ActionEvent event) {
-        auleController.mostraModificaAule(aula);
+        auleController.mostraModifica(aula);
     }
     
 

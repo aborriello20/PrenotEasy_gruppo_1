@@ -27,7 +27,7 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 
 
-public class PrenotazioniController implements Initializable {
+public class PrenotazioniController implements Initializable, IntControllerPrincipale {
 
     private boolean modalitaModifica;
     private GestoreApplicazione gestoreApplicazione;
@@ -99,16 +99,7 @@ public class PrenotazioniController implements Initializable {
     @FXML
     private HBox dateInputDataFine;
     
-    
-    
-    public void setToolBarController(ToolBarController toolBarController){
-        this.toolBarController=toolBarController;
-    }
-    
-    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
-        this.gestoreApplicazione=gestoreApplicazione;
-        aggiornaPrenotazioniCard();
-    }
+    /*INIZIALIZZAZIONE E SET*/
 
    /**DA MODIFICARE: AGGIUNTO METODO INITSPINNERS PER INIZIALIZZARE GLI SPINNER PER SELEZIONE ORARIO
     * @brief Inizializza il controller della gestione delle prenotazioni.
@@ -139,7 +130,6 @@ public class PrenotazioniController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
-        
         ricercaPerDataBox.managedProperty().bind(ricercaPerDataBox.visibleProperty());
         ricercaPerDataBox.setVisible(false);
         
@@ -157,6 +147,84 @@ public class PrenotazioniController implements Initializable {
         initSpinners();
     }    
 
+        
+    @Override
+    public void setToolBarController(ToolBarController toolBarController){
+        this.toolBarController=toolBarController;
+    }
+    
+    @Override
+    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
+        this.gestoreApplicazione=gestoreApplicazione;
+        aggiornaCards();
+    }
+    
+        
+    private void initSpinners(){
+        //INPUT
+        SpinnerValueFactory<Integer> valueFactoryOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
+        inputOraInizio.setValueFactory(valueFactoryOraInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
+        inputOraFine.setValueFactory(valueFactoryOraFine);
+        
+        SpinnerValueFactory<Integer> valueFactoryMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        inputMinutoInizio.setValueFactory(valueFactoryMinutiInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        inputMinutoFine.setValueFactory(valueFactoryMinutiFine);
+        
+        //RICERCA
+        SpinnerValueFactory<Integer> valueFactoryRicercaOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
+        inputRicercaOraInizio.setValueFactory(valueFactoryRicercaOraInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryRicercaOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
+        inputRicercaOraFine.setValueFactory(valueFactoryRicercaOraFine);
+        
+        SpinnerValueFactory<Integer> valueFactoryRicercaMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        inputRicercaMinutoInizio.setValueFactory(valueFactoryRicercaMinutiInizio);
+        
+        SpinnerValueFactory<Integer> valueFactoryRicercaMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
+        inputRicercaMinutoFine.setValueFactory(valueFactoryRicercaMinutiFine);
+        
+        
+        
+    }
+    
+    @Override
+    public void aggiornaCards(){
+        tilePrenotazioni.getChildren().clear();
+        
+        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            aggiungiCard(p);
+        }
+    }
+        
+    @Override
+    public void aggiungiCard(Object obj){
+            if(!(obj instanceof Prenotazione)) return;
+            Prenotazione p = (Prenotazione) obj;
+
+            try{
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/PrenotazioniCard.fxml"));
+                Parent card = loader.load();
+                
+                PrenotazioniCardController controller = loader.getController();
+                
+                controller.setController(this);
+                controller.setCardPrenotazione(p);
+                
+                tilePrenotazioni.getChildren().add(card);
+                
+            }catch(IOException e){
+                e.printStackTrace();
+            }
+        }
+    
+    
+    
+    
+    /*NAVIGAZIONE*/
     
     
     /**
@@ -174,7 +242,7 @@ public class PrenotazioniController implements Initializable {
      */
     @FXML
     private void aggiungiButtonPressed(ActionEvent event) {
-        mostraAggiuntaPrenotazioni();
+        mostraAggiunta();
     }
     
     
@@ -194,7 +262,8 @@ public class PrenotazioniController implements Initializable {
      * @see mostraModificaPrenotazioni()
      * @see confermaButtonPressed(ActionEvent)
      */
-     private void mostraAggiuntaPrenotazioni() {
+     @Override
+     public void mostraAggiunta() {
         prenotazione = null;
          
         modalitaModifica=false;
@@ -221,7 +290,12 @@ public class PrenotazioniController implements Initializable {
      * @see mostraAggiuntaPrenotazioni()
      * @see confermaButtonPressed(ActionEvent)
      */
-    public void mostraModificaPrenotazioni() {
+    @Override
+    public void mostraModifica(Object obj) {
+        if(!(obj instanceof Prenotazione)) return;
+        
+        Prenotazione daModificare = (Prenotazione) obj;
+        
         modalitaModifica=true;
         pannelloLaterale.setVisible(true);
         separatoreLaterale.setVisible(true);
@@ -284,8 +358,72 @@ public class PrenotazioniController implements Initializable {
         separatoreLaterale.setVisible(false);
         pannelloLaterale.setVisible(false);
     }
-
     
+    @Override
+    public void rimuovi(Object obj){
+        if(!(obj instanceof Prenotazione)) return;
+        Prenotazione prenotazione = (Prenotazione) obj;
+        gestoreApplicazione.getGestorePrenotazioni().removePrenotazione(prenotazione);     //booleano, sfrutta il tipo di ritorno
+        aggiornaCards();     
+    }
+        
+    /*RICERCA*/
+
+    @FXML
+    private void cercaPrenotazione(ActionEvent event) {
+        tilePrenotazioni.getChildren().clear();
+        
+        if(docenteRadioButton.isSelected()){
+            ricercaPerDocente(searchbar.getText());
+            return;
+        }
+        
+        if(aulaRadioButton.isSelected()){
+            ricercaPerAula(searchbar.getText());
+        }
+    }
+    
+    public void ricercaPerDocente(String docente){
+        tilePrenotazioni.getChildren().clear();
+        
+        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            if(p.getDocente().getNome().equalsIgnoreCase(docente) || p.getDocente().getCognome().equalsIgnoreCase(docente) || p.getDocente().getEmail().equalsIgnoreCase(docente)){
+                aggiungiCard(p);
+            }
+        }
+    }
+    
+    public void ricercaPerAula(String aula){
+        tilePrenotazioni.getChildren().clear();
+        
+        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            if(p.getAula().getNome().equalsIgnoreCase(aula) || p.getAula().getCodice().equalsIgnoreCase(aula)){
+                aggiungiCard(p);
+            }
+        }
+    }
+    
+
+    @FXML
+    private void cercaPerData(ActionEvent event) {
+        tilePrenotazioni.getChildren().clear();
+
+        LocalDate data = inputRicercaData.getValue();
+        if (data == null) {
+            return; 
+        }
+
+        LocalTime inizio = LocalTime.of(inputRicercaOraInizio.getValue(), inputRicercaMinutoInizio.getValue());
+        LocalTime fine   = LocalTime.of(inputRicercaOraFine.getValue(),   inputRicercaMinutoFine.getValue());
+
+        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
+            if (p.getData().equals(data) && p.getOraInizio().isBefore(fine) && p.getOraFine().isAfter(inizio)) {
+                aggiungiCard(p);
+            }
+        } 
+    }
+    
+        
     /**
     * @brief Attiva la modalità di ricerca delle prenotazioni per data.
     *
@@ -330,7 +468,7 @@ public class PrenotazioniController implements Initializable {
     }
 
     
-        /**
+    /**
     * @brief Attiva la modalità di ricerca delle prenotazioni per aula.
     *
     * Il metodo gestisce la selezione del RadioButton relativo alla ricerca
@@ -349,125 +487,6 @@ public class PrenotazioniController implements Initializable {
     private void aulaRadioButtonPressed(ActionEvent event) {
         searchbar.setVisible(true);
         ricercaPerDataBox.setVisible(false);
-    }
-
-    
-    
-    
-    private void initSpinners(){
-        //INPUT
-        SpinnerValueFactory<Integer> valueFactoryOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
-        inputOraInizio.setValueFactory(valueFactoryOraInizio);
-        
-        SpinnerValueFactory<Integer> valueFactoryOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
-        inputOraFine.setValueFactory(valueFactoryOraFine);
-        
-        SpinnerValueFactory<Integer> valueFactoryMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
-        inputMinutoInizio.setValueFactory(valueFactoryMinutiInizio);
-        
-        SpinnerValueFactory<Integer> valueFactoryMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
-        inputMinutoFine.setValueFactory(valueFactoryMinutiFine);
-        
-        //RICERCA
-        SpinnerValueFactory<Integer> valueFactoryRicercaOraInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
-        inputRicercaOraInizio.setValueFactory(valueFactoryRicercaOraInizio);
-        
-        SpinnerValueFactory<Integer> valueFactoryRicercaOraFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,23,12,1);
-        inputRicercaOraFine.setValueFactory(valueFactoryRicercaOraFine);
-        
-        SpinnerValueFactory<Integer> valueFactoryRicercaMinutiInizio = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
-        inputRicercaMinutoInizio.setValueFactory(valueFactoryRicercaMinutiInizio);
-        
-        SpinnerValueFactory<Integer> valueFactoryRicercaMinutiFine = new SpinnerValueFactory.IntegerSpinnerValueFactory(0,45,0,15);
-        inputRicercaMinutoFine.setValueFactory(valueFactoryRicercaMinutiFine);
-        
-        
-        
-    }
-    
-        public void aggiornaPrenotazioniCard(){
-        tilePrenotazioni.getChildren().clear();
-        
-        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
-            aggiungiPrenotazioneCard(p);
-        }
-    }
-        
-        private void aggiungiPrenotazioneCard(Prenotazione p){
-            try{
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/PrenotazioniCard.fxml"));
-                Parent card = loader.load();
-                
-                PrenotazioniCardController controller = loader.getController();
-                
-                controller.setController(this);
-                controller.setCardPrenotazione(p);
-                
-                tilePrenotazioni.getChildren().add(card);
-                
-            }catch(IOException e){
-                e.printStackTrace();
-            }
-        }
-        
-        public void rimuoviPrenotazione(Prenotazione prenotazione){
-        gestoreApplicazione.getGestorePrenotazioni().removePrenotazione(prenotazione);     //booleano, sfrutta il tipo di ritorno
-        aggiornaPrenotazioniCard();     
-    }
-
-    @FXML
-    private void cercaPrenotazione(ActionEvent event) {
-        tilePrenotazioni.getChildren().clear();
-        
-        if(docenteRadioButton.isSelected()){
-            ricercaPerDocente(searchbar.getText());
-            return;
-        }
-        
-        if(aulaRadioButton.isSelected()){
-            ricercaPerAula(searchbar.getText());
-        }
-    }
-    
-    public void ricercaPerDocente(String docente){
-        tilePrenotazioni.getChildren().clear();
-        
-        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
-            if(p.getDocente().getNome().equalsIgnoreCase(docente) || p.getDocente().getCognome().equalsIgnoreCase(docente) || p.getDocente().getEmail().equalsIgnoreCase(docente)){
-                aggiungiPrenotazioneCard(p);
-            }
-        }
-    }
-    
-    public void ricercaPerAula(String aula){
-        tilePrenotazioni.getChildren().clear();
-        
-        for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
-            if(p.getAula().getNome().equalsIgnoreCase(aula) || p.getAula().getCodice().equalsIgnoreCase(aula)){
-                aggiungiPrenotazioneCard(p);
-            }
-        }
-    }
-    
-
-    @FXML
-    private void cercaPerData(ActionEvent event) {
-        tilePrenotazioni.getChildren().clear();
-
-        LocalDate data = inputRicercaData.getValue();
-        if (data == null) {
-            return; 
-        }
-
-        LocalTime inizio = LocalTime.of(inputRicercaOraInizio.getValue(), inputRicercaMinutoInizio.getValue());
-        LocalTime fine   = LocalTime.of(inputRicercaOraFine.getValue(),   inputRicercaMinutoFine.getValue());
-
-        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()){
-            if (p.getData().equals(data) && p.getOraInizio().isBefore(fine) && p.getOraFine().isAfter(inizio)) {
-                aggiungiPrenotazioneCard(p);
-            }
-        }
-        
     }
 
 }

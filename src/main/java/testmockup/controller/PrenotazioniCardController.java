@@ -109,7 +109,7 @@ public class PrenotazioniCardController implements Initializable {
      */
     @FXML
     private void modificaButtonPressed(ActionEvent event) {
-        controller.mostraModificaPrenotazioni();
+        controller.mostraModifica(prenotazione);
     }
 
     
