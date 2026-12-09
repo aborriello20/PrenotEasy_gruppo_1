@@ -69,6 +69,7 @@ public class PrenotazioneComparator implements Comparator<Prenotazione> {
             return cmp;
         }
 
-        return p1.getNomeAttivita().compareTo(p2.getNomeAttivita());
+        return docenteComparator.compare(p1.getDocente(), p2.getDocente());
+        
     }
 }
