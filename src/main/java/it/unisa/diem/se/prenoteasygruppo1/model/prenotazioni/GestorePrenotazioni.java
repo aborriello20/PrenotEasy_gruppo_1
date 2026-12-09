@@ -281,6 +281,10 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
                                         LocalTime nuovaOraFine) {
         if (!this.rimuovi(prenotazione)) return false;
         Prenotazione nuova = new Prenotazione(nuovoDocente, nuovaAula, nuovoTipoAttivita, nuovoNomeAttivita, nuovaData, nuovaOraInizio, nuovaOraFine);
+        if (!this.isAccettabile(nuova)) {
+            this.inserisci(prenotazione);
+            return false;
+        }
         if (!this.inserisci(nuova)) {
             this.inserisci(prenotazione);
             return false;
@@ -483,6 +487,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public boolean fromRow(String row) {
+        if (row==null) return false;
         String campi[]= row.split(";");
         Docente d=this.risolutoreDocenti.getDocentiConEmail(campi[0]);
         if (d==null) return false;
