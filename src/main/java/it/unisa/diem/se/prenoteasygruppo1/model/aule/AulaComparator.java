@@ -94,8 +94,7 @@ public final class AulaComparator {
     /**
      * @brief Confronta due aule in base al codice univoco.
      *
-     * Il confronto è alfabetico case-insensitive con spareggio case-sensitive,
-     * risultando coerente con Aula::equals(Object).
+     * Il confronto è alfabetico case-insensitive con spareggio case-sensitive.
      *
      * @param[in] a1 prima aula da confrontare
      * @param[in] a2 seconda aula da confrontare
