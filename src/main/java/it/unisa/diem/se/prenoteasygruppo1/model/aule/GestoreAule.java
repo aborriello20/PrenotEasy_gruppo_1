@@ -86,7 +86,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
      * @return @c true se l'aula è stata inserita, @c false altrimenti
      */
     private boolean inserisci(Aula aula) {
-    if (getAuleConCodice(aula.getCodice()) != null) {
+    if (getAulaConCodice(aula.getCodice()) != null) {
             return false;
         }
 
@@ -120,7 +120,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
 
     // metodi RisolutoreAule
     @Override
-    public Aula getAuleConCodice(String codice) {
+    public Aula getAulaConCodice(String codice) {
         for (Edificio e: edifici) {
             for (Aula a: e.getAule()){
                 if (a.getCodice().equals(codice)) {
@@ -158,10 +158,12 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     @Override
     public List<Aula> getAuleConCapienzaMinima(int capienza) {
         List<Aula> auleConCapienza = new ArrayList<>();
+
         for (Aula a: getAule()) {
             if (a.getCapienza() >= capienza){
                     auleConCapienza.add(a);
             }
+        
         }
         return auleConCapienza;
     }

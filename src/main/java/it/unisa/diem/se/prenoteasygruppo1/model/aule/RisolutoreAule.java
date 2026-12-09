@@ -21,5 +21,5 @@ public interface RisolutoreAule {
      * @param[in] codice codice univoco dell'aula da cercare. Questo parametro non deve essere nullo
      * @return l'aula con il codice dato, oppure @c null se essa non è registrata
      */
-    Aula getAuleConCodice(String codice);
+    Aula getAulaConCodice(String codice);
 }
