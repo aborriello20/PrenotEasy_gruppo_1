@@ -139,7 +139,7 @@
                            <font>
                               <Font name="System Bold" size="18.0" />
                            </font></Label>
-                        <Label fx:id="infoRicorrenzaLabel" alignment="TOP_CENTER" contentDisplay="TOP" prefHeight="80.0" prefWidth="100.0">
+                        <Label fx:id="infoRicorrenzaLabel" alignment="TOP_CENTER" contentDisplay="CENTER" prefHeight="80.0" prefWidth="100.0" textAlignment="CENTER">
                            <font>
                               <Font size="11.0" />
                            </font></Label>

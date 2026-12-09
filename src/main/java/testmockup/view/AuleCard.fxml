@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="210.0" maxWidth="568.0" minHeight="188.0" minWidth="437.0" prefHeight="210.0" prefWidth="524.0" spacing="12.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.AuleCardController">
+<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="210.0" maxWidth="568.0" minHeight="188.0" minWidth="437.0" prefHeight="210.0" prefWidth="524.0" spacing="12.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.AuleCardController">
    <padding>
       <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
    </padding>
@@ -20,16 +20,16 @@
             <Image url="@../../../../../../Downloads/training.png" />
          </image>
       </ImageView>
-      <VBox alignment="CENTER" prefWidth="130.0" spacing="7.0">
+      <VBox alignment="CENTER" prefWidth="130.0">
          <children>
             <Label fx:id="nomeLabel" text="Aula 101">
                <font>
-                  <Font size="22.0" />
+                  <Font name="System Bold" size="28.0" />
                </font>
             </Label>
             <Label fx:id="codiceUnivocoLabel" text="FS-A-02-101">
                <font>
-                  <Font size="13.0" />
+                  <Font size="16.0" />
                </font>
             </Label>
          </children>
@@ -37,16 +37,16 @@
       <Separator orientation="VERTICAL" prefHeight="158.0" prefWidth="8.0" />
       <VBox alignment="CENTER_LEFT" minWidth="0.0" prefHeight="158.0" spacing="14.0" HBox.hgrow="ALWAYS">
          <children>
-            <VBox spacing="3.0">
+            <VBox>
                <children>
                   <Label fx:id="edificioLabel" text="Edificio A">
                      <font>
-                        <Font name="System Bold" size="16.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
                   <Label fx:id="pianoLabel" text="Piano 2">
                      <font>
-                        <Font size="15.0" />
+                        <Font size="18.0" />
                      </font>
                   </Label>
                </children>
@@ -60,7 +60,7 @@
                   </ImageView>
                   <Label fx:id="capienzaLabel" text="150">
                      <font>
-                        <Font size="14.0" />
+                        <Font size="18.0" />
                      </font>
                   </Label>
                </children>
@@ -98,6 +98,6 @@
             </Button>
          </children>
       </VBox>
-      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" text="Seleziona" />
+      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="64.0" prefWidth="67.0" text="Seleziona" />
    </children>
 </HBox>

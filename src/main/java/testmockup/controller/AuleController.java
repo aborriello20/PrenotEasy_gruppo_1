@@ -369,22 +369,29 @@ public class AuleController implements Initializable, IntControllerPrincipale {
             errorLabel.setVisible(true);
             return;
         }
-            errorLabel.setVisible(false);
+        errorLabel.setVisible(false);
            
-            if(modalitaModifica){
-                ok = gestoreApplicazione.getGestoreAule().modificaAula(aula, nome, edificio, piano, capienza);
-            } else {
-                ok = gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
-            }
+        if(modalitaModifica){
+            ok = gestoreApplicazione.getGestoreAule().modificaAula(aula, nome, edificio, piano, capienza);
+        } else {
+            ok = gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
+        }
             
-            if(!ok){
-                errorLabel.setText("Uno o più campi errati");
-                errorLabel.setVisible(true);
-            }
+        if(!ok){
+             errorLabel.setText("Uno o più campi errati");
+             errorLabel.setVisible(true);
+        }
             
-            aggiornaCards();
-            pannelloLaterale.setVisible(false);
-            separatoreLaterale.setVisible(false);
+        treeEdifici.getSelectionModel().clearSelection();
+        ultimoSelezionato=null;
+            
+        edificioTitoloLabel.setVisible(false);
+        pianoTitoloLabel.setVisible(false);
+            
+        tileAule.getChildren().clear();
+        aggiornaCards();
+        pannelloLaterale.setVisible(false);
+        separatoreLaterale.setVisible(false);
     }
     
     
@@ -416,8 +423,17 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         if(!(obj instanceof Aula)) return;
         Aula a = (Aula) obj;
         gestoreApplicazione.getGestorePrenotazioni().removePrenotazioni(a);
-        gestoreApplicazione.getGestoreAule().removeAula(a);     //booleano, sfrutta il tipo di ritorno
-        aggiornaCards();    
+        gestoreApplicazione.getGestoreAule().removeAula(a);     
+        
+        treeEdifici.getSelectionModel().clearSelection();
+        ultimoSelezionato=null;
+            
+        edificioTitoloLabel.setVisible(false);
+        pianoTitoloLabel.setVisible(false);
+            
+        tileAule.getChildren().clear();
+        aggiornaCards();
+           
     }    
     
     

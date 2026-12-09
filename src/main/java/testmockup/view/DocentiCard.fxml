@@ -16,7 +16,7 @@
    <children>
       <Label fx:id="inizialeLabel" alignment="CENTER" prefHeight="130.0" prefWidth="123.0" styleClass="avatar-circle" text="M" textAlignment="CENTER">
          <font>
-            <Font name="System Bold" size="54.0" />
+            <Font name="System Bold" size="57.0" />
          </font>
       </Label>
       <VBox alignment="CENTER_LEFT" minWidth="0.0" spacing="12.0" HBox.hgrow="ALWAYS">
@@ -26,7 +26,7 @@
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
                   <Label fx:id="cognomeLabel" styleClass="surname-label" text="Rossi">
                      <font>
-                        <Font name="System Bold" size="12.0" />
+                        <Font name="System Bold" size="22.0" />
                      </font></Label>
                </children>
                <padding>
@@ -36,7 +36,10 @@
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label fx:id="nomeLabel" styleClass="name-label" text="Mario" />
+                  <Label fx:id="nomeLabel" styleClass="name-label" text="Mario">
+                     <font>
+                        <Font size="20.0" />
+                     </font></Label>
                </children>
                <padding>
                   <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
@@ -45,9 +48,9 @@
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label fx:id="emailLabel" styleClass="email-label" text="rossimario@example.com">
+                  <Label fx:id="emailLabel" prefHeight="15.0" prefWidth="146.0" styleClass="email-label" text="rossimario@example.com" HBox.hgrow="ALWAYS">
                      <font>
-                        <Font size="8.0" />
+                        <Font size="9.0" />
                      </font></Label>
                </children>
                <padding>
@@ -75,7 +78,10 @@
             </Button>
          </children>
       </VBox>
-      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="25.0" prefWidth="142.0" text="Seleziona" />
+      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="32.0" prefWidth="89.0" text="Seleziona">
+         <font>
+            <Font size="1.0" />
+         </font></Button>
    </children>
    <effect>
       <ColorAdjust />
