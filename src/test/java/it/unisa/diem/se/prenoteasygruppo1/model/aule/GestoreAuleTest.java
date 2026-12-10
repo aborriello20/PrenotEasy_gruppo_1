@@ -183,7 +183,8 @@ public class GestoreAuleTest {
         assertTrue(gestore.getAuleIn(EDIFICIO_1).isEmpty());
         assertTrue(gestore.getAuleIn(EDIFICIO_1, PIANO_1).isEmpty());
         assertTrue(gestore.getAuleDisponibili(
-                LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), LocalTime.of(10, 0)).isEmpty());
+                LocalDate.of(2026, 12, 10), LocalTime.of(9, 0), 
+                LocalTime.of(10, 0)).isEmpty());
     }
 
     /**
@@ -200,6 +201,8 @@ public class GestoreAuleTest {
      *        gestore.addAula(aula1),
      *        gestore.addAula(aula2),
      *        gestore.addAula(new Aula(CODICE_1, "ALTRO", "E9", 3, 10)),
+     *        auleSorted = gestore.getAule(),
+     *        auleSorted.sort(new AulaComparator()),
      *        gestore.getAulaConCodice(CODICE_2),
      *        gestore.getAulaConCodice("CODICE_INESISTENTE").
      * Oracolo: true == gestore.addAula(aula3),
@@ -212,7 +215,8 @@ public class GestoreAuleTest {
      *          true == gestore.getAule().contains(aula3),
      *          2 == gestore.getEdifici().size(),
      *          aula2.equals(gestore.getAulaConCodice(CODICE_2)),
-     *          null == gestore.getAulaConCodice("CODICE_INESISTENTE").
+     *          null == gestore.getAulaConCodice("CODICE_INESISTENTE"),
+     *          gestore.getAule() == auleSorted.
      */
     @Test
     public void testAddAula() {
@@ -225,6 +229,9 @@ public class GestoreAuleTest {
         assertTrue(gestore.getAule().contains(aula1));
         assertTrue(gestore.getAule().contains(aula2));
         assertTrue(gestore.getAule().contains(aula3));
+        List<Aula> auleSorted = gestore.getAule();
+        auleSorted.sort(new AulaComparator());
+        assertEquals(gestore.getAule(), auleSorted);
         // il duplicato rifiutato non deve aver creato l'edificio E9
         assertEquals(2, gestore.getEdifici().size());
 
@@ -244,6 +251,8 @@ public class GestoreAuleTest {
      *            getAuleIn(String, int),
      *            getAuleDisponibili(LocalDate, LocalTime, LocalTime).
      * Input: gestore.getAuleConNome("_"),
+     *        List<Aula> perNomeSorted = perNome,
+     *        perNomeSorted.sort(new AulaComparator(),
      *        gestore.getAuleConNome("aula_1"),
      *        gestore.getAuleConNome("inesistente"),
      *        gestore.getAuleConCapienzaMinima(999),
@@ -258,18 +267,30 @@ public class GestoreAuleTest {
      *        gestore.getAuleDisponibili(data, inizio, fine) senza aule occupate,
      *        gestore.getAuleDisponibili(data, inizio, fine) con aula1 occupata.
      * Oracolo: 3 == gestore.getAuleConNome("_").size(),
-     *          true == gestore.getAuleConNome("aula_1").contains(aula1) (ricerca
-     *          insensibile alle maiuscole, 1 risultato),
+     *          true == perNome.contains(aula1)),
+     *          true == perNome.contains(aula2)),
+     *          true == perNome.contains(aula3)),
+     *          perNome == perNomeSorted,
+     * 
+     *          1 == perNomeMinuscolo.size(),
+     *          true == perNomeMinuscolo.contains(aula1),
+     * 
      *          0 == gestore.getAuleConNome("inesistente").size(),
+     *          0 == gestore.getAuleConNome("inesistente").size(),
+     * 
      *          [aula1] == gestore.getAuleConCapienzaMinima(999),
      *          2 == gestore.getAuleConCapienzaMinima(100).size() (aula1 e aula3,
      *          valore limite incluso),
      *          3 == gestore.getAuleConCapienzaMinima(-1).size(),
      *          0 == gestore.getAuleConCapienzaMinima(1000000).size(),
+     * 
      *          2 == gestore.getAuleIn(EDIFICIO_1).size(),
      *          2 == gestore.getAuleIn(EDIFICIO_1, PIANO_1).size(),
-     *          liste vuote per piano o edificio inesistente,
+     *          auleInSorted == gestore.getAuleIn(EDIFICIO_1),
+     *          auleInSorted == gestore.getAuleIn(EDIFICIO_1),
+     * 
      *          3 aule disponibili senza occupate,
+     *          auleDisponibiliSorted.sort(new AulaComparator());
      *          [aula2, aula3] disponibili con aula1 occupata.
      */
     @Test
@@ -282,6 +303,9 @@ public class GestoreAuleTest {
         assertTrue(perNome.contains(aula1));
         assertTrue(perNome.contains(aula2));
         assertTrue(perNome.contains(aula3));
+        List<Aula> perNomeSorted = perNome;
+        perNomeSorted.sort(new AulaComparator());
+        assertEquals(perNome, perNomeSorted);
 
         List<Aula> perNomeMinuscolo = gestore.getAuleConNome("aula_1");
         assertEquals(1, perNomeMinuscolo.size());
@@ -303,12 +327,17 @@ public class GestoreAuleTest {
         assertTrue(gestore.getAuleIn("INESISTENTE").isEmpty());
         assertTrue(gestore.getAuleIn("INESISTENTE", PIANO_1).isEmpty());
 
+        List<Aula> auleInSorted = gestore.getAuleIn(EDIFICIO_1);
+        auleInSorted.sort(new AulaComparator());
+        assertEquals(auleInSorted, gestore.getAuleIn(EDIFICIO_1));
+
         // disponibilità
         LocalDate data = LocalDate.of(2026, 12, 10);
         LocalTime inizio = LocalTime.of(9, 0);
         LocalTime fine = LocalTime.of(10, 0);
-
         assertEquals(3, gestore.getAuleDisponibili(data, inizio, fine).size());
+        List<Aula> auleDisponibiliSorted = gestore.getAuleDisponibili(data, inizio, fine);
+        auleDisponibiliSorted.sort(new AulaComparator());
 
         auleOccupateStub = Collections.singletonList(aula1);
         List<Aula> disponibili = gestore.getAuleDisponibili(data, inizio, fine);
