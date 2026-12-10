@@ -114,4 +114,17 @@ public class Piano implements NodoAlberoAule {
     public String toString(){
         return getEtichetta();
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || !obj.getClass().equals(getClass())) return false;
+
+        Piano temp = (Piano)obj;
+        return getNumero() == temp.getNumero();
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(getNumero());
+    }
 }
