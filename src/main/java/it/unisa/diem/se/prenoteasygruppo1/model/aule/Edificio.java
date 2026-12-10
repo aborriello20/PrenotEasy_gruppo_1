@@ -180,6 +180,19 @@ public class Edificio implements NodoAlberoAule {
     }
     
     @Override
+    public boolean equals(Object obj) {
+        if (obj == null || !obj.getClass().equals(getClass())) return false;
+
+        Edificio temp = (Edificio)obj;
+        return nome.equals(temp.nome);
+    }
+
+    @Override
+    public int hashCode() {
+        return nome.hashCode();
+    }
+    
+    @Override
     public String toString(){
         return getEtichetta();
     }
