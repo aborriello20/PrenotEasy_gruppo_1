@@ -30,7 +30,6 @@ public class PianoComparator implements Comparator<Piano>{
      *
      * @see Piano::equals(Object)
      */
-
     public int compare(Piano p1, Piano p2) {
         return Integer.compare(p1.getNumero(), p2.getNumero());
     }
