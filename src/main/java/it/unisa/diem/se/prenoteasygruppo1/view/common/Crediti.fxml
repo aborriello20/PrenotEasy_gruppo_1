@@ -173,7 +173,7 @@
             <Insets bottom="10.0" left="25.0" right="25.0" top="10.0" />
          </padding>
          <children>
-            <Label text="© 2026 PrenoteEasy - Realizzato per scopi didattici. Tutti i diritti sono riservati." />
+            <Label text="© 2026 PrenotEasy - Realizzato per scopi didattici. Tutti i diritti sono riservati." />
          </children>
       </HBox>
    </bottom>
