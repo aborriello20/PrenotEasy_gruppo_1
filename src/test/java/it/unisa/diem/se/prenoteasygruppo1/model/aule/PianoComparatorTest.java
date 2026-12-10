@@ -41,7 +41,7 @@ public class PianoComparatorTest {
      * @test
      * @brief Test del metodo compare di PianoComparator
      *
-     * ID: TC-PCO-01
+     * ID: TC-PCT-01
      * Test item: compare(Piano, Piano)
      * Input:   comparatore = new PianoComparator(),
      *          base = new Piano(1),
