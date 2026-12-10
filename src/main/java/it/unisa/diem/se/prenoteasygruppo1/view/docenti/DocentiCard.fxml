@@ -8,6 +8,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.Group?>
 
 <HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="170.0" maxWidth="362.0" minHeight="170.0" minWidth="362.0" prefHeight="170.0" prefWidth="362.0" spacing="14.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController">
    <padding>
