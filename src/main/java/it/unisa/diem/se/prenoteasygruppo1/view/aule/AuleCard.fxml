@@ -1,27 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.shape.SVGPath?>
-<?import javafx.scene.Group?>
+<?import javafx.scene.text.Font?>
 
 <HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="210.0" maxWidth="568.0" minHeight="188.0" minWidth="437.0" prefHeight="210.0" prefWidth="524.0" spacing="12.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleCardController">
    <padding>
       <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
    </padding>
    <children>
-      <ImageView fitHeight="95.0" fitWidth="95.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../../../../../Downloads/training.png" />
-         </image>
-      </ImageView>
+      <Group>
+         <children>
+            <SVGPath content="M12,21L5,17.2v-6L1,9L12,3L23,9v8H21V10.1l-2,1.1v6L12,21Zm0-8.3L18.85,9L12,5.3L5.15,9L12,12.7Zm0,6.03l5-2.7V12.25L12,15L7,12.25v3.77l5,2.7Zm0-6.03Zm0,2.25Zm0,0Z" scaleX="3.0" scaleY="3.0" />
+         </children>
+      </Group>
       <VBox alignment="CENTER" prefWidth="130.0">
          <children>
             <Label fx:id="nomeLabel" text="Aula 101">
@@ -55,11 +53,7 @@
             </VBox>
             <HBox alignment="CENTER_LEFT" spacing="5.0">
                <children>
-                  <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../../../Downloads/people.png" />
-                     </image>
-                  </ImageView>
+                  <SVGPath content="M0,18V16.43q0-1.08 1.1-1.75T4,14q0.33,0 0.63,0.01T5.2,14.08q-0.35,0.53-0.53,1.1T4.5,16.38V18H0Zm6,0V16.38q0-0.8 0.44-1.46t1.24-1.16T9.59,13T12,12.75q1.33,0 2.44,0.25t1.91,0.75t1.22,1.16T18,16.38V18H6Zm13.5,0V16.38q0-0.65-0.16-1.22t-0.49-1.08q0.27-0.05 0.56-0.06T20,14q1.8,0 2.9,0.66T24,16.43V18H19.5ZM8.13,16H15.9q-0.25-0.5-1.39-0.88T12,14.75T9.49,15.13T8.13,16ZM4,13q-0.82,0-1.41-0.59T2,11q0-0.85 0.59-1.43T4,9Q4.85,9 5.43,9.57T6,11q0,0.82-0.57,1.41T4,13Zm16,0q-0.82,0-1.41-0.59T18,11q0-0.85 0.59-1.43T20,9q0.85,0 1.43,0.57T22,11q0,0.82-0.57,1.41T20,13Zm-8-1q-1.25,0-2.13-0.88T9,9Q9,7.72 9.88,6.86T12,6q1.28,0 2.14,0.86Q15,7.72 15,9q0,1.25-0.86,2.13T12,12Zm0-2q0.43,0 0.71-0.29T13,9q0-0.43-0.29-0.71T12,8T11.29,8.29T11,9q0,0.42 0.29,0.71T12,10Zm0.03,6ZM12,9Z" />
                   <Label fx:id="capienzaLabel" text="150">
                      <font>
                         <Font size="18.0" />
@@ -73,33 +67,20 @@
          <children>
             <Button fx:id="prenotazioniButton" maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" onAction="#prenotazioniButtonPressed" prefHeight="36.0" prefWidth="36.0" styleClass="btn-calendar">
                <graphic>
-                  <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../../../Downloads/calendar.png" />
-                     </image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="modificaButton" maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" onAction="#modificaButtonPressed" prefHeight="36.0" prefWidth="36.0" styleClass="btn-edit">
-               <graphic>
-                  <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../../../Downloads/pencil.png" />
-                     </image>
-                  </ImageView>
+                  <SVGPath content="M5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Zm7,6q-0.42,0-0.71-0.29Q11,13.43 11,13t0.29-0.71T12,12t0.71,0.29T13,13t-0.29,0.71T12,14ZM7.29,13.71Q7,13.43 7,13t0.29-0.71T8,12t0.71,0.29T9,13T8.71,13.71T8,14q-0.42,0-0.71-0.29ZM16,14q-0.42,0-0.71-0.29Q15,13.43 15,13t0.29-0.71T16,12q0.43,0 0.71,0.29T17,13t-0.29,0.71T16,14Zm-4,4q-0.42,0-0.71-0.29Q11,17.43 11,17t0.29-0.71T12,16t0.71,0.29T13,17t-0.29,0.71T12,18ZM7.29,17.71Q7,17.43 7,17t0.29-0.71T8,16t0.71,0.29T9,17T8.71,17.71T8,18q-0.42,0-0.71-0.29ZM16,18q-0.42,0-0.71-0.29Q15,17.43 15,17t0.29-0.71T16,16q0.43,0 0.71,0.29T17,17t-0.29,0.71T16,18Z" />
                </graphic>
             </Button>
             <Button fx:id="rimuoviButton" maxHeight="36.0" maxWidth="36.0" minHeight="36.0" minWidth="36.0" mnemonicParsing="false" onAction="#rimuoviButtonPressed" prefHeight="36.0" prefWidth="36.0" styleClass="btn-delete">
                <graphic>
-                  <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../../../Downloads/recycle-bin.png" />
-                     </image>
-                  </ImageView>
+                  <SVGPath content="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z" />
+               </graphic>
+            </Button>
+            <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="41.0" prefWidth="36.0">
+               <graphic>
+                  <SVGPath content="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z" />
                </graphic>
             </Button>
          </children>
       </VBox>
-      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="64.0" prefWidth="67.0" text="Seleziona" />
    </children>
 </HBox>
