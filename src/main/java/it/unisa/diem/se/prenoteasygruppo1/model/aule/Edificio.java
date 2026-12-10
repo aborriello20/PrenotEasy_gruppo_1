@@ -66,7 +66,9 @@ public class Edificio implements NodoAlberoAule {
      */
     public List<Piano> getPiani() {
         
-        return new LinkedList<Piano>(piani.values());
+        List<Piano> pianiSorted = new LinkedList<>(piani.values());
+        pianiSorted.sort(new PianoComparator());
+        return pianiSorted;
     }
 
     /**
