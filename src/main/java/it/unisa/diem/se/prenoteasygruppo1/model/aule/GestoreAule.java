@@ -210,7 +210,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
 
     @Override
     public List<Edificio> getEdifici() {
-        return edifici;
+        List<Edificio> edificiSorted = edifici;
+        edificiSorted.sort(new EdificioComparator());
+        return edificiSorted;
     }
 
     @Override
