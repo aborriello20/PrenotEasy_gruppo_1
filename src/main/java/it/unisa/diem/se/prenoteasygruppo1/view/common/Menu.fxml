@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.18" orientation="VERTICAL" prefHeight="460.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.MenuController">
+<SplitPane dividerPositions="0.18" orientation="VERTICAL" prefHeight="460.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.MenuController">
   <items>
     <AnchorPane maxHeight="80.0" minHeight="80.0" minWidth="0.0" prefHeight="80.0" prefWidth="820.0" SplitPane.resizableWithParent="false">
          <children>

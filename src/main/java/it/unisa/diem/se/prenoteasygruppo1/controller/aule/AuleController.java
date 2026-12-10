@@ -3,8 +3,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.aule;
 
+import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleCardController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.NodoAlberoAule;
@@ -30,6 +31,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.IntControllerPrincipale;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 
 /**
  * FXML Controller class
@@ -212,7 +216,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         Aula a = (Aula) obj;
         
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/AuleCard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/aule/AuleCard.fxml"));
             Parent card = loader.load();
                 
             auleCardController = loader.getController();

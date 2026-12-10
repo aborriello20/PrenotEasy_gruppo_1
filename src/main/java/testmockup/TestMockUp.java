@@ -13,8 +13,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import testmockup.controller.GestoreApplicazione;
-import testmockup.controller.ToolBarController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 
 /**
  *
@@ -31,7 +31,7 @@ public class TestMockUp extends Application {
         
         GestoreApplicazione gestoreApplicazione = new GestoreApplicazione(gestorePrenotazioni,gestoreDocenti,gestoreAule);
         
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ToolBar.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ToolBar.fxml"));
         Parent root = loader.load();
         
         ToolBarController controller = loader.getController();

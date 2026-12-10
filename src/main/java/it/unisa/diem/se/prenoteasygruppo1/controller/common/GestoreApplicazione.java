@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.GestoreAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.IntGestoreAule;

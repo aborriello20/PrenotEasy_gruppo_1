@@ -6,7 +6,7 @@
  * della gestione delle interazioni utente relative a una singola scheda
  * prenotazione caricata dinamicamente nella vista @c Prenotazioni.fxml.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.io.IOException;
@@ -23,7 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import testmockup.controller.PrenotazioniController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
 
 
 public class PrenotazioniCardController implements Initializable {
@@ -144,7 +144,7 @@ public class PrenotazioniCardController implements Initializable {
     private void rimuoviButtonPressed(ActionEvent event) {
         System.out.println("Tasto premuto");
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();

@@ -6,7 +6,7 @@
  * gestione delle interazioni utente relative a una singola scheda aula
  * caricata dinamicamente nella vista @c Aule.fxml.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.aule;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import java.io.IOException;
@@ -26,6 +26,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
 
 
 public class AuleCardController implements Initializable {
@@ -186,7 +187,7 @@ public class AuleCardController implements Initializable {
     private void rimuoviButtonPressed(ActionEvent event) {
         System.out.println("Tasto premuto");
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();

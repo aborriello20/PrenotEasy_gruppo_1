@@ -1,5 +1,7 @@
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni;
 
+import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniCardController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.GestoreDocenti;
@@ -33,6 +35,9 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.IntControllerPrincipale;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 
 
 public class PrenotazioniController implements Initializable, IntControllerPrincipale {
@@ -245,7 +250,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
             Prenotazione p = (Prenotazione) obj;
 
             try{
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/PrenotazioniCard.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/prenotazioni/PrenotazioniCard.fxml"));
                 Parent card = loader.load();
                 
                 PrenotazioniCardController controller = loader.getController();
