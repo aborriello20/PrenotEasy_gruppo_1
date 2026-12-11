@@ -11,15 +11,15 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="644.0" prefWidth="965.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="644.0" prefWidth="965.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.view.common.CreditiController">
 
    <top>
-      <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="biancoSuBlu">
+      <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="biancoSuBlu">
          <padding>
             <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
          </padding>
          <children>
-            <SVGPath content="M40,60 C42,48 44,30 25,32" />
+            <SVGPath fx:id="infoIcon" content="M40,60 C42,48 44,30 25,32" />
             <Label text="Informazioni sul Progetto &amp; Crediti" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="18.0" />
@@ -42,7 +42,7 @@
                <children>
                   <HBox>
                      <children>
-                        <SVGPath content="M40,60 C42,48 44,30 25,32" />
+                        <SVGPath fx:id="logoIcon" content="M40,60 C42,48 44,30 25,32" />
                         <Label text="PrenotEasy">
                            <font>
                               <Font name="System Bold" size="28.0" />

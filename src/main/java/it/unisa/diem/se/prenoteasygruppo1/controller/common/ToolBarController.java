@@ -28,6 +28,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.shape.SVGPath;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -51,7 +52,13 @@ public class ToolBarController implements Initializable {
     @FXML
     private Button auleButton;
     @FXML
-    private ImageView prenotazioniImage;
+    private SVGPath logoIconToolBar;
+    @FXML
+    private SVGPath prenotazioniIconToolBar;
+    @FXML
+    private SVGPath docentiIconToolBar;
+    @FXML
+    private SVGPath auleIconToolBar;
 
     /**
     * @brief Inizializza il controller della barra di navigazione e carica la schermata iniziale.
@@ -76,6 +83,10 @@ public class ToolBarController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         caricaVista("common/Menu.fxml");
+    }
+    
+    public BorderPane getMainBorderPane(){
+        return mainBorderPane;
     }
     
     
@@ -234,7 +245,7 @@ public class ToolBarController implements Initializable {
             c.setGestoreApplicazione(gestoreApplicazione); 
 
             Scene scene = new Scene(root);
-            scene.getStylesheets().addAll(mainBorderPane.getScene().getStylesheets());
+            scene.getStylesheets().addAll(mainBorderPane.getStylesheets());
 
             Stage dialog = new Stage();
             dialog.initOwner(mainBorderPane.getScene().getWindow());
@@ -267,7 +278,7 @@ public class ToolBarController implements Initializable {
         c.setGestoreApplicazione(gestoreApplicazione); 
 
         Scene scene = new Scene(root);
-        scene.getStylesheets().addAll(mainBorderPane.getScene().getStylesheets());
+        scene.getStylesheets().addAll(mainBorderPane.getStylesheets());
 
         Stage dialog = new Stage();
         dialog.initOwner(mainBorderPane.getScene().getWindow());

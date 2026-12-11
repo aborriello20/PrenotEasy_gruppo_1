@@ -30,6 +30,7 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.SVGPath;
 
 
 public class PrenotazioniController implements Initializable, IntControllerPrincipale {
@@ -121,6 +122,24 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private Button bottoneCercaDocenti;
     @FXML
     private Button bottoneCercaAule;
+    @FXML
+    private SVGPath prenotazioniIcon;
+    @FXML
+    private SVGPath nomeAttivitaIcon;
+    @FXML
+    private SVGPath tipoAttivitaIcon;
+    @FXML
+    private SVGPath docenteIcon;
+    @FXML
+    private SVGPath aulaIcon;
+    @FXML
+    private SVGPath giornoIcon;
+    @FXML
+    private SVGPath fineRicorrenzaIcon;
+    @FXML
+    private SVGPath oraInizioIcon;
+    @FXML
+    private SVGPath oraFineIcon;
 
     /*INIZIALIZZAZIONE E SET*/
 
@@ -277,6 +296,9 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         modalitaModifica = false;
 
         textInputNome.clear();
+        
+        confermaButton.getStyleClass().remove("yellowButton");
+        confermaButton.getStyleClass().add("greenButton");
 
         tipoAttivitaSelezionato = null;
         menuInputAttivita.setText("Attività");
@@ -320,6 +342,9 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
 
         prenotazione = (Prenotazione) obj;
         modalitaModifica = true;
+        
+        confermaButton.getStyleClass().remove("greenButton");
+        confermaButton.getStyleClass().add("yellowButton");
 
         textInputNome.setText(prenotazione.getNomeAttivita());
 
@@ -372,7 +397,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         Aula a = aulaSelezionata;
         LocalDate giorno = dateInputDataInizio.getValue();
         LocalDate fineRicorrenza = inputFineRicorrenza.getValue();
-
+        
         LocalTime orarioInizio = LocalTime.of(inputOraInizio.getValue(), inputMinutoInizio.getValue());
         LocalTime orarioFine = LocalTime.of(inputOraFine.getValue(), inputMinutoFine.getValue());
 
@@ -428,7 +453,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
 
     /*RICERCA*/
 
-    @FXML
     private void cercaPrenotazione(ActionEvent event) {
         if (docenteRadioButton.isSelected() && docenteCercato != null) {
             ricercaPerDocente(docenteCercato);

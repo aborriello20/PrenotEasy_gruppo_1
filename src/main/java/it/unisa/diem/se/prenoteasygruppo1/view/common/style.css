@@ -21,6 +21,9 @@ and open the template in the editor.
     -fx-font-size: 13px;
     -fx-background-color: white;
 }
+
+.font9 { -fx-font-size: 9px; }
+.font10 { -fx-font-size: 10px; }
 .font12 { -fx-font-size: 12px; }
 .font13 { -fx-font-size: 13px; }
 .font15 { -fx-font-size: 15px; }
@@ -38,6 +41,9 @@ and open the template in the editor.
 .font29 { -fx-font-size: 29px; }
 .font30 { -fx-font-size: 30px; }
 .font36 { -fx-font-size: 36px; }
+.font50 { -fx-font-size: 50px; }
+.font57 { -fx-font-size: 57px; }
+
 
 .toolBarButton{
     -fx-background-color: transparent;
@@ -72,7 +78,7 @@ and open the template in the editor.
     -fx-background-radius: 5;
     -fx-border-radius: 5;
     -fx-border-width: 1; 
-    -fx-border-color: black;
+    -fx-border-color: -blu-scuro;
 }
 
 .cardHome{
@@ -80,8 +86,18 @@ and open the template in the editor.
     -fx-background-radius: 10;
     -fx-border-radius: 10;
     -fx-border-width: 1; 
-    -fx-border-color: black 
+    -fx-border-color: -blu-scuro; 
 }
+
+.annullaButton{
+    -fx-background-color:  -grigio-chiaro;
+    -fx-background-radius:10;
+    -fx-border-color: -blu-scuro;
+    -fx-border-radius:  10;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
 
 .greenButton{
     -fx-background-color:  -verde;
@@ -141,6 +157,11 @@ and open the template in the editor.
 .toolBarButton:hover{
     -fx-background-color:  -blu-scuro;
     -fx-text-fill: white;
+}
+
+.boxViola{
+    -fx-background-color: -lavanda;
+    -fx-background-radius: 5;
 }
 
 

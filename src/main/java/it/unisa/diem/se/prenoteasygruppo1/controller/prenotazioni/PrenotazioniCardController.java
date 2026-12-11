@@ -24,6 +24,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
+import javafx.scene.shape.SVGPath;
 
 
 public class PrenotazioniCardController implements Initializable {
@@ -53,6 +54,16 @@ public class PrenotazioniCardController implements Initializable {
     private Label ricorrenzaLabel;
     @FXML
     private Label infoRicorrenzaLabel;
+    @FXML
+    private SVGPath docenteIcon;
+    @FXML
+    private SVGPath aulaIcon;
+    @FXML
+    private SVGPath dataIcon;
+    @FXML
+    private SVGPath oraIcon;
+    @FXML
+    private SVGPath ricorrenzaIcon;
     
     
     /**

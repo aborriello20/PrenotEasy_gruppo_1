@@ -232,6 +232,9 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     public void mostraAggiunta() {
         docente=null;
         
+        confermaButton.getStyleClass().remove("yellowButton");
+        confermaButton.getStyleClass().add("greenButton");
+        
         textInputNome.clear();
         textInputCognome.clear();
         textInputEmail.clear();
@@ -255,6 +258,9 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         if(!(obj instanceof Docente)) return;
         Docente daModificare = (Docente) obj; 
          
+        confermaButton.getStyleClass().remove("greenButton");
+        confermaButton.getStyleClass().add("yellowButton");
+        
         this.docente=daModificare;
         modalitaModifica=true;
         

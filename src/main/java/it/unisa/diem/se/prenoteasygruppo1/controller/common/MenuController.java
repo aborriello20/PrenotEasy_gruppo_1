@@ -15,6 +15,9 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.SplitPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.shape.SVGPath;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -35,6 +38,20 @@ public class MenuController implements Initializable {
     private Button auleButton;
     @FXML
     private Button creditiButton;
+    @FXML
+    private SVGPath homeIcon;
+    @FXML
+    private SVGPath creditiIcon;
+    @FXML
+    private SVGPath prenotazioniIcon;
+    @FXML
+    private SVGPath prenotazioniGrandeIcon;
+    @FXML
+    private SVGPath docentiIcon;
+    @FXML
+    private SVGPath docentiGrandeIcon;
+    @FXML
+    private SVGPath auleGrandeIcon;
 
     
     
@@ -58,6 +75,8 @@ public class MenuController implements Initializable {
     public void setToolBarController(ToolBarController toolBarController) {
         this.toolBarController = toolBarController;
     }
+    
+
 
     
     /**
@@ -205,12 +224,16 @@ public class MenuController implements Initializable {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/Crediti.fxml"));
         Parent root = loader.load();
 
-        Stage stage = new Stage();
-        stage.setTitle("Crediti");
-        stage.setScene(new Scene(root));
-        
-        stage.initModality(Modality.APPLICATION_MODAL);
-        stage.show();
+        Scene scene = new Scene(root);
+
+        scene.getStylesheets().addAll(toolBarController.getMainBorderPane().getStylesheets());
+
+Stage stage = new Stage();
+stage.setTitle("Crediti");
+stage.setScene(scene);
+
+stage.initModality(Modality.APPLICATION_MODAL);
+stage.show();
     } catch (IOException ex) {
         ex.printStackTrace();
     }

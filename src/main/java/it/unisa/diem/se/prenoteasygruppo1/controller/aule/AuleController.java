@@ -286,6 +286,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     public void mostraAggiunta() {
         aula=null;
         
+        confermaButton.getStyleClass().remove("yellowButton");
+        confermaButton.getStyleClass().add("greenButton");
+        
         textInputCodice.clear();
         textInputNome.clear();
         textInputEdificio.clear();
@@ -307,6 +310,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     public void mostraModifica(Object obj) {
         if(!(obj instanceof Aula)) return;
         Aula daModificare = (Aula) obj;
+        
+        confermaButton.getStyleClass().remove("greenButton");
+        confermaButton.getStyleClass().add("yellowButton");
         
         this.aula=daModificare;
         modalitaModifica=true;
