@@ -263,19 +263,21 @@ public class GestorePrenotazioniTest {
 
     /**
      * @test
-     * @brief Metodo che testa le ricerche per prenotazione, per fascia oraria e per
-     *        docente, e getAuleOccupate(LocalDate, LocalTime, LocalTime)
+     * @brief Metodo che testa le ricerche per prenotazione, per fascia oraria, per
+     *        docente e per aula, e getAuleOccupate(LocalDate, LocalTime, LocalTime)
      *
      * ID: TC-GPR-05
      * Test item: searchPrenotazione(Prenotazione),
      *            searchPrenotazione(LocalDate, LocalTime, LocalTime),
      *            getPrenotazioniConDocente(Docente),
+     *            getPrenotazioniConAula(Aula),
      *            getAuleOccupate(LocalDate, LocalTime, LocalTime).
      * Input: gestore.searchPrenotazione(base), gestore.searchPrenotazione(nonPresente),
      *        gestore.searchPrenotazione(DATA_1, 10:00, 12:00),
      *        gestore.searchPrenotazione(DATA_1, 11:00, 12:00),
      *        gestore.searchPrenotazione(DATA_1 + 1, 10:00, 12:00),
      *        gestore.getPrenotazioniConDocente(docente1 / docente2),
+     *        gestore.getPrenotazioniConAula(aula1 / aula2),
      *        gestore.getAuleOccupate(DATA_1, 10:00, 12:00),
      *        gestore.getAuleOccupate(DATA_1, 11:00, 12:00),
      *        gestore.getAuleOccupate(DATA_1 + 1, 10:00, 12:00).
@@ -283,6 +285,7 @@ public class GestorePrenotazioniTest {
      *          [base] per la fascia sovrapposta, vuota per fascia adiacente e
      *          per altra data,
      *          1 prenotazione per docente1, 0 per docente2,
+     *          [base] per aula1, vuota per aula2,
      *          [aula1] == getAuleOccupate sulla fascia sovrapposta,
      *          lista vuota per fascia adiacente e per altra data.
      */
@@ -304,6 +307,9 @@ public class GestorePrenotazioniTest {
 
         assertEquals(1, gestore.getPrenotazioniConDocente(docente1).size());
         assertTrue(gestore.getPrenotazioniConDocente(docente2).isEmpty());
+
+        assertEquals(Arrays.asList(base), gestore.getPrenotazioniConAula(aula1));
+        assertTrue(gestore.getPrenotazioniConAula(aula2).isEmpty());
 
         assertEquals(Arrays.asList(aula1),
                 gestore.getAuleOccupate(DATA_1, LocalTime.of(10, 0), LocalTime.of(12, 0)));
