@@ -21,6 +21,23 @@ and open the template in the editor.
     -fx-font-size: 13px;
     -fx-background-color: white;
 }
+.font12 { -fx-font-size: 12px; }
+.font13 { -fx-font-size: 13px; }
+.font15 { -fx-font-size: 15px; }
+.font16 { -fx-font-size: 16px; }
+.font17 { -fx-font-size: 17px; }
+.font18 { -fx-font-size: 18px; }
+.font19 { -fx-font-size: 19px; }
+.font20 { -fx-font-size: 20px; }
+.font21 { -fx-font-size: 21px; }
+.font22 { -fx-font-size: 22px; }
+.font23 { -fx-font-size: 23px; }
+.font24 { -fx-font-size: 24px; }
+.font25 { -fx-font-size: 25px; }
+.font28 { -fx-font-size: 28px; }
+.font29 { -fx-font-size: 29px; }
+.font30 { -fx-font-size: 30px; }
+.font36 { -fx-font-size: 36px; }
 
 .toolBarButton{
     -fx-background-color: transparent;
@@ -30,4 +47,68 @@ and open the template in the editor.
     -fx-padding: 12 24;
     -fx-cursor: hand;
 }
+
+.scrittaBold{
+    -fx-text-fill: -blu-scuro;
+    -fx-font-weight: bold;
+    
+}
+
+.scrittaSemplice{
+      -fx-text-fill: -blu-scuro;
+}
+
+.biancoSuBlu{
+    -fx-background-color:  -blu-scuro;
+    -fx-background-radius:10;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    
+}
+
+
+.card{
+    -fx-border-color: -grigio-chiaro;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-width: 1; 
+    -fx-border-color: black;
+}
+
+.cardHome{
+    -fx-border-color: -grigio-chiaro;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-width: 1; 
+    -fx-border-color: black 
+}
+
+.greenButton{
+    -fx-background-color:  -verde;
+    -fx-background-radius:10;
+    -fx-border-color: -blu-scuro;
+    -fx-border-radius:  10;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.yellowButton{
+    -fx-background-color:-giallo;
+    -fx-background-radius:10;
+    -fx-border-color:-blu-scuro;
+    -fx-border-radius:10;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.redButton{
+    -fx-background-color:-rosso;
+    -fx-background-radius:10;
+    -fx-border-color:-blu-scuro;
+    -fx-border-radius:10;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+
 
