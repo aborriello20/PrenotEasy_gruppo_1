@@ -399,7 +399,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     }
 
     /**  
-     * @copydoc IntPrenotazioniDocenti::getPrenotazioniConDocente(Docente)
+     * @copydoc IntGestorePrenotazioni::getPrenotazioniConDocente(Docente)
      */
     @Override
     public List<Prenotazione> getPrenotazioniConDocente(Docente docente) {
