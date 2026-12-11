@@ -12,6 +12,8 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnOs;
+import org.junit.jupiter.api.condition.OS;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -150,25 +152,19 @@ public class GestoreCaricamentiTest {
 
     /**
      * @test
-     * @brief Metodo che testa carica(String, Caricabile) con parametri nulli, vuoti o percorso non leggibile
+     * @brief Metodo che testa carica(String, Caricabile) con parametri nulli, vuoti o percorso non leggibile.
      *
      * ID: TC-GCA-04
      * Test item: carica(String, Caricabile).
      * Input: GestoreCaricamenti.carica(null, destinazioneStub),
      *        GestoreCaricamenti.carica("", destinazioneStub),
      *        GestoreCaricamenti.carica(file.getPath(), null),
-     *        GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub),
-     *        file.setReadable(false),
-     *        GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
+     *        GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub).
      *
      * Oracolo: false == GestoreCaricamenti.carica(null, destinazioneStub),
      *          false == GestoreCaricamenti.carica("", destinazioneStub),
      *          false == GestoreCaricamenti.carica(file.getPath(), null),
-     *          false == GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub),
-     *          false == GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
-     * 
-     * @note l'ultimo test su windows fallisce, poichè il metodo setReadable(false) non funziona come dovrebbe.
-     *       in ogni caso, il metodo carica(String, Caricabile) ritorna false se non si hanno i permessi in lettura.
+     *          false == GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub).
      */
     @Test
     public void testCaricaParametriNonValidi() {
@@ -188,4 +184,26 @@ public class GestoreCaricamentiTest {
         file.setReadable(false);
         assertFalse(GestoreCaricamenti.carica(file.getPath(), destinazioneStub));
     }
+
+    /**
+     * @test
+     * @brief Metodo che testa carica(String, Caricabile) con percorso non leggibile.
+     *
+     * ID: TC-GCA-04.1
+     * Test item: carica(String, Caricabile).
+     * Input:   file.setReadable(false),
+     *          GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
+     *
+     * Oracolo: false == GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
+     * 
+     * @note questo test su windows fallisce, poichè il metodo setReadable(false) non toglie i .
+     *       In ogni caso, il metodo carica(String, Caricabile) ritorna false se non si hanno i permessi in lettura.
+     */
+    @Test
+    @DisabledOnOs(OS.WINDOWS)
+    public void caricaFileNonLeggibileTest() {
+        // provo a passare un file non leggibile
+        file.setReadable(false);
+        assertFalse(GestoreCaricamenti.carica(file.getPath(), destinazioneStub));
+}
 }
