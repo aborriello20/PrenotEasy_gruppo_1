@@ -110,5 +110,39 @@ and open the template in the editor.
     -fx-font-weight: bold;
 }
 
+.greenCardButton{
+    -fx-background-color:  -verde;
+    -fx-background-radius:20;
+    -fx-border-color: -blu-scuro;
+    -fx-border-radius:  20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.yellowCardButton{
+    -fx-background-color:-giallo;
+    -fx-background-radius:20;
+    -fx-border-color:-blu-scuro;
+    -fx-border-radius:20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.redCardButton{
+    -fx-background-color:-rosso;
+    -fx-background-radius:20;
+    -fx-border-color:-blu-scuro;
+    -fx-border-radius:20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+
+.toolBarButton:hover{
+    -fx-background-color:  -blu-scuro;
+    -fx-text-fill: white;
+}
+
+
 
 

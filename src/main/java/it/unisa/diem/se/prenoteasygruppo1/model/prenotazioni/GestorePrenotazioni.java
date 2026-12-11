@@ -399,7 +399,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     }
 
     /**  
-     * @copydoc IntPrenotazioniDocenti::getPrenotazioniConDocente(Docente)
+     * @copydoc IntGestorePrenotazioni::getPrenotazioniConDocente(Docente)
      */
     @Override
     public List<Prenotazione> getPrenotazioniConDocente(Docente docente) {
@@ -412,6 +412,19 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
         return al;
     }
 
+    /**  
+     * @copydoc IntGestorePrenotazioni::getPrenotazioniConAula(Aula)
+     */
+    @Override
+    public List<Prenotazione> getPrenotazioniConAula(Aula aula){
+        ArrayList<Prenotazione> al = new ArrayList<>(); 
+        for(Prenotazione p: this.getPrenotazioni()){
+            if(p.getAula().equals(aula))
+                al.add(p);
+        }
+        al.sort(new PrenotazioneComparator());
+        return al;
+    }
     /** 
      * @copydoc IntGestorePrenotazioni::isRicorrente(Prenotazione)
      */

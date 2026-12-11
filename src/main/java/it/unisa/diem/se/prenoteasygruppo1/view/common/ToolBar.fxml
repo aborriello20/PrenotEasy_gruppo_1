@@ -7,10 +7,8 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.shape.SVGPath?>
-<?import javafx.scene.Group?>
 
-<BorderPane fx:id="mainBorderPane" prefHeight="801.0" prefWidth="1244.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController">
+<BorderPane fx:id="mainBorderPane" prefHeight="801.0" prefWidth="1244.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController">
    <top>
       <StackPane prefHeight="69.0" prefWidth="850.0" styleClass="toolBar" BorderPane.alignment="CENTER">
          <padding>
@@ -20,7 +18,7 @@
             <Button fx:id="homeButton" mnemonicParsing="false" onAction="#apriHome" prefHeight="60.0" prefWidth="202.0" styleClass="toolBarButton" text="PrenotEasy" StackPane.alignment="CENTER_LEFT" />
             <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="0.0" prefHeight="58.0" prefWidth="874.0" spacing="10.0" StackPane.alignment="CENTER">
                <children>
-                  <HBox alignment="CENTER" prefHeight="58.0" prefWidth="181.0" styleClass="toolBarElement" HBox.hgrow="ALWAYS">
+                  <HBox alignment="CENTER" prefHeight="58.0" prefWidth="181.0" styleClass="toolBarButton" HBox.hgrow="ALWAYS">
                      <children>
                         <Button fx:id="prenotazioniButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#apriPrenotazioni" prefHeight="85.0" prefWidth="274.0" styleClass="toolBarButton" text="Prenotazioni">
                            <graphic>
@@ -29,7 +27,7 @@
                      </children>
                   </HBox>
                   <Separator orientation="VERTICAL" prefHeight="200.0" styleClass="toolBarSeparator" />
-                  <HBox alignment="CENTER" prefHeight="58.0" prefWidth="181.0" styleClass="toolBarElement" HBox.hgrow="ALWAYS">
+                  <HBox alignment="CENTER" prefHeight="58.0" prefWidth="181.0" styleClass="toolBarButton" HBox.hgrow="ALWAYS">
                      <children>
                         <Button fx:id="docentiButton" mnemonicParsing="false" onAction="#apriDocenti" prefHeight="85.0" prefWidth="300.0" styleClass="toolBarButton" text="Docenti">
                            <graphic>
@@ -38,7 +36,7 @@
                      </children>
                   </HBox>
                   <Separator orientation="VERTICAL" prefHeight="200.0" styleClass="toolBarSeparator" />
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="toolBarElement" HBox.hgrow="ALWAYS">
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="toolBarButton" HBox.hgrow="ALWAYS">
                      <children>
                         <ImageView fitHeight="61.0" fitWidth="63.0" pickOnBounds="true" preserveRatio="true" />
                         <Button fx:id="auleButton" mnemonicParsing="false" onAction="#apriAule" prefHeight="58.0" prefWidth="180.0" styleClass="toolBarButton" text="Aule" />

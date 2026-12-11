@@ -5,7 +5,6 @@
 package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniDocenti;
-import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -58,10 +57,6 @@ public class GestoreDocentiTest {
         ultimoDocenteRimosso = null;
 
         prenotazioniStub = new IntPrenotazioniDocenti() {
-            @Override
-            public List<Prenotazione> getPrenotazioniConDocente(Docente docente) {
-                return Collections.emptyList();
-            }
 
             @Override
             public boolean removePrenotazioni(Docente docente) {
