@@ -163,13 +163,23 @@ public interface IntGestorePrenotazioni {
     /**
      * @brief Restituisce le prenotazioni di un docente.
      *
-     * @pre @p docente != null
+     * @pre @p docente != null.
      *
-     * @param[in] docente docente di cui cercare le prenotazioni
-     * @return la lista delle prenotazioni del docente, vuota se non ne ha
+     * @param[in] docente docente di cui cercare le prenotazioni.
+     * @return la lista delle prenotazioni del docente, vuota se non ne ha.
      */
     List<Prenotazione> getPrenotazioniConDocente(Docente docente);
-    
+
+    /**
+     * @brief Restituisce le prenotazioni di una aula.
+     *
+     * @pre @p aula != null.
+     *
+     * @param[in] aula aula di cui cercare le prenotazioni.
+     * @return la lista delle prenotazioni dell'aula, vuota se non ne ha.
+     */
+    List<Prenotazione> getPrenotazioniConAula(Aula aula);
+
     /**
      * @brief Indica se una prenotazione fa parte di una ricorrenza.
      *
