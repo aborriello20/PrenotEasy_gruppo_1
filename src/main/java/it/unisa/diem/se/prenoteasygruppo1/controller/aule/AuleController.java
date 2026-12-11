@@ -3,8 +3,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.aule;
 
+import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleCardController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.NodoAlberoAule;
@@ -30,6 +31,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.IntControllerPrincipale;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 
 /**
  * FXML Controller class
@@ -132,6 +136,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {  
+        nomeRadioButton.setSelected(true);
+        
         edificioTitoloLabel.managedProperty().bind(edificioTitoloLabel.visibleProperty());
         edificioTitoloLabel.setVisible(false);
         
@@ -148,7 +154,6 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         pannelloLaterale.setVisible(false);
         
         modalitaModifica=false;
-        
     }   
     
     
@@ -160,7 +165,6 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     @Override
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
-        aggiornaAlbero();
         aggiornaCards();
     }
     
@@ -210,7 +214,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         Aula a = (Aula) obj;
         
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/AuleCard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/aule/AuleCard.fxml"));
             Parent card = loader.load();
                 
             auleCardController = loader.getController();
@@ -367,22 +371,29 @@ public class AuleController implements Initializable, IntControllerPrincipale {
             errorLabel.setVisible(true);
             return;
         }
-            errorLabel.setVisible(false);
+        errorLabel.setVisible(false);
            
-            if(modalitaModifica){
-                ok = gestoreApplicazione.getGestoreAule().modificaAula(aula, nome, edificio, piano, capienza);
-            } else {
-                ok = gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
-            }
+        if(modalitaModifica){
+            ok = gestoreApplicazione.getGestoreAule().modificaAula(aula, nome, edificio, piano, capienza);
+        } else {
+            ok = gestoreApplicazione.getGestoreAule().addAula(new Aula(codice,nome,edificio,piano,capienza));
+        }
             
-            if(!ok){
-                errorLabel.setText("Uno o più campi errati");
-                errorLabel.setVisible(true);
-            }
+        if(!ok){
+             errorLabel.setText("Uno o più campi errati");
+             errorLabel.setVisible(true);
+        }
             
-            aggiornaCards();
-            pannelloLaterale.setVisible(false);
-            separatoreLaterale.setVisible(false);
+        treeEdifici.getSelectionModel().clearSelection();
+        ultimoSelezionato=null;
+            
+        edificioTitoloLabel.setVisible(false);
+        pianoTitoloLabel.setVisible(false);
+            
+        tileAule.getChildren().clear();
+        aggiornaCards();
+        pannelloLaterale.setVisible(false);
+        separatoreLaterale.setVisible(false);
     }
     
     
@@ -412,11 +423,22 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     @Override
     public void rimuovi(Object obj){
         if(!(obj instanceof Aula)) return;
-        Aula aula = (Aula) obj;
+        Aula a = (Aula) obj;
+        gestoreApplicazione.getGestorePrenotazioni().removePrenotazioni(a);
+        gestoreApplicazione.getGestoreAule().removeAula(a);     
         
-        gestoreApplicazione.getGestoreAule().removeAula(aula);     //booleano, sfrutta il tipo di ritorno
-        aggiornaCards();    
+        treeEdifici.getSelectionModel().clearSelection();
+        ultimoSelezionato=null;
+            
+        edificioTitoloLabel.setVisible(false);
+        pianoTitoloLabel.setVisible(false);
+            
+        tileAule.getChildren().clear();
+        aggiornaCards();
+           
     }    
+    
+    
     
     /*RICERCA*/
     
@@ -437,19 +459,9 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         
         if(capienzaRadioButton.isSelected()){
             ricercaPerCapienza(input);
-            return;
-        }
-        ricercaGenerica(input);
-    }
-    
-    private void ricercaGenerica(String input){
-        tileAule.getChildren().clear();
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAule()){
-            if(a.getNome().equalsIgnoreCase(input)||a.getCodice().equalsIgnoreCase(input)||a.getCapienza() == Integer.parseInt(input)){
-                aggiungiCard(a);
-            }
         }
     }
+
     
     private void ricercaPerNome(String nome){
         tileAule.getChildren().clear();

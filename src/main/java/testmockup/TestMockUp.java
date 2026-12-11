@@ -13,8 +13,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import testmockup.controller.GestoreApplicazione;
-import testmockup.controller.ToolBarController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreCaricamenti;
 
 /**
  *
@@ -25,13 +26,27 @@ public class TestMockUp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         
-        GestorePrenotazioni gestorePrenotazioni = new GestorePrenotazioni("prenotazioni.csv");
-        GestoreDocenti gestoreDocenti = new GestoreDocenti(gestorePrenotazioni, "docenti.csv");
-        GestoreAule gestoreAule = new GestoreAule(gestorePrenotazioni, "aule.csv");
+        String fileDocenti="docenti.csv";
+        String filePrenotazioni="prenotazioni.csv";
+        String fileAule="aule.csv";
+        
+        GestorePrenotazioni gestorePrenotazioni = new GestorePrenotazioni(filePrenotazioni);
+        GestoreDocenti gestoreDocenti = new GestoreDocenti(gestorePrenotazioni, fileDocenti);
+        GestoreAule gestoreAule = new GestoreAule(gestorePrenotazioni, fileAule);
+        
+        gestorePrenotazioni.setRisolutori(gestoreAule, gestoreDocenti);
+        boolean recuperoDati = GestoreCaricamenti.carica(fileDocenti, gestoreDocenti)
+                  && GestoreCaricamenti.carica(fileAule, gestoreAule)
+                  && GestoreCaricamenti.carica(filePrenotazioni, gestorePrenotazioni);
+        
+        if (recuperoDati==false) {
+            System.out.println("Caricamento dei dati fallito: avvio annullato, i file non sono stati modificati, così da mantenerne l'integrità.");
+            System.exit(1);
+        }
         
         GestoreApplicazione gestoreApplicazione = new GestoreApplicazione(gestorePrenotazioni,gestoreDocenti,gestoreAule);
         
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ToolBar.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ToolBar.fxml"));
         Parent root = loader.load();
         
         ToolBarController controller = loader.getController();
@@ -41,6 +56,7 @@ public class TestMockUp extends Application {
         Scene scene = new Scene(root);
         stage.setTitle("PrenotEasy");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 

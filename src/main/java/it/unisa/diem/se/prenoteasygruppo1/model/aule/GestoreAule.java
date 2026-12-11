@@ -11,6 +11,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
  */
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreSalvataggi;
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniAule;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -139,6 +140,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         for (Edificio e: edifici) {
             aule.addAll(e.getAule());
         }
+        aule.sort(new AulaComparator());
         return aule;
     }
 
@@ -151,7 +153,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
                 auleConNome.add(a);
             }
         }
-        
+        auleConNome.sort(new AulaComparator());
         return auleConNome;
     }
 
@@ -165,6 +167,7 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
             }
         
         }
+        auleConCapienza.sort(new AulaComparator());
         return auleConCapienza;
     }
 
@@ -172,7 +175,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     public List<Aula> getAuleIn(String edificio) {
         for (Edificio e: edifici) {
             if (e.getNome().equals(edificio)) {
-                return e.getAule();
+                List<Aula> auleIn = e.getAule();
+                auleIn.sort(new AulaComparator());
+                return auleIn;
             }
         }
         return new ArrayList<>();
@@ -184,7 +189,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
                 if (e.getNome().equals(edificio)) {
                     Piano p = e.getPiano(piano);
                     if (p != null) {
-                        return p.getAule();
+                        List<Aula> auleIn = p.getAule();
+                        auleIn.sort(new AulaComparator());
+                        return auleIn;
                     }
                     return new ArrayList<>();
                 }
@@ -197,12 +204,15 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
                                          LocalTime oraFine) {
         List<Aula> disponibili = getAule();
         disponibili.removeAll(prenotazioni.getAuleOccupate(data, oraInizio, oraFine));
+        disponibili.sort(new AulaComparator());
         return disponibili;
     }
 
     @Override
     public List<Edificio> getEdifici() {
-        return edifici;
+        List<Edificio> edificiSorted = edifici;
+        edificiSorted.sort(new EdificioComparator());
+        return edificiSorted;
     }
 
     @Override

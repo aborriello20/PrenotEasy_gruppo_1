@@ -1,7 +1,8 @@
 
 
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.docenti;
 
+import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import java.io.IOException;
 import java.net.URL;
@@ -23,6 +24,9 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.IntControllerPrincipale;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 
 
 public class DocentiController implements Initializable, IntControllerPrincipale{
@@ -107,6 +111,8 @@ public class DocentiController implements Initializable, IntControllerPrincipale
       */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        nomeRadioButton.setSelected(true);
+        
         errorLabel.setVisible(false);
         errorLabel.managedProperty().bind(errorLabel.visibleProperty());
         pannelloLaterale.managedProperty().bind(pannelloLaterale.visibleProperty());
@@ -154,7 +160,7 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         if(!(obj instanceof Docente)) return;
         Docente d = (Docente) obj;   
         try{
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/DocentiCard.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/docenti/DocentiCard.fxml"));
                 Parent card = loader.load();
                 
                 docentiCardController = loader.getController();
@@ -347,8 +353,8 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     public void rimuovi(Object obj){
         if(!(obj instanceof Docente)) return;
         Docente d = (Docente) obj;
-        
-        gestoreApplicazione.getGestoreDocenti().removeDocente(d);     //booleano, sfrutta il tipo di ritorno
+        gestoreApplicazione.getGestorePrenotazioni().removePrenotazioni(d);
+        gestoreApplicazione.getGestoreDocenti().removeDocente(d); 
         aggiornaCards();     
     }
     
@@ -372,16 +378,6 @@ public class DocentiController implements Initializable, IntControllerPrincipale
             return;
         }
         
-    }
-    
-    private void ricercaGenerica(String input){
-        tileDocenti.getChildren().clear();
-        
-        for(Docente d : gestoreApplicazione.getGestoreDocenti().getDocenti()){
-            if(d.getNome().equalsIgnoreCase(input) || d.getCognome().equalsIgnoreCase(input) || d.getEmail().equalsIgnoreCase(input)){
-                aggiungiCard(d);
-            }
-        }
     }
     
     private void ricercaPerNome(String nome){

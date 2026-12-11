@@ -19,8 +19,10 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.Group?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.PrenotazioniController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -144,14 +146,17 @@
                      </children>
                   </HBox>
                   <Separator maxWidth="-Infinity" prefHeight="2.0" prefWidth="435.0" />
-                  <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="100.0">
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
                      <children>
                         <VBox prefHeight="100.0" prefWidth="164.0">
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Nome attività" />
+                                    <Label text="Nome attività">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <TextField fx:id="textInputNome" />
@@ -162,7 +167,10 @@
                               <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Tipo di attività" />
+                                    <Label text="Tipo di attività">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0">
@@ -179,50 +187,67 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="100.0">
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
                      <children>
-                        <VBox prefHeight="100.0" prefWidth="164.0">
+                        <VBox prefHeight="73.0" prefWidth="205.0">
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Docente" />
+                                    <Label text="Docente">
+                                       <font>
+                                          <Font size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
                                  <children>
-                                    <Label fx:id="docenteSelezionatoLabel" text="Label" />
-                                    <Button mnemonicParsing="false" onAction="#selezionaDocenteButtonPressed" text="Cerca Docente" />
+                                    <VBox prefHeight="42.0" prefWidth="173.0" spacing="15.0">
+                                       <children>
+                                          <Label fx:id="docenteSelezionatoLabel" prefHeight="17.0" prefWidth="115.0" text="Label" />
+                                          <Button mnemonicParsing="false" onAction="#selezionaDocenteButtonPressed" text="Cerca" />
+                                       </children>
+                                    </VBox>
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
-                        <VBox prefHeight="100.0" prefWidth="164.0">
+                        <VBox prefHeight="73.0" prefWidth="200.0">
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Aula" />
+                                    <Label text="Aula">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
                                  <children>
-                                    <Label fx:id="aulaSelezionataLabel" text="Label" />
-                                    <Button mnemonicParsing="false" onAction="#selezionaAulaButtonPressed" text="Cerca Aula" />
+                                    <VBox prefHeight="72.0" prefWidth="288.0" spacing="15.0">
+                                       <children>
+                                          <Label fx:id="aulaSelezionataLabel" prefHeight="17.0" prefWidth="180.0" text="Label" />
+                                          <Button fx:id="selezionaAulaButton" mnemonicParsing="false" onAction="#selezionaAulaButtonPressed" text="Cerca " />
+                                       </children>
+                                    </VBox>
                                  </children>
                               </HBox>
                            </children>
                         </VBox>
                      </children>
                   </HBox>
-                  <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="100.0">
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
                      <children>
                         <VBox prefHeight="100.0" prefWidth="164.0">
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Giorno" />
+                                    <Label text="Giorno">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
@@ -232,12 +257,15 @@
                               </HBox>
                            </children>
                         </VBox>
-                        <VBox prefHeight="100.0" prefWidth="164.0">
+                        <VBox fx:id="boxInputFineRicorrenza" prefHeight="100.0" prefWidth="164.0">
                            <children>
-                              <HBox fx:id="dateInputDataFine" alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
+                              <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Fine Ricorrenza" />
+                                    <Label text="Fine Ricorrenza">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
@@ -247,22 +275,20 @@
                               </HBox>
                            </children>
                         </VBox>
+                        <Button fx:id="ricorrenzaButton" mnemonicParsing="false" onAction="#ricorrenzaButtonPressed" text="Con ricorrenza" HBox.hgrow="ALWAYS" />
                      </children>
                   </HBox>
-                  <HBox prefHeight="25.0" prefWidth="314.0" spacing="100.0">
-                     <children>
-                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" />
-                        <HBox fx:id="errorLabelFineRicorrenza" alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="100.0">
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0">
                      <children>
                         <VBox prefHeight="100.0" prefWidth="164.0">
                            <children>
                               <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Ora Inizio" />
+                                    <Label text="Ora Inizio">
+                                       <font>
+                                          <Font name="System Bold" size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
@@ -283,7 +309,10 @@
                               <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="100.0">
                                  <children>
                                     <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                                    <Label text="Ora Fine" />
+                                    <Label text="Ora Fine">
+                                       <font>
+                                          <Font size="15.0" />
+                                       </font></Label>
                                  </children>
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="2.0">
@@ -306,12 +335,6 @@
                         <Font size="18.0" />
                      </font>
                   </Label>
-                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="100.0">
-                     <children>
-                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" />
-                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" />
-                     </children>
-                  </HBox>
                   <Separator maxWidth="-Infinity" prefHeight="32.0" prefWidth="432.0" />
                   <HBox alignment="CENTER" prefHeight="86.0" prefWidth="314.0" spacing="100.0">
                      <children>

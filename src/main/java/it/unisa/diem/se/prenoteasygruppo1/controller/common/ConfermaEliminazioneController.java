@@ -7,8 +7,11 @@
  * conferma o annullamento nella finestra di dialogo condivisa
  * @c ConfermaEliminazione.fxml.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 
+import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;

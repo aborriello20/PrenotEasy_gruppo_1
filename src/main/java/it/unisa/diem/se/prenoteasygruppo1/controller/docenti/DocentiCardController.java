@@ -7,7 +7,7 @@
  * dinamicamente nella vista @c Docenti.fxml 
 
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.docenti;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import java.io.IOException;
@@ -27,6 +27,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
 
 
 public class DocentiCardController implements Initializable {
@@ -179,7 +180,7 @@ public class DocentiCardController implements Initializable {
     @FXML
     private void eliminaDocenteButtonPressed(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
             ConfermaEliminazioneController eliminazioneController = loader.getController();

@@ -170,6 +170,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
                 docentiConNome.add(d);
             }
         }
+        docentiConNome.sort(new DocenteComparator());
         return docentiConNome;
     }
 
@@ -190,6 +191,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
                 docentiConCognome.add(d);
             }
         }
+        docentiConCognome.sort(new DocenteComparator());
         return docentiConCognome;
     }
 
@@ -198,6 +200,7 @@ public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
      */
     @Override
     public List<Docente> getDocenti() {
+        docenti.sort(new DocenteComparator());
         return docenti;
     }
 

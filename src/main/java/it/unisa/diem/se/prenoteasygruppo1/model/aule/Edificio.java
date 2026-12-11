@@ -66,7 +66,9 @@ public class Edificio implements NodoAlberoAule {
      */
     public List<Piano> getPiani() {
         
-        return new LinkedList<Piano>(piani.values());
+        List<Piano> pianiSorted = new LinkedList<>(piani.values());
+        pianiSorted.sort(new PianoComparator());
+        return pianiSorted;
     }
 
     /**
@@ -175,6 +177,19 @@ public class Edificio implements NodoAlberoAule {
     public List<NodoAlberoAule> getFigli() {
         
         return new ArrayList<NodoAlberoAule>(this.piani.values());
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || !obj.getClass().equals(getClass())) return false;
+
+        Edificio temp = (Edificio)obj;
+        return nome.equals(temp.nome);
+    }
+
+    @Override
+    public int hashCode() {
+        return nome.hashCode();
     }
     
     @Override

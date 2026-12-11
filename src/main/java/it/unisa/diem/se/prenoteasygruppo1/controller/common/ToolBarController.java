@@ -3,11 +3,15 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
+import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
-import testmockup.controller.MenuController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.MenuController;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -21,6 +25,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -44,6 +50,8 @@ public class ToolBarController implements Initializable {
     private Button docentiButton;
     @FXML
     private Button auleButton;
+    @FXML
+    private ImageView prenotazioniImage;
 
     /**
     * @brief Inizializza il controller della barra di navigazione e carica la schermata iniziale.
@@ -67,7 +75,7 @@ public class ToolBarController implements Initializable {
     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        caricaVista("Menu.fxml");
+        caricaVista("common/Menu.fxml");
     }
     
     
@@ -93,7 +101,7 @@ public class ToolBarController implements Initializable {
     */
     @FXML
     public void apriPrenotazioni(ActionEvent event) {
-        caricaVista("Prenotazioni.fxml");
+        caricaVista("prenotazioni/Prenotazioni.fxml");
     }
     
     
@@ -118,7 +126,7 @@ public class ToolBarController implements Initializable {
 
     @FXML
     public void apriHome(ActionEvent event) {
-        caricaVista("Menu.fxml");
+        caricaVista("common/Menu.fxml");
     }
     
     
@@ -165,7 +173,7 @@ public class ToolBarController implements Initializable {
 
     private Object caricaVista(String fxml) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/" + fxml));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/" + fxml));
             Parent vista = loader.load();
 
             Object controller = loader.getController();
@@ -200,7 +208,7 @@ public class ToolBarController implements Initializable {
     }
     
     public void apriPrenotazioniDocente(Docente docente){
-        Object controller = caricaVista("Prenotazioni.fxml");
+        Object controller = caricaVista("prenotazioni/Prenotazioni.fxml");
         
         if(controller instanceof PrenotazioniController){
             ((PrenotazioniController) controller).ricercaPerDocente(docente.getEmail());
@@ -208,7 +216,7 @@ public class ToolBarController implements Initializable {
     }
     
     public void apriPrenotazioniAula(Aula aula){
-        Object controller = caricaVista("Prenotazioni.fxml");
+        Object controller = caricaVista("prenotazioni/Prenotazioni.fxml");
         
         if(controller instanceof PrenotazioniController){
             ((PrenotazioniController) controller).ricercaPerAula(aula.getCodice());
@@ -217,7 +225,7 @@ public class ToolBarController implements Initializable {
     
     public Aula selezionaAula(){
         try{
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/Aule.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/aule/Aule.fxml"));
             Parent root = loader.load();
             AuleController c = loader.getController();
             
@@ -250,7 +258,7 @@ public class ToolBarController implements Initializable {
     
     public Docente selezionaDocente() {
     try {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/Docenti.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/docenti/Docenti.fxml"));
         Parent root = loader.load();
         DocentiController c = loader.getController();
 
@@ -301,7 +309,7 @@ public class ToolBarController implements Initializable {
     */
     @FXML
     public void apriDocenti(ActionEvent event) {
-        caricaVista("Docenti.fxml");
+        caricaVista("docenti/Docenti.fxml");
     }
 
     
@@ -326,7 +334,7 @@ public class ToolBarController implements Initializable {
     */
     @FXML
     public void apriAule(ActionEvent event) {
-        caricaVista("Aule.fxml");
+        caricaVista("aule/Aule.fxml");
     }
     
     

@@ -15,8 +15,10 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.Group?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="testmockup.controller.DocentiController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -48,12 +50,12 @@
 
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <children>
-                                    <RadioButton fx:id="emailRadioButton" text="Email">
+                                    <RadioButton fx:id="nomeRadioButton" text="Nome">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="ricercaRadio" />
                                  </toggleGroup></RadioButton>
                                     <RadioButton fx:id="cognomeRadioButton" text="Cognome" toggleGroup="$ricercaRadio" />
-                                    <RadioButton fx:id="nomeRadioButton" text="Nome" toggleGroup="$ricercaRadio" />
+                                    <RadioButton fx:id="emailRadioButton" text="Email" toggleGroup="$ricercaRadio" />
                                 </children>
                             </HBox>
                         </children>

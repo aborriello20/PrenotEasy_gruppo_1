@@ -6,7 +6,7 @@
  * della gestione delle interazioni utente relative a una singola scheda
  * prenotazione caricata dinamicamente nella vista @c Prenotazioni.fxml.
  */
-package testmockup.controller;
+package it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.io.IOException;
@@ -23,7 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import testmockup.controller.PrenotazioniController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
 
 
 public class PrenotazioniCardController implements Initializable {
@@ -49,6 +49,10 @@ public class PrenotazioniCardController implements Initializable {
     private Label dataLabel;
     @FXML
     private Label oraLabel;
+    @FXML
+    private Label ricorrenzaLabel;
+    @FXML
+    private Label infoRicorrenzaLabel;
     
     
     /**
@@ -140,7 +144,7 @@ public class PrenotazioniCardController implements Initializable {
     private void rimuoviButtonPressed(ActionEvent event) {
         System.out.println("Tasto premuto");
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/testmockup/view/ConfermaEliminazione.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();
@@ -170,10 +174,20 @@ public class PrenotazioniCardController implements Initializable {
         docenteNomeCognomeLabel.setText(p.getDocente().getNome()+ " "+p.getDocente().getCognome());
         aulaNomeCodiceLabel.setText(p.getAula().getEtichetta());
         
-       dataLabel.setText(String.valueOf(p.getData()));
-       oraLabel.setText(String.valueOf(p.getOraInizio())+" - "+String.valueOf(p.getOraFine()));
+        dataLabel.setText(String.valueOf(p.getData()));
+        oraLabel.setText(String.valueOf(p.getOraInizio())+" - "+String.valueOf(p.getOraFine()));
        
+        if(controller.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(p)){
+            ricorrenzaLabel.setText("Ricorrenza\nSettimanale");
+            infoRicorrenzaLabel.setText("Dal "+p.getData()+"\nfino al "+controller.getGestoreApplicazione().getGestorePrenotazioni().fineRicorrenza(p));
+            //modifica icona
+            return card;
+        }
         
+        
+        ricorrenzaLabel.setText("Singola");
+        infoRicorrenzaLabel.setText("");
+        //modifica icona
         return card;
     }
 }

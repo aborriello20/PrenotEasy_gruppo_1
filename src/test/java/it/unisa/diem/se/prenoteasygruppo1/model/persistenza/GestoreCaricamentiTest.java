@@ -166,6 +166,9 @@ public class GestoreCaricamentiTest {
      *          false == GestoreCaricamenti.carica(file.getPath(), null),
      *          false == GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub),
      *          false == GestoreCaricamenti.carica(file.getPath(), destinazioneStub).
+     * 
+     * @note l'ultimo test su windows fallisce, poichè il metodo setReadable(false) non funziona come dovrebbe.
+     *       in ogni caso, il metodo carica(String, Caricabile) ritorna false se non si hanno i permessi in lettura.
      */
     @Test
     public void testCaricaParametriNonValidi() {
