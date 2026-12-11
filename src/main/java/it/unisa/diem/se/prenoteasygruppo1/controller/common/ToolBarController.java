@@ -211,7 +211,7 @@ public class ToolBarController implements Initializable {
         Object controller = caricaVista("prenotazioni/Prenotazioni.fxml");
         
         if(controller instanceof PrenotazioniController){
-            ((PrenotazioniController) controller).ricercaPerDocente(docente.getEmail());
+            ((PrenotazioniController) controller).ricercaPerDocente(docente);
         }
     }
     
@@ -219,7 +219,7 @@ public class ToolBarController implements Initializable {
         Object controller = caricaVista("prenotazioni/Prenotazioni.fxml");
         
         if(controller instanceof PrenotazioniController){
-            ((PrenotazioniController) controller).ricercaPerAula(aula.getCodice());
+            ((PrenotazioniController) controller).ricercaPerAula(aula);
         }
     }
     

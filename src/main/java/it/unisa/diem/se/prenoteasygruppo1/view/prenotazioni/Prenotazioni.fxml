@@ -19,10 +19,8 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.shape.SVGPath?>
-<?import javafx.scene.Group?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -68,8 +66,10 @@
                     <!-- Seconda riga: ricerca e pulsanti -->
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
-
-                            <TextField fx:id="searchbar" maxWidth="Infinity" onAction="#cercaPrenotazione" prefHeight="26.0" prefWidth="569.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
+                        <Button fx:id="bottoneCercaDocenti" mnemonicParsing="false" onAction="#cercaDocenteButtonPressed" text="Cerca" />
+                        <Label fx:id="docenteCercatoLabel" text="Label" />
+                        <Button fx:id="bottoneCercaAule" mnemonicParsing="false" onAction="#cercaAulaButtonPressed" text="Cerca" />
+                        <Label fx:id="aulaCercataLabel" text="Label" />
                         <HBox fx:id="ricercaPerDataBox" alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="637.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Data: " />
