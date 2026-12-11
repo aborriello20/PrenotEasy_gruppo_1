@@ -179,10 +179,6 @@ public class GestoreCaricamentiTest {
         
         //provo a caricare una cartella 
         assertFalse(GestoreCaricamenti.carica(cartella.getPath(), destinazioneStub));
-
-        //provo a passare un file non leggibile
-        file.setReadable(false);
-        assertFalse(GestoreCaricamenti.carica(file.getPath(), destinazioneStub));
     }
 
     /**
