@@ -1,4 +1,3 @@
-package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 /**
  * @file TipoAttivita.java
  * @brief Questo file contiene la definizione dell'enumerazione TipoAttivita.
@@ -6,6 +5,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
  * @details Rappresenta le diverse tipologie di attività didattiche o eventi
  * per le quali è possibile effettuare una prenotazione nel sistema PrenotEasy.
  */
+package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 
 /**
  * @brief Enumerazione che definisce le tipologie di attività prenotabili. 
