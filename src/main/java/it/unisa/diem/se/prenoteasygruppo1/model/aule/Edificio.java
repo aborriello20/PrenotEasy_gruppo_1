@@ -5,10 +5,7 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
-/**
- *
- * @author Antonio
- */
+
 
 import java.util.*;
 

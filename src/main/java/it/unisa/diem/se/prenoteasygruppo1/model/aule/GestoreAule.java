@@ -5,10 +5,7 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 
-/**
- *
- * @author Antonio
- */
+
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreSalvataggi;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
