@@ -7,9 +7,8 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.shape.SVGPath?>
-<?import javafx.scene.Group?>
+<?import javafx.scene.text.Font?>
 
 <HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="170.0" maxWidth="362.0" minHeight="170.0" minWidth="362.0" prefHeight="170.0" prefWidth="362.0" spacing="14.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController">
    <padding>
@@ -65,25 +64,26 @@
          <children>
             <Button fx:id="prenotazioniButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#cercaPrenotazionePerDocente" prefHeight="32.0" prefWidth="32.0" styleClass="btn-calendar">
                <graphic>
-                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
+                  <SVGPath content="M5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Zm7,6q-0.42,0-0.71-0.29Q11,13.43 11,13t0.29-0.71T12,12t0.71,0.29T13,13t-0.29,0.71T12,14ZM7.29,13.71Q7,13.43 7,13t0.29-0.71T8,12t0.71,0.29T9,13T8.71,13.71T8,14q-0.42,0-0.71-0.29ZM16,14q-0.42,0-0.71-0.29Q15,13.43 15,13t0.29-0.71T16,12q0.43,0 0.71,0.29T17,13t-0.29,0.71T16,14Zm-4,4q-0.42,0-0.71-0.29Q11,17.43 11,17t0.29-0.71T12,16t0.71,0.29T13,17t-0.29,0.71T12,18ZM7.29,17.71Q7,17.43 7,17t0.29-0.71T8,16t0.71,0.29T9,17T8.71,17.71T8,18q-0.42,0-0.71-0.29ZM16,18q-0.42,0-0.71-0.29Q15,17.43 15,17t0.29-0.71T16,16q0.43,0 0.71,0.29T17,17t-0.29,0.71T16,18Z" scaleX="0.75" scaleY="0.75" />
                </graphic>
             </Button>
             <Button fx:id="modificaDocenteButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#modificaDocenteButtonPressed" prefHeight="32.0" prefWidth="32.0" styleClass="btn-edit">
                <graphic>
-                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
+                  <SVGPath content="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z" scaleX="0.75" scaleY="0.75" />
                </graphic>
             </Button>
             <Button fx:id="eliminaDocenteButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#eliminaDocenteButtonPressed" prefHeight="32.0" prefWidth="32.0" styleClass="btn-delete">
                <graphic>
-                  <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" />
+                  <SVGPath content="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z" scaleX="0.75" scaleY="0.75" />
                </graphic>
             </Button>
          </children>
       </VBox>
-      <Button fx:id="selezionatoButton" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="32.0" prefWidth="89.0" text="Seleziona">
-         <font>
-            <Font size="1.0" />
-         </font></Button>
+      <Button fx:id="selezionatoButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="32.0" prefWidth="32.0" styleClass="greenButton">
+         <graphic>
+            <SVGPath content="M9.55,18L3.85,12.3L5.27,10.88L9.55,15.15L18.73,5.98L20.15,7.4L9.55,18Z" scaleX="0.75" scaleY="0.75" />
+         </graphic>
+      </Button>
    </children>
    <effect>
       <ColorAdjust />
