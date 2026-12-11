@@ -526,7 +526,10 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         if (d != null) {
             docenteCercato = d;
             docenteCercatoLabel.setText(d.getCognome() + " " + d.getNome());
-            // nuova riga
+            this.tilePrenotazioni.getChildren().clear();
+            for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioniConDocente(d)){
+                aggiungiCard(p);
+            }
         }
     }
 
@@ -536,7 +539,10 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         if (a != null) {
             aulaCercata = a;
             aulaCercataLabel.setText(a.getNome() + " - " + a.getCodice());
-            // nuova riga
+            this.tilePrenotazioni.getChildren().clear();
+            for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioniConAula(a)){
+                aggiungiCard(p);
+            }
         }
     }
 
