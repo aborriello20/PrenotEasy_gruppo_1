@@ -204,4 +204,62 @@ public class PianoTest {
     public void testToString(){
         assertEquals("Piano " + NUMERO, PIANO.toString());
     }
+
+    /**
+     * @test
+     * @brief Metodo che testa equals()
+     *
+     * ID: TC-PIA-05
+     * Test item: PIANO.equals().
+     * Input:   NUMERO = 1,
+     *          PIANO = new Piano(NUMERO),
+     *          AULA1 = new Aula("CODICE1", "NOME1", "EDIFICIO1", 1, 101),
+     *          AULA2 = new Aula("CODICE2", "NOME2", "EDIFICIO2", 1, 102),
+     *          AULA3 = new Aula("CODICE3", "NOME3", "EDIFICIO3", 1, 104),
+     *          PIANO.equals(PIANO),
+     *          PIANO.equals(new Piano(-130948023)),
+     *          PIANO.equals(null)),
+     *          PIANO.equals(PIANO.getNumero()).
+     *          
+     * Oracolo: true == PIANO.equals(PIANO),
+     *          false == PIANO.equals(new Piano(-130948023)),
+     *          false == PIANO.equals(null),
+     *          false == PIANO.equals(PIANO.getNumero()).
+     */
+    @Test
+    public void testEquals(){
+        assertTrue(PIANO.equals(PIANO));
+        assertFalse(PIANO.equals(new Piano(-130948023)));
+        assertFalse(PIANO.equals(null));
+        assertFalse(PIANO.equals(PIANO.getNumero()));
+    }
+
+    /**
+     * @test
+     * @brief Metodo che testa equals()
+     *
+     * ID: TC-PIA-05
+     * Test item: PIANO.hashCode().
+     * Input:   NUMERO = 1,
+     *          PIANO = new Piano(NUMERO),
+     *          AULA1 = new Aula("CODICE1", "NOME1", "EDIFICIO1", 1, 101),
+     *          AULA2 = new Aula("CODICE2", "NOME2", "EDIFICIO2", 1, 102),
+     *          AULA3 = new Aula("CODICE3", "NOME3", "EDIFICIO3", 1, 104),
+     *          PIANO.hashCode(),
+     *          new Piano(NUMERO).hashCode(),
+     *          Integer.hashCode(NUMERO),
+     *          new Piano(NUMERO + 1).hashCode().
+     *          
+     * Oracolo: PIANO.hashCode() == PIANO.hashCode(),
+     *          PIANO.hashCode() == new Piano(NUMERO).hashCode(),
+     *          assertEquals(PIANO.hashCode() == Integer.hashCode(NUMERO),
+     *          assertNotEquals(PIANO.hashCode() != new Piano(NUMERO + 1).hashCode().
+     */
+    @Test
+    public void testHashCode(){
+        assertEquals(PIANO.hashCode(), PIANO.hashCode());
+        assertEquals(PIANO.hashCode(), new Piano(NUMERO).hashCode());
+        assertEquals(PIANO.hashCode(), Integer.hashCode(NUMERO));
+        assertNotEquals(PIANO.hashCode(), new Piano(NUMERO + 1).hashCode());
+    }
 }
