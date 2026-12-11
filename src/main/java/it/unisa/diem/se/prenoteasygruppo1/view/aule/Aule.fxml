@@ -105,7 +105,7 @@
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <TreeView fx:id="treeEdifici" maxWidth="-Infinity" onMouseClicked="#gestisciSelezioneAlbero" prefHeight="468.0" prefWidth="270.0" showRoot="false">
+            <TreeView fx:id="treeEdifici" maxWidth="-Infinity" minWidth="200.0" onMouseClicked="#gestisciSelezioneAlbero" prefHeight="468.0" prefWidth="200.0" showRoot="false">
                <styleClass>
                   <String fx:value="scrittaBold" />
                   <String fx:value="font18" />
@@ -146,7 +146,7 @@
                <children>
                   <Separator orientation="VERTICAL" prefHeight="438.0" prefWidth="0.0" />
                </children></VBox>
-            <VBox fx:id="pannelloLaterale" alignment="TOP_CENTER" maxWidth="-Infinity" prefHeight="468.0" prefWidth="500.0" spacing="50.0">
+            <VBox fx:id="pannelloLaterale" alignment="TOP_CENTER" maxWidth="-Infinity" prefHeight="468.0" prefWidth="500.0" spacing="12.0">
                <children>
                   <HBox alignment="CENTER_LEFT" prefHeight="78.0" prefWidth="268.0">
                      <children>
@@ -186,7 +186,7 @@
                                  </styleClass>
                               </Label>
                               <TextField fx:id="textInputCodice" prefHeight="26.0" prefWidth="289.0" />
-                              <HBox prefHeight="38.0" prefWidth="315.0" />
+                              <HBox prefHeight="20.0" prefWidth="315.0" />
                            </children>
                         </VBox>
                      </children>
@@ -213,7 +213,7 @@
                                  </styleClass>
                               </Label>
                               <TextField fx:id="textInputNome" prefHeight="26.0" prefWidth="232.0" />
-                              <HBox prefHeight="100.0" prefWidth="200.0" />
+                              <HBox prefHeight="20.0" prefWidth="200.0" />
                            </children>
                         </VBox>
                      </children>
@@ -244,7 +244,7 @@
                                              </styleClass>
                                           </Label>
                                           <TextField fx:id="textInputEdificio" />
-                                          <HBox prefHeight="100.0" prefWidth="200.0" />
+                                          <HBox prefHeight="20.0" prefWidth="200.0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -272,7 +272,7 @@
                                              </styleClass>
                                           </Label>
                                           <TextField fx:id="textInputPiano" />
-                                          <HBox prefHeight="100.0" prefWidth="200.0" />
+                                          <HBox prefHeight="20.0" prefWidth="200.0" />
                                        </children>
                                     </VBox>
                                  </children>
@@ -303,7 +303,7 @@
                                  </styleClass>
                               </Label>
                               <TextField fx:id="textInputCapienza" promptText="Rossi" />
-                              <HBox prefHeight="100.0" prefWidth="200.0" />
+                              <HBox prefHeight="20.0" prefWidth="200.0" />
                            </children>
                         </VBox>
                      </children>
@@ -320,8 +320,8 @@
                   <Separator maxWidth="-Infinity" prefHeight="0.0" prefWidth="480.0" />
                   <HBox alignment="CENTER" prefHeight="141.0" prefWidth="500.0" spacing="150.0">
                      <children>
-                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="58.0" prefWidth="140.0" text="Annulla" />
-                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="58.0" prefWidth="140.0" styleClass="greenButton" text="Aggiungi" />
+                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="30.0" prefWidth="140.0" text="Annulla" />
+                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="30.0" prefWidth="140.0" styleClass="greenButton" text="Aggiungi" />
                      </children>
                   </HBox>
                </children>
