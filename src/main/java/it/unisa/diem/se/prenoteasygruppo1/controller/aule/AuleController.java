@@ -154,7 +154,6 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         pannelloLaterale.setVisible(false);
         
         modalitaModifica=false;
-        
     }   
     
     
@@ -166,7 +165,6 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     @Override
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
-        aggiornaAlbero();
         aggiornaCards();
     }
     

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -16,8 +17,6 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.shape.SVGPath?>
-<?import javafx.scene.Group?>
 
 <BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController">
    
@@ -45,6 +44,10 @@
                                 <font>
                                     <Font size="36.0" />
                                 </font>
+                           <styleClass>
+                              <String fx:value="scrittaBold" />
+                              <String fx:value="font36" />
+                           </styleClass>
                             </Label>
 
                             <Separator orientation="VERTICAL" prefHeight="35.0" />
@@ -54,9 +57,21 @@
                                     <RadioButton fx:id="nomeRadioButton" text="Nome">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="ricercaRadio" />
-                                 </toggleGroup></RadioButton>
-                                    <RadioButton fx:id="codiceRadioButton" text="Codice" toggleGroup="$ricercaRadio" />
-                                    <RadioButton fx:id="capienzaRadioButton" text="Capienza" toggleGroup="$ricercaRadio" />
+                                 </toggleGroup>
+                                 <styleClass>
+                                    <String fx:value="scrittaSemplice" />
+                                    <String fx:value="font12" />
+                                 </styleClass></RadioButton>
+                                    <RadioButton fx:id="codiceRadioButton" text="Codice" toggleGroup="$ricercaRadio">
+                                 <styleClass>
+                                    <String fx:value="scrittaBold" />
+                                    <String fx:value="font12" />
+                                 </styleClass></RadioButton>
+                                    <RadioButton fx:id="capienzaRadioButton" text="Capienza" toggleGroup="$ricercaRadio">
+                                 <styleClass>
+                                    <String fx:value="scrittaSemplice" />
+                                    <String fx:value="font12" />
+                                 </styleClass></RadioButton>
                                 </children>
                             </HBox>
                         </children>
@@ -78,6 +93,10 @@
                <font>
                   <Font size="18.0" />
                </font>
+               <styleClass>
+                  <String fx:value="greenButton" />
+                  <String fx:value="font18" />
+               </styleClass>
             </Button>
 
         </children>
@@ -86,7 +105,11 @@
    <center>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <TreeView fx:id="treeEdifici" maxWidth="-Infinity" onMouseClicked="#gestisciSelezioneAlbero" prefHeight="468.0" prefWidth="220.0" showRoot="false" />
+            <TreeView fx:id="treeEdifici" maxWidth="-Infinity" onMouseClicked="#gestisciSelezioneAlbero" prefHeight="468.0" prefWidth="270.0" showRoot="false">
+               <styleClass>
+                  <String fx:value="scrittaBold" />
+                  <String fx:value="font18" />
+               </styleClass></TreeView>
             <Separator orientation="VERTICAL" prefHeight="200.0" />
             <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
                <children>
@@ -96,17 +119,25 @@
                            <font>
                               <Font size="29.0" />
                            </font>
+                           <styleClass>
+                              <String fx:value="scrittaBold" />
+                              <String fx:value="font29" />
+                           </styleClass>
                         </Label>
                         <Label fx:id="pianoTitoloLabel" text=" &gt;  Piano 1">
                            <font>
                               <Font size="29.0" />
                            </font>
+                           <styleClass>
+                              <String fx:value="scrittaBold" />
+                              <String fx:value="font29" />
+                           </styleClass>
                         </Label>
                      </children>
                   </HBox>
                   <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                      <content>
-                        <TilePane fx:id="tileAule" />
+                        <TilePane fx:id="tileAule" hgap="20.0" vgap="20.0" />
                      </content>
                   </ScrollPane>
                </children>
@@ -126,8 +157,12 @@
                         </ImageView>
                         <Label fx:id="titoloPannelloLaterale" text="Aggiungi aula">
                            <font>
-                              <Font size="25.0" />
+                              <Font size="29.0" />
                            </font>
+                           <styleClass>
+                              <String fx:value="scrittaBold" />
+                              <String fx:value="font29" />
+                           </styleClass>
                         </Label>
                      </children>
                   </HBox>
@@ -145,6 +180,10 @@
                                  <font>
                                     <Font size="20.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="scrittaBold" />
+                                    <String fx:value="font20" />
+                                 </styleClass>
                               </Label>
                               <TextField fx:id="textInputCodice" prefHeight="26.0" prefWidth="289.0" />
                               <HBox prefHeight="38.0" prefWidth="315.0" />
@@ -168,6 +207,10 @@
                                  <font>
                                     <Font size="20.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="scrittaBold" />
+                                    <String fx:value="font20" />
+                                 </styleClass>
                               </Label>
                               <TextField fx:id="textInputNome" prefHeight="26.0" prefWidth="232.0" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
@@ -195,6 +238,10 @@
                                              <font>
                                                 <Font size="18.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="scrittaBold" />
+                                                <String fx:value="font20" />
+                                             </styleClass>
                                           </Label>
                                           <TextField fx:id="textInputEdificio" />
                                           <HBox prefHeight="100.0" prefWidth="200.0" />
@@ -219,6 +266,10 @@
                                              <font>
                                                 <Font size="20.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="scrittaBold" />
+                                                <String fx:value="font20" />
+                                             </styleClass>
                                           </Label>
                                           <TextField fx:id="textInputPiano" />
                                           <HBox prefHeight="100.0" prefWidth="200.0" />
@@ -246,6 +297,10 @@
                                  <font>
                                     <Font size="20.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="scrittaBold" />
+                                    <String fx:value="font20" />
+                                 </styleClass>
                               </Label>
                               <TextField fx:id="textInputCapienza" promptText="Rossi" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
@@ -255,14 +310,18 @@
                   </HBox>
                   <Label fx:id="errorLabel" text="Label">
                      <font>
-                        <Font size="18.0" />
+                        <Font size="20.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="scrittaBold" />
+                        <String fx:value="font20" />
+                     </styleClass>
                   </Label>
                   <Separator maxWidth="-Infinity" prefHeight="0.0" prefWidth="480.0" />
                   <HBox alignment="CENTER" prefHeight="141.0" prefWidth="500.0" spacing="150.0">
                      <children>
                         <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="58.0" prefWidth="140.0" text="Annulla" />
-                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="58.0" prefWidth="140.0" text="Aggiungi" />
+                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="58.0" prefWidth="140.0" styleClass="greenButton" text="Aggiungi" />
                      </children>
                   </HBox>
                </children>
