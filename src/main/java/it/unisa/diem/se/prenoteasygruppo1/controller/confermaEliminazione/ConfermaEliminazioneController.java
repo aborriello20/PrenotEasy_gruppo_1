@@ -2,10 +2,10 @@
  * @file ConfermaEliminazioneController.java
  * @brief Questo file definisce il controller JavaFX associato alla finestra modale di conferma eliminazione.
  *
- * @details La classe @c ConfermaEliminazioneController, è responsabile
+ * @details La classe @c ConfermaEliminazioneController è responsabile
  * della configurazione dei testi e della gestione delle azioni di
- * conferma o annullamento nella finestra di dialogo condivisa
- * @c ConfermaEliminazione.fxml.
+ * conferma, eliminazione delle ricorrenze o annullamento nella finestra di
+ * dialogo condivisa @c ConfermaEliminazione.fxml.
  */
 package it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione;
 
@@ -29,7 +29,22 @@ import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-
+/**
+ * @class ConfermaEliminazioneController
+ * @brief Controller JavaFX per la finestra modale di conferma dell'eliminazione.
+ *
+ * @details Implementa @c Initializable per gestire la finestra di dialogo
+ * riutilizzabile destinata alla conferma della rimozione di un @c Docente,
+ * di un'@c Aula o di una @c Prenotazione (inclusa l'eventuale eliminazione
+ * delle ricorrenze), delegando l'operazione al rispettivo controller principale.
+ *
+ * @see DocentiController
+ * @see AuleController
+ * @see PrenotazioniController
+ * @see Docente
+ * @see Aula
+ * @see Prenotazione
+ */
 public class ConfermaEliminazioneController implements Initializable {
     
     private Docente docente=null;
@@ -57,19 +72,21 @@ public class ConfermaEliminazioneController implements Initializable {
     @FXML
     private Button eliminaRicorrenzeButton;
 
-/**
+    /**
      * @brief Inizializza il controller della finestra di conferma eliminazione.
      *
      * @details Il metodo viene invocato automaticamente da JavaFX dopo il
-     * caricamento del file @c ConfermaEliminazione.fxml. Non esegue
-     * ulteriori operazioni di inizializzazione.
+     * caricamento del file @c ConfermaEliminazione.fxml. Associa la proprietà
+     * @c managed del pulsante @c eliminaRicorrenzeButton alla sua proprietà
+     * @c visible e lo rende inizialmente invisibile.
      *
      * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
      *                alla classe radice, oppure @c null se non specificato.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,
      *               oppure @c null se non specificate.
      *
-     * @post Il controller della finestra di conferma risulta inizializzato.
+     * @post @c eliminaRicorrenzeButton risulta invisibile e non occupa spazio
+     *       nel layout.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -77,45 +94,121 @@ public class ConfermaEliminazioneController implements Initializable {
         eliminaRicorrenzeButton.setVisible(false);
     }   
     
+    /**
+     * @brief Imposta il docente candidato all'eliminazione.
+     *
+     * @param[in] docente Istanza di @c Docente da eliminare in caso di conferma.
+     *
+     * @post L'attributo @c docente referenzia il parametro passato.
+     *
+     * @see Docente
+     * @see setDocentiController(DocentiController)
+     */
     public void setDocente(Docente docente){
         this.docente=docente;
     }
+
+    /**
+     * @brief Imposta il riferimento al controller della gestione dei docenti.
+     *
+     * @param[in] controller Istanza di @c DocentiController a cui delegare la
+     *                       rimozione del docente.
+     *
+     * @post L'attributo @c docentiController referenzia il parametro passato.
+     *
+     * @see DocentiController
+     * @see setDocente(Docente)
+     */
     public void setDocentiController(DocentiController controller){
         docentiController=controller;
     }
     
+    /**
+     * @brief Imposta l'aula candidata all'eliminazione.
+     *
+     * @param[in] aula Istanza di @c Aula da eliminare in caso di conferma.
+     *
+     * @post L'attributo @c aula referenzia il parametro passato.
+     *
+     * @see Aula
+     * @see setAuleController(AuleController)
+     */
     public void setAula(Aula aula){
         this.aula=aula;
     }
+
+    /**
+     * @brief Imposta il riferimento al controller della gestione delle aule.
+     *
+     * @param[in] controller Istanza di @c AuleController a cui delegare la
+     *                       rimozione dell'aula.
+     *
+     * @post L'attributo @c auleController referenzia il parametro passato.
+     *
+     * @see AuleController
+     * @see setAula(Aula)
+     */
     public void setAuleController(AuleController controller){
         auleController=controller;
     }
     
+    /**
+     * @brief Imposta la prenotazione candidata all'eliminazione.
+     *
+     * @param[in] prenotazione Istanza di @c Prenotazione da eliminare in caso
+     *                         di conferma.
+     *
+     * @post L'attributo @c prenotazione referenzia il parametro passato.
+     *
+     * @see Prenotazione
+     * @see setPrenotazioniController(PrenotazioniController)
+     */
     public void setPrenotazione(Prenotazione prenotazione){
         this.prenotazione=prenotazione;
     }
+
+    /**
+     * @brief Imposta il riferimento al controller della gestione delle prenotazioni.
+     *
+     * @param[in] controller Istanza di @c PrenotazioniController a cui delegare
+     *                       la rimozione della prenotazione o delle sue ricorrenze.
+     *
+     * @post L'attributo @c prenotazioniController referenzia il parametro passato.
+     *
+     * @see PrenotazioniController
+     * @see setPrenotazione(Prenotazione)
+     */
     public void setPrenotazioniController(PrenotazioniController controller){
         this.prenotazioniController=controller;
     }
     
     /**
-     * @brief Configura i testi visualizzati nella finestra di conferma.
+     * @brief Configura i testi e i controlli visualizzati nella finestra di conferma.
      *
      * @details Imposta dinamicamente il titolo, la domanda principale e il testo
      * descrittivo della finestra modale, consentendo il riutilizzo della vista
      * @c ConfermaEliminazione.fxml per le diverse entità del dominio (docenti,
-     * aule e prenotazioni).
+     * aule e prenotazioni). Se @p controller è un'istanza di
+     * @c PrenotazioniCardController e la prenotazione impostata è ricorrente,
+     * rende visibile il pulsante @c eliminaRicorrenzeButton.
      *
      * @param[in] titolo Testo da assegnare all'intestazione della finestra di conferma.
      * @param[in] domanda Domanda di conferma da mostrare all'utente.
      * @param[in] descrizione Messaggio esplicativo sugli effetti dell'eliminazione.
+     * @param[in] controller Controller della card chiamante, utilizzato per
+     *                       verificare se abilitare l'eliminazione delle ricorrenze.
      *
-     * @pre I componenti FXML @c titoloLabel, @c domandaLabel e @c descrizioneLabel
-     *      devono essere stati inizializzati da JavaFX e non essere @c null.
+     * @pre I componenti FXML @c titoloLabel, @c domandaLabel, @c descrizioneLabel
+     *      e @c eliminaRicorrenzeButton devono essere inizializzati (non @c null);
+     *      se @p controller è un'istanza di @c PrenotazioniCardController,
+     *      @c prenotazioniController e i relativi gestori devono essere inizializzati.
      *
-     * @post Il testo di @c titoloLabel viene impostato a @p titolo.
-     * @post Il testo di @c domandaLabel viene impostato a @p domanda.
-     * @post Il testo di @c descrizioneLabel viene impostato a @p descrizione.
+     * @post Il testo di @c titoloLabel, @c domandaLabel e @c descrizioneLabel viene
+     *       aggiornato con i valori passati e @c eliminaRicorrenzeButton è visibile
+     *       solo se la prenotazione associata risulta ricorrente.
+     *
+     * @see PrenotazioniCardController
+     * @see PrenotazioniController
      */
     public void setView(String titolo, String domanda, String descrizione, Object controller){
         eliminaRicorrenzeButton.setVisible(false);
@@ -130,7 +223,7 @@ public class ConfermaEliminazioneController implements Initializable {
         descrizioneLabel.setText(descrizione);
     };
 
-/**
+    /**
      * @brief Annulla l'operazione di eliminazione e chiude la finestra modale.
      *
      * @details Gestisce la pressione del pulsante di annullamento invocando
@@ -150,22 +243,27 @@ public class ConfermaEliminazioneController implements Initializable {
 
     
     /**
-     * @brief Conferma l'operazione di eliminazione e chiude la finestra modale.
+     * @brief Conferma l'operazione di eliminazione dell'entità selezionata e chiude la finestra.
      *
-     * @details Gestisce la pressione del pulsante di conferma dell'eliminazione.
-     * Dopo l'esecuzione della logica di rimozione, richiama
-     * @ref chiudiFinestra(ActionEvent) per chiudere la finestra di dialogo.
+     * @details Verifica quale entità tra @c docente, @c aula e @c prenotazione
+     * è valorizzata (diversa da @c null), delega la rimozione al rispettivo
+     * controller (@ref DocentiController::rimuovi(Object),
+     * @ref AuleController::rimuovi(Object) o
+     * @ref PrenotazioniController::rimuovi(Object)) e infine chiude la finestra
+     * modale tramite @ref chiudiFinestra(ActionEvent).
      *
      * @param[in] event Evento generato dall'attivazione del pulsante di conferma.
      *
-     * @post Viene avviata l'operazione di eliminazione prevista e la finestra
-     *       modale viene chiusa.
+     * @pre Per ogni riferimento di entità non @c null (@c docente, @c aula o
+     *      @c prenotazione), il corrispondente controller deve essere stato
+     *      inizializzato (non @c null).
      *
-     * @note La logica effettiva di eliminazione dell'entità selezionata deve
-     *       ancora essere implementata. Nonostante l'identificatore del metodo
-     *       richiami il docente, l'handler è condiviso per tutte le richieste
-     *       di rimozione gestite dalla modale.
+     * @post L'entità impostata viene rimossa tramite il relativo controller e la
+     *       finestra modale viene chiusa.
      *
+     * @see DocentiController::rimuovi(Object)
+     * @see AuleController::rimuovi(Object)
+     * @see PrenotazioniController::rimuovi(Object)
      * @see chiudiFinestra(ActionEvent)
      */
     @FXML
@@ -204,13 +302,34 @@ public class ConfermaEliminazioneController implements Initializable {
      * @post La finestra modale corrente viene chiusa.
      *
      * @see annullaEliminazioneButtonPressed(ActionEvent)
-     * @see eliminaDocenteButtonPressed(ActionEvent)
+     * @see eliminaButtonPressed(ActionEvent)
+     * @see eliminaRicorrenzeButtonPressed(ActionEvent)
      */
     private void chiudiFinestra(ActionEvent event){
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
       stage.close();  
     }
 
+    /**
+     * @brief Conferma l'eliminazione dell'intera serie di prenotazioni ricorrenti e chiude la finestra.
+     *
+     * @details Se @c prenotazione non è @c null, delega la rimozione di tutte
+     * le ricorrenze associate invocando
+     * @ref PrenotazioniController::rimuoviRicorrenze(Prenotazione) e chiude
+     * infine la finestra modale tramite @ref chiudiFinestra(ActionEvent).
+     *
+     * @param[in] event Evento generato dall'attivazione del pulsante di
+     *                  eliminazione delle ricorrenze.
+     *
+     * @pre Se @c prenotazione non è @c null, @c prenotazioniController deve
+     *      essere stato inizializzato (non @c null).
+     *
+     * @post Se @c prenotazione non è @c null, vengono rimosse tutte le sue
+     *       ricorrenze e la finestra modale viene chiusa.
+     *
+     * @see PrenotazioniController::rimuoviRicorrenze(Prenotazione)
+     * @see chiudiFinestra(ActionEvent)
+     */
     @FXML
     private void eliminaRicorrenzeButtonPressed(ActionEvent event) {
         if(prenotazione !=null){
