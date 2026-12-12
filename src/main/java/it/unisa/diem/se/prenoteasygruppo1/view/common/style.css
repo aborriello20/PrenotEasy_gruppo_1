@@ -100,7 +100,14 @@ and open the template in the editor.
     -fx-scale-x: 3;
     -fx-scale-y: 3;
 }
-
+.logo{
+    -fx-fill: -blu-scuro;
+    -fx-stroke: -blu-scuro;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 3;
+    -fx-scale-y: 3;  
+}
 /* PULSANTE - HOVER */
 .toolbar-button:hover {
     -fx-background-color: -blu-scuro;
@@ -108,8 +115,13 @@ and open the template in the editor.
 }
 
 /* ICONA - HOVER */
-.toolbar-button:hover .toolbar-icon {
+.toolbar-button:hover .toolbar-icon{
     -fx-fill: transparent;
+    -fx-stroke: white;
+}
+
+.toolbar-button:hover .logo{
+    -fx-fill: white;
     -fx-stroke: white;
 }
 
@@ -120,10 +132,16 @@ and open the template in the editor.
 }
 
 /* ICONA - SELEZIONATA */
-.toolbar-button.selected .toolbar-icon {
+.toolbar-button.selected .toolbar-icon{
     -fx-fill: transparent;
     -fx-stroke: white;
 }
+
+.toolbar-button.selected .logo{
+    -fx-fill: white;
+    -fx-stroke: white;
+}
+
 .scrittaBold{
     -fx-text-fill: -blu-scuro;
     -fx-font-weight: bold;
@@ -441,11 +459,6 @@ and open the template in the editor.
     -fx-border-radius: 999;
 }
         
-
-
-.logoSvg {
-    -fx-fill: -blu-scuro;
-}
         
 
 .iconaToolBar {
