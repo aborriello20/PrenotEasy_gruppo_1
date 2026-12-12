@@ -17,7 +17,6 @@
       <Insets bottom="12.0" left="14.0" right="12.0" top="12.0" />
    </padding>
    <children>
-      <!-- Cerchio bianco con bordo blu e iniziale al centro -->
       <StackPane maxHeight="116.0" maxWidth="116.0" minHeight="116.0" minWidth="116.0" prefHeight="116.0" prefWidth="116.0" styleClass="avatar-circle">
          <children>
             <Circle fill="WHITE" radius="58.0" stroke="#2b3252" strokeType="INSIDE" strokeWidth="1.5" />
@@ -32,11 +31,8 @@
             </Label>
          </children>
       </StackPane>
-
-      <!-- Colonna centrale: Cognome, Nome, Email -->
-      <VBox alignment="CENTER_LEFT" minWidth="0.0" spacing="10.0" HBox.hgrow="ALWAYS">
+      <VBox alignment="CENTER_LEFT" minWidth="0.0" spacing="8.0" HBox.hgrow="ALWAYS">
          <children>
-            <!-- Badge blu con icona gruppo + Cognome -->
             <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="8.0" styleClass="biancoSuBlu">
                <padding>
                   <Insets bottom="5.0" left="8.0" right="10.0" top="5.0" />
@@ -58,8 +54,6 @@
                   </Label>
                </children>
             </HBox>
-
-            <!-- Riga Nome -->
             <HBox alignment="CENTER_LEFT" spacing="8.0">
                <padding>
                   <Insets left="8.0" right="4.0" />
@@ -85,8 +79,6 @@
                   </Label>
                </children>
             </HBox>
-
-            <!-- Riga Email -->
             <HBox alignment="CENTER_LEFT" spacing="8.0">
                <padding>
                   <Insets left="8.0" right="4.0" />
@@ -101,7 +93,7 @@
                         </Group>
                      </children>
                   </StackPane>
-                  <Label fx:id="emailLabel" maxWidth="Infinity" minWidth="0.0" text="mario@example.com" HBox.hgrow="ALWAYS">
+                  <Label fx:id="emailLabel" maxWidth="Infinity" minHeight="-Infinity" minWidth="0.0" text="mario@example.com" wrapText="true" HBox.hgrow="ALWAYS">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
@@ -114,8 +106,6 @@
             </HBox>
          </children>
       </VBox>
-
-      <!-- Colonna destra: 3 pulsanti circolari -->
       <VBox alignment="CENTER" spacing="8.0">
          <children>
             <Button fx:id="prenotazioniButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#cercaPrenotazionePerDocente" prefHeight="32.0" prefWidth="32.0" style="-fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;" styleClass="greenCardButton">
@@ -147,8 +137,6 @@
             </Button>
          </children>
       </VBox>
-
-      <!-- Pulsante selezione (gestito dal controller) -->
       <Button fx:id="selezionatoButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="32.0" prefWidth="32.0" style="-fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;" styleClass="greenCardButton">
          <graphic>
             <Group>
