@@ -26,7 +26,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 
 public class AuleCardController implements Initializable {
     private boolean modalitaSelezione = false;
@@ -188,12 +188,12 @@ public class AuleCardController implements Initializable {
     private void rimuoviButtonPressed(ActionEvent event) {
         System.out.println("Tasto premuto");
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ConfermaEliminazione.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/confermaEliminazione/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();
             
-            controllerEliminazione.setView("Rimuovi Aula", "Sei sicuro di voler eliminare l'aula?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questa aula.");
+            controllerEliminazione.setView("Rimuovi Aula", "Sei sicuro di voler eliminare l'aula?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questa aula.", this);
             
             controllerEliminazione.setAula(aula);
             controllerEliminazione.setAuleController(auleController);
@@ -234,8 +234,8 @@ public class AuleCardController implements Initializable {
         
         nomeLabel.setText(aula.getNome());
         codiceUnivocoLabel.setText(aula.getCodice());
-        edificioLabel.setText(aula.getEdificio());
-        pianoLabel.setText("Piano"+aula.getPiano());
+        edificioLabel.setText("Edificio: "+aula.getEdificio());
+        pianoLabel.setText("Piano: "+aula.getPiano());
         capienzaLabel.setText(String.valueOf(aula.getCapienza()));
         
         return card;

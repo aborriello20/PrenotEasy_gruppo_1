@@ -9,7 +9,7 @@
 package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.AulaComparator;
+//import it.unisa.diem.se.prenoteasygruppo1.model.aule.AulaComparator;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.RisolutoreAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.RisolutoreDocenti;
@@ -312,6 +312,47 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
         if (!flag) return false;
         return this.salva();
     }
+    
+    /** 
+     * @copydoc IntGestorePrenotazioni::removePrenotazioneESuccessive
+     */
+    @Override
+    public boolean removePrenotazioneESuccessive(Prenotazione p) {
+        int chiave = this.calcolaChiave(p);
+        ArrayList<Prenotazione> al = this.prenotazioni.get(chiave);
+        if (al == null) return false;
+
+        Docente doc = p.getDocente();
+        Aula a = p.getAula();
+        TipoAttivita ta = p.getTipoAttivita();
+        String na = p.getNomeAttivita();
+        LocalTime inizio = p.getOraInizio();
+        LocalTime fine = p.getOraFine();
+
+        List<Prenotazione> rimosse = new ArrayList<>();
+        LocalDate d = p.getData();
+        while (true) {
+            Prenotazione corrente = new Prenotazione(doc, a, ta, na, d, inizio, fine);
+            if (!al.remove(corrente)) break;
+            rimosse.add(corrente);
+            d = d.plusDays(7);
+        }
+
+        
+        if (rimosse.isEmpty()) return false;
+
+        if (al.isEmpty()) {
+            this.prenotazioni.remove(chiave);
+        }
+
+        if (!this.salva()) {
+            for (Prenotazione r : rimosse) {
+                this.inserisci(r);
+            }
+            return false;
+        }
+        return true;
+    }
  
 
     /**   
@@ -393,7 +434,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
             al.add(p.getAula());
         }
         List<Aula> alSorted = new LinkedList<Aula>(al);
-        alSorted.sort(new AulaComparator());
+        //alSorted.sort(new AulaComparator());
         return alSorted;
 
     }

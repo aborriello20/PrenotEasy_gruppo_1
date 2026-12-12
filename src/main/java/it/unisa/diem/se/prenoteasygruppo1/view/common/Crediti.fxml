@@ -11,15 +11,15 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="644.0" prefWidth="965.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="644.0" prefWidth="965.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
 
    <top>
-      <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="biancoSuBlu">
+      <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="biancoSuBlu">
          <padding>
             <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
          </padding>
          <children>
-            <SVGPath content="M40,60 C42,48 44,30 25,32" />
+            <SVGPath fx:id="infoIcon" content="M18 23l-1-0v-8.938c0-0.011-0.003-0.021-0.003-0.031s0.003-0.020 0.003-0.031c0-0.552-0.448-1-1-1h-2c-0.552 0-1 0.448-1 1s0.448 1 1 1h1v8h-1c-0.552 0-1 0.448-1 1s0.448 1 1 1h4c0.552 0 1-0.448 1-1s-0.448-1-1-1zM16 11c1.105 0 2-0.896 2-2s-0.895-2-2-2-2 0.896-2 2 0.896 2 2 2zM16-0c-8.836 0-16 7.163-16 16s7.163 16 16 16c8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 30.031c-7.72 0-14-6.312-14-14.032s6.28-14 14-14 14 6.28 14 14-6.28 14.032-14 14.032z" fill="WHITE" />
             <Label text="Informazioni sul Progetto &amp; Crediti" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="18.0" />
@@ -42,14 +42,14 @@
                <children>
                   <HBox>
                      <children>
-                        <SVGPath content="M40,60 C42,48 44,30 25,32" />
+                        <SVGPath fx:id="logoIcon" content="M40,60 C42,48 44,30 25,32" />
                         <Label text="PrenotEasy">
                            <font>
                               <Font name="System Bold" size="28.0" />
                            </font>
                            <styleClass>
                               <String fx:value="font28" />
-                              <String fx:value="sccrittaBold" />
+                              <String fx:value="scrittaBold" />
                            </styleClass>
                         </Label>
                      </children>

@@ -5,56 +5,59 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.SplitPane?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.18" orientation="VERTICAL" prefHeight="460.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.MenuController">
+<SplitPane fx:id="splitPane" dividerPositions="0.07699443413729128" orientation="VERTICAL" prefHeight="1080.0" prefWidth="1920.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.MenuController">
   <items>
-    <AnchorPane maxHeight="80.0" minHeight="80.0" minWidth="0.0" prefHeight="80.0" prefWidth="820.0" SplitPane.resizableWithParent="false">
+    <AnchorPane maxHeight="80.0" minHeight="80.0" minWidth="0.0" prefWidth="820.0" SplitPane.resizableWithParent="false">
          <children>
-            <HBox alignment="CENTER_LEFT" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="0.0">
+            <HBox alignment="CENTER_LEFT" layoutX="11.0" prefHeight="80.0" prefWidth="1887.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="0.0">
                <children>
-                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="550.0" spacing="10.0">
                      <children>
-                        <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                           </image>
-                        </ImageView>
+                        <SVGPath fx:id="homeIcon" content="M21.71,12.71a1,1,0,0,1-1.42,0L20,12.42V20.3A1.77,1.77,0,0,1,18.17,22H16a1,1,0,0,1-1-1V15.1a1,1,0,0,0-1-1H10a1,1,0,0,0-1,1V21a1,1,0,0,1-1,1H5.83A1.77,1.77,0,0,1,4,20.3V12.42l-.29.29a1,1,0,0,1-1.42,0,1,1,0,0,1,0-1.42l9-9a1,1,0,0,1,1.42,0l9,9A1,1,0,0,1,21.71,12.71Z" fill="#2b3252" scaleX="3.0" scaleY="3.0">
+                           <HBox.margin>
+                              <Insets />
+                           </HBox.margin></SVGPath>
                         <Label text="Home" textFill="#273043">
                            <font>
-                              <Font name="System Bold" size="32.0" />
+                              <Font name="System Bold" size="66.0" />
                            </font>
                            <styleClass>
                               <String fx:value="scrittaBold" />
-                              <String fx:value="font36" />
+                              <String fx:value="font60" />
                            </styleClass>
+                           <padding>
+                              <Insets left="25.0" />
+                           </padding>
                         </Label>
                      </children>
+                     <HBox.margin>
+                        <Insets left="40.0" />
+                     </HBox.margin>
                   </HBox>
-                  <Pane HBox.hgrow="ALWAYS" />
+                  <Pane prefHeight="80.0" prefWidth="917.0" HBox.hgrow="ALWAYS" />
                   <HBox alignment="CENTER_RIGHT">
                      <children>
-                        <Button fx:id="creditiButton" alignment="CENTER" mnemonicParsing="false" onAction="#apriCrediti" prefHeight="35.0" prefWidth="170.0" text="Crediti" textFill="WHITE">
+                        <Button fx:id="creditiButton" alignment="CENTER" mnemonicParsing="false" onAction="#apriCrediti" prefHeight="35.0" prefWidth="170.0" scaleX="1.3" scaleY="1.3" text=" Crediti" textFill="WHITE">
                            <font>
                               <Font name="System Bold" size="23.0" />
                            </font>
-                           <graphic>
-                              <ImageView fitHeight="35.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                                 </image>
-                              </ImageView>
-                           </graphic>
                            <styleClass>
                               <String fx:value="biancoSuBlu" />
                               <String fx:value="font23" />
                            </styleClass>
+                           <graphic>
+                              <SVGPath fx:id="creditiIcon" content="M18 23l-1-0v-8.938c0-0.011-0.003-0.021-0.003-0.031s0.003-0.020 0.003-0.031c0-0.552-0.448-1-1-1h-2c-0.552 0-1 0.448-1 1s0.448 1 1 1h1v8h-1c-0.552 0-1 0.448-1 1s0.448 1 1 1h4c0.552 0 1-0.448 1-1s-0.448-1-1-1zM16 11c1.105 0 2-0.896 2-2s-0.895-2-2-2-2 0.896-2 2 0.896 2 2 2zM16-0c-8.836 0-16 7.163-16 16s7.163 16 16 16c8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 30.031c-7.72 0-14-6.312-14-14.032s6.28-14 14-14 14 6.28 14 14-6.28 14.032-14 14.032z" fill="WHITE" />
+                           </graphic>
+                           <HBox.margin>
+                              <Insets right="40.0" />
+                           </HBox.margin>
                         </Button>
                      </children>
                   </HBox>
@@ -70,24 +73,26 @@
                <children>
                   <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" styleClass="cardHome" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" styleClass="biancoSuBlu">
+                        <HBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="591.0" spacing="10.0" styleClass="biancoSuBlu">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
                            <children>
-                              <ImageView fitHeight="53.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                                 </image>
-                              </ImageView>
+                              <SVGPath fx:id="prenotazioniIcon" content="M3 10H21M7 3V5M17 3V5M6.2 21H17.8C18.9201 21 19.4802 21 19.908 20.782C20.2843 20.5903 20.5903 20.2843 20.2843 20.2843 20.5903 20.2843 20.5903 20.2843 20.782 19.908C21 19.4802 21 18.9201 21 17.8V8.2C21 7.07989 21 6.51984 20.782 6.09202C20.5903 5.71569 20.2843 5.40973 19.908 5.21799C19.4802 5 18.9201 5 17.8 5H6.2C5.0799 5 4.51984 5 4.09202 5.21799C3.71569 5.40973 3.40973 5.71569 3.21799 6.09202C3 6.51984 3 7.07989 3 8.2V17.8C3 18.9201 3 19.4802 3.21799 19.908C3.40973 20.2843 3.71569 20.5903 4.09202 20.782C4.51984 21 5.07989 21 6.2 21Z" fill="TRANSPARENT" stroke="#f8f8f8" styleClass="iconaGrandeHome">
+                                 <HBox.margin>
+                                    <Insets left="70.0" />
+                                 </HBox.margin></SVGPath>
                               <Label text="Prenotazioni" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="30.0" />
                                  </font>
                                  <styleClass>
                                     <String fx:value="biancoSuBlu" />
-                                    <String fx:value="font30" />
+                                    <String fx:value="font60" />
                                  </styleClass>
+                                 <HBox.margin>
+                                    <Insets left="60.0" />
+                                 </HBox.margin>
                               </Label>
                            </children>
                         </HBox>
@@ -96,17 +101,21 @@
                               <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
                            </padding>
                            <children>
-                              <ImageView fitHeight="64.0" fitWidth="63.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                                 </image>
-                              </ImageView>
+                              <HBox alignment="CENTER" maxHeight="-Infinity" prefHeight="300.0" prefWidth="561.0">
+                                 <children>
+                                    <HBox alignment="CENTER" maxHeight="-Infinity" prefHeight="200.0" prefWidth="200.0" styleClass="boxViola">
+                                       <children>
+                                          <SVGPath fx:id="prenotazioniGrandeIcon" content="M3 10H21M7 3V5M17 3V5M6.2 21H17.8C18.9201 21 19.4802 21 19.908 20.782C20.2843 20.5903 20.5903 20.2843 20.2843 20.2843 20.5903 20.2843 20.5903 20.2843 20.782 19.908C21 19.4802 21 18.9201 21 17.8V8.2C21 7.07989 21 6.51984 20.782 6.09202C20.5903 5.71569 20.2843 5.40973 19.908 5.21799C19.4802 5 18.9201 5 17.8 5H6.2C5.0799 5 4.51984 5 4.09202 5.21799C3.71569 5.40973 3.40973 5.71569 3.21799 6.09202C3 6.51984 3 7.07989 3 8.2V17.8C3 18.9201 3 19.4802 3.21799 19.908C3.40973 20.2843 3.71569 20.5903 4.09202 20.782C4.51984 21 5.07989 21 6.2 21Z" styleClass="iconaInCardHome" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </HBox>
                               <Label text="Gestisci, visualizza e aggiungi nuove lezioni, esami, riunioni" textAlignment="CENTER" wrapText="true">
                                  <styleClass>
                                     <String fx:value="scrittaBold" />
-                                    <String fx:value="font20" />
+                                    <String fx:value="font25" />
                                  </styleClass></Label>
-                              <Button fx:id="prenotazioniButton" mnemonicParsing="false" onAction="#apriPrenotazioni" prefHeight="60.0" prefWidth="200.0" text="Vai a prenotazioni &gt;" textFill="WHITE">
+                              <Button fx:id="prenotazioniButton" mnemonicParsing="false" onAction="#apriPrenotazioni" prefHeight="60.0" prefWidth="200.0" scaleX="1.5" scaleY="1.5" text="Vai a prenotazioni &gt;" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="13.0" />
                                  </font>
@@ -120,43 +129,52 @@
                   </VBox>
                   <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" styleClass="cardHome" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" styleClass="biancoSuBlu">
+                        <HBox alignment="CENTER_LEFT" prefHeight="200.0" spacing="10.0" styleClass="biancoSuBlu">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
                            <children>
-                              <ImageView fitHeight="53.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                                 </image>
-                              </ImageView>
+                              <SVGPath fx:id="docentiIcon" content="M 12.005 11.729 C 14.165 11.729 16.023 9.801 16.023 7.289 C 16.023 4.808 14.155 2.969 12.005 2.969 C 9.856 2.969 7.987 4.848 7.987 7.309 C 7.987 9.801 9.856 11.729 12.005 11.729 Z M 5.697 21.030 H 18.313 C 19.890 21.030 20.453 20.578 20.453 19.695 C 20.453 17.103 17.208 13.527 12.005 13.527 C 6.792 13.527 3.547 17.103 3.547 19.695 C 3.547 20.578 4.110 21.030 5.697 21.030 Z" styleClass="iconaGrandeHome">
+                                 <HBox.margin>
+                                    <Insets left="70.0" />
+                                 </HBox.margin></SVGPath>
                               <Label text="Docenti" textFill="WHITE">
                                  <font>
                                     <Font size="30.0" />
                                  </font>
                                  <styleClass>
                                     <String fx:value="biancoSuBlu" />
-                                    <String fx:value="font30" />
+                                    <String fx:value="font60" />
                                  </styleClass>
+                                 <HBox.margin>
+                                    <Insets left="60.0" />
+                                 </HBox.margin>
                               </Label>
                            </children>
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
                         </HBox>
                         <VBox alignment="CENTER" spacing="20.0" VBox.vgrow="ALWAYS">
                            <padding>
                               <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
                            </padding>
                            <children>
-                              <ImageView fitHeight="64.0" fitWidth="63.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                                 </image>
-                              </ImageView>
+                              <HBox alignment="CENTER" maxHeight="-Infinity" prefHeight="300.0" prefWidth="561.0">
+                                 <children>
+                                    <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="200.0" prefWidth="200.0" styleClass="boxViola">
+                                       <children>
+                                          <SVGPath fx:id="docentiGrandeIcon" content="M 12.005 11.729 C 14.165 11.729 16.023 9.801 16.023 7.289 C 16.023 4.808 14.155 2.969 12.005 2.969 C 9.856 2.969 7.987 4.848 7.987 7.309 C 7.987 9.801 9.856 11.729 12.005 11.729 Z M 5.697 21.030 H 18.313 C 19.890 21.030 20.453 20.578 20.453 19.695 C 20.453 17.103 17.208 13.527 12.005 13.527 C 6.792 13.527 3.547 17.103 3.547 19.695 C 3.547 20.578 4.110 21.030 5.697 21.030 Z" styleClass="iconaInCardHome" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </HBox>
                               <Label text="Gestisci, visualizza e aggiungi nuovi docenti. " textAlignment="CENTER" wrapText="true">
                                  <styleClass>
                                     <String fx:value="scrittaBold" />
-                                    <String fx:value="font20" />
+                                    <String fx:value="font25" />
                                  </styleClass></Label>
-                              <Button fx:id="docentiButton" mnemonicParsing="false" onAction="#apriDocenti" prefHeight="60.0" prefWidth="200.0" text="Vai a docenti &gt;" textFill="WHITE">
+                              <Button fx:id="docentiButton" mnemonicParsing="false" onAction="#apriDocenti" prefHeight="60.0" prefWidth="200.0" scaleX="1.3" scaleY="1.3" text="Vai a docenti &gt;" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="13.0" />
                                  </font>
@@ -170,24 +188,26 @@
                   </VBox>
                   <VBox alignment="TOP_CENTER" minWidth="0.0" prefHeight="350.0" prefWidth="250.0" styleClass="cardHome" HBox.hgrow="ALWAYS">
                      <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="85.0" spacing="10.0" styleClass="biancoSuBlu">
+                        <HBox alignment="CENTER_LEFT" prefHeight="200.0" spacing="10.0" styleClass="biancoSuBlu">
                            <padding>
                               <Insets left="15.0" right="15.0" />
                            </padding>
                            <children>
-                              <ImageView fitHeight="53.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                                 </image>
-                              </ImageView>
+                              <SVGPath content="M11.063,2.46883 C11.5716714,2.06187429 12.2791765,2.03280602 12.8162528,2.3816252 L12.937,2.46883 L17.2494,5.91871 C17.67636,6.260305 17.942778,6.7599067 17.991792,7.29932962 L18,7.48045 L18,18.9999 L19,18.9999 L19,10.4999 C19,10.2543889 19.1769086,10.0502644 19.4101355,10.0079345 L19.5,9.99988 L20,9.99988 C21.0543909,9.99988 21.9181678,10.8157482 21.9945144,11.8506337 L22,11.9999 L22,19.8999 C22,20.4669 21.5709778,20.9337222 21.0198548,20.9934452 L20.9,20.9999 L3.1,20.9999 C2.53299067,20.9999 2.06617653,20.5708778 2.00645469,20.0197548 L2,19.8999 L2,11.9999 C2,10.9455091 2.81587733,10.081714 3.85073759,10.0053657 L4,9.99988 L4.5,9.99988 C4.74545778,9.99988 4.9496079,10.1767254 4.99194425,10.4100085 L5,10.4999 L5,18.9999 L6,18.9999 L6,7.48045 C6,6.933637 6.2237058,6.4135135 6.61430643,6.03826498 L6.75061,5.91871 L11.063,2.46883 Z M12,8.99988 C10.8954,8.99988 10,9.89531 10,10.9999 C10,12.1044 10.8954,12.9999 12,12.9999 C13.1046,12.9999 14,12.1044 14,10.9999 C14,9.89531 13.1046,8.99988 12,8.99988 Z" styleClass="iconaGrandeHome">
+                                 <HBox.margin>
+                                    <Insets left="80.0" />
+                                 </HBox.margin></SVGPath>
                               <Label text="Aule" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="30.0" />
                                  </font>
                                  <styleClass>
                                     <String fx:value="biancoSuBlu" />
-                                    <String fx:value="font30" />
+                                    <String fx:value="font60" />
                                  </styleClass>
+                                 <HBox.margin>
+                                    <Insets left="75.0" />
+                                 </HBox.margin>
                               </Label>
                            </children>
                         </HBox>
@@ -196,17 +216,21 @@
                               <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
                            </padding>
                            <children>
-                              <ImageView fitHeight="64.0" fitWidth="63.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../../../Users/Renyl/Pictures/home.png" />
-                                 </image>
-                              </ImageView>
+                              <HBox alignment="CENTER" maxHeight="-Infinity" prefHeight="300.0" prefWidth="560.0">
+                                 <children>
+                                    <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="200.0" prefWidth="200.0" styleClass="boxViola">
+                                       <children>
+                                          <SVGPath fx:id="auleGrandeIcon" content="M11.063,2.46883 C11.5716714,2.06187429 12.2791765,2.03280602 12.8162528,2.3816252 L12.937,2.46883 L17.2494,5.91871 C17.67636,6.260305 17.942778,6.7599067 17.991792,7.29932962 L18,7.48045 L18,18.9999 L19,18.9999 L19,10.4999 C19,10.2543889 19.1769086,10.0502644 19.4101355,10.0079345 L19.5,9.99988 L20,9.99988 C21.0543909,9.99988 21.9181678,10.8157482 21.9945144,11.8506337 L22,11.9999 L22,19.8999 C22,20.4669 21.5709778,20.9337222 21.0198548,20.9934452 L20.9,20.9999 L3.1,20.9999 C2.53299067,20.9999 2.06617653,20.5708778 2.00645469,20.0197548 L2,19.8999 L2,11.9999 C2,10.9455091 2.81587733,10.081714 3.85073759,10.0053657 L4,9.99988 L4.5,9.99988 C4.74545778,9.99988 4.9496079,10.1767254 4.99194425,10.4100085 L5,10.4999 L5,18.9999 L6,18.9999 L6,7.48045 C6,6.933637 6.2237058,6.4135135 6.61430643,6.03826498 L6.75061,5.91871 L11.063,2.46883 Z M12,8.99988 C10.8954,8.99988 10,9.89531 10,10.9999 C10,12.1044 10.8954,12.9999 12,12.9999 C13.1046,12.9999 14,12.1044 14,10.9999 C14,9.89531 13.1046,8.99988 12,8.99988 Z" styleClass="iconaInCardHome" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </HBox>
                               <Label text="Gestisci, visualizza e aggiungi nuove aule, laboratori e spazi" textAlignment="CENTER" wrapText="true">
                                  <styleClass>
                                     <String fx:value="scrittaBold" />
-                                    <String fx:value="font20" />
+                                    <String fx:value="font25" />
                                  </styleClass></Label>
-                              <Button fx:id="auleButton" mnemonicParsing="false" onAction="#apriAule" prefHeight="60.0" prefWidth="200.0" text="Vai a aule &gt;" textFill="WHITE">
+                              <Button fx:id="auleButton" mnemonicParsing="false" onAction="#apriAule" prefHeight="60.0" prefWidth="200.0" scaleX="1.3" scaleY="1.3" text="Vai a aule &gt;" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="13.0" />
                                  </font>

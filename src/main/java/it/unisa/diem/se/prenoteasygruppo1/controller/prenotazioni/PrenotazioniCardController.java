@@ -23,7 +23,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
+import javafx.scene.shape.SVGPath;
 
 
 public class PrenotazioniCardController implements Initializable {
@@ -53,6 +54,16 @@ public class PrenotazioniCardController implements Initializable {
     private Label ricorrenzaLabel;
     @FXML
     private Label infoRicorrenzaLabel;
+    @FXML
+    private SVGPath docenteIcon;
+    @FXML
+    private SVGPath aulaIcon;
+    @FXML
+    private SVGPath dataIcon;
+    @FXML
+    private SVGPath oraIcon;
+    @FXML
+    private SVGPath ricorrenzaIcon;
     
     
     /**
@@ -116,6 +127,7 @@ public class PrenotazioniCardController implements Initializable {
         controller.mostraModifica(prenotazione);
     }
 
+
     
     /**
      * @brief Apre la finestra modale di conferma per l'eliminazione della prenotazione.
@@ -144,16 +156,17 @@ public class PrenotazioniCardController implements Initializable {
     private void rimuoviButtonPressed(ActionEvent event) {
         System.out.println("Tasto premuto");
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ConfermaEliminazione.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/confermaEliminazione/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();
             
-            controllerEliminazione.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.");
+            
             
             controllerEliminazione.setPrenotazione(prenotazione);
             controllerEliminazione.setPrenotazioniController(controller);
             
+            controllerEliminazione.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.", this);
             
             Stage stage = new Stage();
             stage.setTitle("Conferma Eliminazione");

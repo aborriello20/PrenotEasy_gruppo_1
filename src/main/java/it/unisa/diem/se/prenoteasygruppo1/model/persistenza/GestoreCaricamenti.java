@@ -1,10 +1,3 @@
-package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;
-
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
-
 /**
  * @file GestoreCaricamenti.java
  * @brief Questo file contiene l'implementazione della classe GestoreCaricamenti
@@ -13,7 +6,20 @@ import java.io.IOException;
  * carica(nomeFile: String, destinazione: Caricabile): boolean per la lettura 
  * sequenziale da file locale.
  */
+package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+
+
+    /**
+     * @brief La classe che si occupa di gestire tutte le operazioni di recupero dati da file
+     * 
+     * Questa classe è l'unico punto di interazione con il file System quando bisogna leggere
+     * da un file.
+     */
 public class GestoreCaricamenti {
 
     /**

@@ -1,11 +1,3 @@
-package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
-
-import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
-import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreSalvataggi;
-import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniDocenti;
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * @file GestoreDocenti.java
  * @brief Questo file contiene la dichiarazione della classe GestoreDocenti.
@@ -15,6 +7,15 @@ import java.util.List;
  * Mantiene la coerenza dei dati coordinandosi con la gestione delle prenotazioni per la cancellazione 
  * a cascata ed implementa l'interfaccia @ref Caricabile per supportare il caricamento sequenziale da file CSV.
  */
+package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
+
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Caricabile;
+import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreSalvataggi;
+import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntPrenotazioniDocenti;
+import java.util.ArrayList;
+import java.util.List;
+
+
 
 /**
  * @brief Gestisce l'insieme dei Docenti e mantiene la coerenza con l'archivio (senza interagire col file system).
@@ -31,7 +32,6 @@ import java.util.List;
  * @see Caricabile
  * @see IntPrenotazioniDocenti
  */
-
 public class GestoreDocenti implements IntGestoreDocenti, Caricabile {
 
     private String nomeFile; ///< Il percorso o nome del file CSV utilizzato per la persistenza dei dati dei docenti.
