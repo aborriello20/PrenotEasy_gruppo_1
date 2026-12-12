@@ -80,14 +80,50 @@ and open the template in the editor.
 .font60 { -fx-font-size: 60px; }
 
 
-.toolBarButton{
-    -fx-background-color: transparent;
+/* PULSANTE - STATO NORMALE */
+.toolbar-button {
+    -fx-background-color: white;
     -fx-text-fill: -blu-scuro;
-    -fx-font-weight: bold;
-    -fx-padding: 12 24;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-border-color: transparent;
     -fx-cursor: hand;
 }
 
+/* ICONA - STATO NORMALE */
+.toolbar-button .toolbar-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -blu-scuro;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 3;
+    -fx-scale-y: 3;
+}
+
+/* PULSANTE - HOVER */
+.toolbar-button:hover {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: white;
+}
+
+/* ICONA - HOVER */
+.toolbar-button:hover .toolbar-icon {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+}
+
+/* PULSANTE - SELEZIONATO */
+.toolbar-button.selected {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: white;
+}
+
+/* ICONA - SELEZIONATA */
+.toolbar-button.selected .toolbar-icon {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+}
 .scrittaBold{
     -fx-text-fill: -blu-scuro;
     -fx-font-weight: bold;
@@ -202,10 +238,8 @@ and open the template in the editor.
 }
 
 
-.toolBarButton:hover{
-    -fx-background-color:  -blu-scuro;
-    -fx-text-fill: white;
-}
+
+
 
 .boxViola{
     -fx-background-color: -lavanda;
@@ -426,11 +460,8 @@ and open the template in the editor.
 }
 
 
-.iconaToolBar:hover{
+.icona{
     
     
 }
-
-
-
 
