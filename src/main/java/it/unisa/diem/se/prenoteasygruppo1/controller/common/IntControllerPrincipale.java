@@ -1,29 +1,24 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 
-import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
-import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
-
 /**
+ * @interface IntControllerPrincipale
+ * @brief Interfaccia comune per i controller principali delle schermate applicative.
  *
- * @author Renyl
+ * @details Definisce le operazioni standard condivise dai controller principali
+ * per il collegamento alla toolbar e al gestore applicativo, la gestione del
+ * pannello laterale di aggiunta o modifica e l'aggiornamento o rimozione delle
+ * schede nella vista.
+ *
+ * @see ToolBarController
+ * @see GestoreApplicazione
  */
 public interface IntControllerPrincipale {
-    
-    
-    
-    
-    
+
     /**
      * @brief Imposta il riferimento al controller della barra di navigazione.
      * 
      * Il metodo associa al controller in cui viene invocato un aggetto di @c ToolBarController,
-     *  consentendo alla schermata attuale di utilizzare i metodi della classe @c ToolBarController
-     * 
+     * consentendo alla schermata attuale di utilizzare i metodi della classe @c ToolBarController
      * 
      * @param[in] toolBarController Istanza del controller della barra di navigazione da associare
      * 
@@ -32,61 +27,75 @@ public interface IntControllerPrincipale {
      * @see ToolBarController
      */
     public void setToolBarController(ToolBarController toolBarController);
-    
-    public void setGestoreApplicazione(GestoreApplicazione gesotreApplicazione);
-    
-    
-    
-    
-        
-    
+
     /**
-     * @brief Predispone il pannello laterale per l'aggiunta di un docente, un aula o una prenotazione.
-     * 
-     * Il metodo attiva la modalità di aggiunta impostando @c modalitaModifica a @false.
-     * Rende visibili il pannello laterale e il separatore verticale.
-     * Aggiorna il titolo del pannello laterale e il testo sul pulsante di conferma.
-     * Rendse visibile il campo per l'inserimento della mail.
-     * 
-     * 
-     * @post @c modalitaModifica è impostato a @c false
-     * @post Il pannello laterale e il separatore verticale risultano visibili.
-     * @post Il titolo del pannello laterale è impostato a @c "Aggiungi Docente", "Aggiungi Aula" o "Aggiungi Prenotazione".
-     * @post Il testo del pulsante di confemra è impostato a @c "Aggiungi".
-     * @post Il campo email risulta visibile.
-     * 
-     * @see mostraModifica()
-     * @see confermaButtonPressed(ActionEvent)
+     * @brief Imposta il gestore dell'applicazione per l'accesso ai dati e ai servizi.
+     *
+     * @param[in] gestoreApplicazione Istanza di @c GestoreApplicazione da associare.
+     *
+     * @post Il riferimento al gestore dell'applicazione è impostato sull'istanza.
+     *
+     * @see GestoreApplicazione
+     */
+    public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione);
+
+    /**
+     * @brief Predispone il pannello laterale per l'inserimento di un nuovo elemento.
+     *
+     * @post La modalità di modifica è disattivata, i campi del pannello sono
+     *       pronti per l'inserimento e il pannello laterale è visibile.
+     *
+     * @see mostraModifica(Object)
      */
     public void mostraAggiunta();
-    
-    
-    
-        /**
-     * @biref Predispone il pannello laterale per l'azione di modifica di un docente, un'aula o una prenotazione.
-     * 
-     * Il metodo attiva la modalità di modifica impostando @c modalitaModifica a @c true.
-     * Rende visibili il pannello laterale e il separatore verticale.
-     * Aggiorna il titolo del pannello laterale e il testo nel pulsante di conferma.
-     * Rende invisibile il campo email.
-     * 
-     * @post @c modalitaModifica è impostato a @c true.
-     * @post Il pannello laterale e il separatore verticale sono resi visibili.
-     * @post Il testo del titolo del pannello è impostato a @c "Modifica Docente", "Modifica Aula" o "Modifica Prenotazione".
-     * @post Il testo del pulsante di conferma è impostato a @c "Salva".
-     * @post Il campo email è reso invisibile.
-     * 
-     * 
+
+    /**
+     * @brief Predispone il pannello laterale per la modifica di un elemento esistente.
+     *
+     * @param[in] obj Oggetto da modificare, se compatibile con il tipo gestito
+     *            dal controller.
+     *
+     * @post Se @p obj è valido per il controller, la modalità di modifica è
+     *       attivata, i campi sono popolati con i dati dell'elemento e il
+     *       pannello laterale è visibile.
+     *
      * @see mostraAggiunta()
-     * @see confermaButtonPressed(ActionEvent)
      */
     public void mostraModifica(Object obj);
-    
+
+    /**
+     * @brief Aggiorna le schede visualizzate nella vista corrente.
+     *
+     * @post Le schede presenti nella vista riflettono i dati aggiornati del
+     *       gestore dell'applicazione.
+     *
+     * @see aggiungiCard(Object)
+     */
     public void aggiornaCards();
-    
+
+    /**
+     * @brief Crea e aggiunge alla vista la scheda relativa all'oggetto indicato.
+     *
+     * @param[in] obj Oggetto da cui ricavare i dati per costruire la scheda.
+     *
+     * @post Se @p obj è del tipo atteso, la relativa scheda viene aggiunta
+     *       al contenitore della vista.
+     *
+     * @see aggiornaCards()
+     */
     public void aggiungiCard(Object obj);
-    
+
+    /**
+     * @brief Rimuove l'elemento associato all'oggetto indicato e aggiorna la vista.
+     *
+     * @param[in] obj Oggetto da rimuovere, se compatibile con il tipo gestito
+     *            dal controller.
+     *
+     * @post Se @p obj è valido per il controller, l'elemento viene rimosso e la
+     *       vista risulta aggiornata.
+     *
+     * @see aggiornaCards()
+     */
     public void rimuovi(Object obj);
-    
-    
+
 }
