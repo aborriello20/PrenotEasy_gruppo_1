@@ -214,8 +214,8 @@ public class AuleCardController implements Initializable {
         
         nomeLabel.setText(aula.getNome());
         codiceUnivocoLabel.setText(aula.getCodice());
-        edificioLabel.setText(aula.getEdificio());
-        pianoLabel.setText("Piano"+aula.getPiano());
+        edificioLabel.setText("Edificio: "+aula.getEdificio());
+        pianoLabel.setText("Piano: "+aula.getPiano());
         capienzaLabel.setText(String.valueOf(aula.getCapienza()));
         
         return card;
