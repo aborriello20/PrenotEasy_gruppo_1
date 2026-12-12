@@ -450,6 +450,11 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         gestoreApplicazione.getGestorePrenotazioni().removePrenotazione((Prenotazione) obj);
         aggiornaCards();
     }
+    
+    public void rimuoviRicorrenze(Prenotazione p){
+        gestoreApplicazione.getGestorePrenotazioni().removePrenotazioneESuccessive(p);
+        aggiornaCards();
+    }
 
     /*RICERCA*/
     /*

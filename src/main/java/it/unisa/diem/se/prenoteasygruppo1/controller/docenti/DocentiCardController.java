@@ -185,7 +185,7 @@ public class DocentiCardController implements Initializable {
             
             ConfermaEliminazioneController eliminazioneController = loader.getController();
             
-            eliminazioneController.setView("Rimuovi Docente", "Sei sicuro di voler eliminare il docente?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questo docente.");
+            eliminazioneController.setView("Rimuovi Docente", "Sei sicuro di voler eliminare il docente?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questo docente.",this);
             
             eliminazioneController.setDocente(docente);
             eliminazioneController.setDocentiController(docentiController);

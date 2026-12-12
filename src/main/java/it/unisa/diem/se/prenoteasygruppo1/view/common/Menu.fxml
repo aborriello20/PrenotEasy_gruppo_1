@@ -12,7 +12,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane fx:id="splitPane" dividerPositions="0.18" orientation="VERTICAL" prefHeight="460.0" prefWidth="820.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.MenuController">
+<SplitPane fx:id="splitPane" dividerPositions="0.18" orientation="VERTICAL" prefHeight="460.0" prefWidth="820.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.MenuController">
   <items>
     <AnchorPane maxHeight="80.0" minHeight="80.0" minWidth="0.0" prefHeight="80.0" prefWidth="820.0" SplitPane.resizableWithParent="false">
          <children>
@@ -83,7 +83,7 @@
                               <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
                            </padding>
                            <children>
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="boxViola">
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="boxViola" VBox.vgrow="ALWAYS">
                                  <children>
                                     <SVGPath fx:id="prenotazioniGrandeIcon" content="M40,60 C42,48 44,30 25,32" />
                                  </children>
@@ -129,7 +129,7 @@
                               <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
                            </padding>
                            <children>
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="boxViola">
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="boxViola" VBox.vgrow="ALWAYS">
                                  <children>
                                     <SVGPath fx:id="docentiGrandeIcon" content="M40,60 C42,48 44,30 25,32" />
                                  </children>
@@ -175,7 +175,7 @@
                               <Insets bottom="20.0" left="15.0" right="15.0" top="15.0" />
                            </padding>
                            <children>
-                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="boxViola">
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="boxViola" VBox.vgrow="ALWAYS">
                                  <children>
                                     <SVGPath fx:id="auleGrandeIcon" content="M40,60 C42,48 44,30 25,32" />
                                  </children>

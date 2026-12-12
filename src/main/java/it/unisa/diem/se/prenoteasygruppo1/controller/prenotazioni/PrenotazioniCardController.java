@@ -127,6 +127,7 @@ public class PrenotazioniCardController implements Initializable {
         controller.mostraModifica(prenotazione);
     }
 
+
     
     /**
      * @brief Apre la finestra modale di conferma per l'eliminazione della prenotazione.
@@ -160,11 +161,12 @@ public class PrenotazioniCardController implements Initializable {
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();
             
-            controllerEliminazione.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.");
+            
             
             controllerEliminazione.setPrenotazione(prenotazione);
             controllerEliminazione.setPrenotazioniController(controller);
             
+            controllerEliminazione.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.", this);
             
             Stage stage = new Stage();
             stage.setTitle("Conferma Eliminazione");

@@ -12,6 +12,7 @@ package it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione;
 import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniCardController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
@@ -24,6 +25,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -51,7 +53,9 @@ public class ConfermaEliminazioneController implements Initializable {
     @FXML
     private Button eliminaButton;
     @FXML
-    private ImageView eliminazioneIcon;
+    private SVGPath rimuoviIcon;
+    @FXML
+    private Button eliminaRicorrenzeButton;
 
 /**
      * @brief Inizializza il controller della finestra di conferma eliminazione.
@@ -69,7 +73,8 @@ public class ConfermaEliminazioneController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        eliminaRicorrenzeButton.managedProperty().bind(eliminaRicorrenzeButton.visibleProperty());
+        eliminaRicorrenzeButton.setVisible(false);
     }   
     
     public void setDocente(Docente docente){
@@ -112,7 +117,14 @@ public class ConfermaEliminazioneController implements Initializable {
      * @post Il testo di @c domandaLabel viene impostato a @p domanda.
      * @post Il testo di @c descrizioneLabel viene impostato a @p descrizione.
      */
-    public void setView(String titolo, String domanda, String descrizione){
+    public void setView(String titolo, String domanda, String descrizione, Object controller){
+        eliminaRicorrenzeButton.setVisible(false);
+        if(controller instanceof PrenotazioniCardController){
+            PrenotazioniCardController pcc = (PrenotazioniCardController) controller;
+            if(prenotazioniController.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(prenotazione)){
+                eliminaRicorrenzeButton.setVisible(true);
+            }
+        }
         titoloLabel.setText(titolo);
         domandaLabel.setText(domanda);
         descrizioneLabel.setText(descrizione);
@@ -197,6 +209,14 @@ public class ConfermaEliminazioneController implements Initializable {
     private void chiudiFinestra(ActionEvent event){
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
       stage.close();  
+    }
+
+    @FXML
+    private void eliminaRicorrenzeButtonPressed(ActionEvent event) {
+        if(prenotazione !=null){
+            prenotazioniController.rimuoviRicorrenze(prenotazione);
+        }
+        chiudiFinestra(event);
     }
     
 }

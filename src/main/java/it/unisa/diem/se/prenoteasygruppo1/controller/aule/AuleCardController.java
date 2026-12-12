@@ -192,7 +192,7 @@ public class AuleCardController implements Initializable {
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();
             
-            controllerEliminazione.setView("Rimuovi Aula", "Sei sicuro di voler eliminare l'aula?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questa aula.");
+            controllerEliminazione.setView("Rimuovi Aula", "Sei sicuro di voler eliminare l'aula?","L'operazione è irreversibile e cancellerà tutti i dati e le prenotazioni associati a questa aula.", this);
             
             controllerEliminazione.setAula(aula);
             controllerEliminazione.setAuleController(auleController);
