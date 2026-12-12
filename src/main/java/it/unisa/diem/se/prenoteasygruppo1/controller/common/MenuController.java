@@ -53,8 +53,6 @@ public class MenuController implements Initializable {
     @FXML
     private SVGPath auleGrandeIcon;
 
-    
-    
     /**
     * @brief Imposta il riferimento al controller della barra di navigazione.
     *
@@ -76,9 +74,6 @@ public class MenuController implements Initializable {
         this.toolBarController = toolBarController;
     }
     
-
-
-    
     /**
     * @brief Inizializza il controller della schermata principale.
     *
@@ -99,8 +94,6 @@ public class MenuController implements Initializable {
         // TODO
     }    
 
-    
-    
     /**
      * @brief Apre la schermata di gestione delle prenotazioni
      * 
@@ -130,8 +123,7 @@ public class MenuController implements Initializable {
         }
     }
 
-    
-        /**
+    /**
      * @brief Apre la schermata di gestione dei docenti
      * 
      * In seguito all'attivazione del pulsante associato il metodo
@@ -160,8 +152,7 @@ public class MenuController implements Initializable {
         }
     }
 
-    
-        /**
+    /**
      * @brief Apre la schermata di gestione delle aule
      * 
      * In seguito all'attivazione del pulsante associato il metodo
@@ -183,7 +174,6 @@ public class MenuController implements Initializable {
      * @see ToolBarController::apriAule(ActionEvent)
      * @see setToolBarController(ToolBarController)
     */
-    
     @FXML
     private void apriAule(ActionEvent event) {
         if(toolBarController!=null){
@@ -191,8 +181,6 @@ public class MenuController implements Initializable {
         }
     }
 
-    
-    
     /**
      * @brief Apre una finestra modale per la visualizzazione dei crediti.
      * 
@@ -221,22 +209,22 @@ public class MenuController implements Initializable {
     @FXML
     private void apriCrediti(ActionEvent event) {
         try {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/Crediti.fxml"));
-        Parent root = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/Crediti.fxml"));
+            Parent root = loader.load();
 
-        Scene scene = new Scene(root);
+            Scene scene = new Scene(root);
 
-        scene.getStylesheets().addAll(toolBarController.getMainBorderPane().getStylesheets());
+            scene.getStylesheets().addAll(toolBarController.getMainBorderPane().getStylesheets());
 
-Stage stage = new Stage();
-stage.setTitle("Crediti");
-stage.setScene(scene);
+            Stage stage = new Stage();
+            stage.setTitle("Crediti");
+            stage.setScene(scene);
 
-stage.initModality(Modality.APPLICATION_MODAL);
-stage.show();
-    } catch (IOException ex) {
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+        } catch (IOException ex) {
         ex.printStackTrace();
-    }
+        }   
     }
     
 }
