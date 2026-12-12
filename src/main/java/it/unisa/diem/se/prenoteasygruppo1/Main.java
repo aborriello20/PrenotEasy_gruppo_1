@@ -17,6 +17,7 @@ import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
 import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreCaricamenti;
 import static javafx.application.Application.launch;
+import javafx.scene.image.Image;
 
 /**
  *
@@ -56,6 +57,7 @@ public class Main extends Application {
         
         Scene scene = new Scene(root);
         stage.setTitle("PrenotEasy");
+        stage.getIcons().add( new Image(getClass().getResourceAsStream("/it/unisa/diem/se/prenoteasygruppo1/view/immagini/icona.png")) );
         stage.setScene(scene);
         stage.setMaximized(true);
         stage.show();
