@@ -2,109 +2,161 @@
 
 <?import java.lang.String?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="184.0" maxWidth="388.0" minHeight="170.0" minWidth="362.0" prefHeight="184.0" prefWidth="388.0" spacing="14.0" styleClass="card" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController">
+<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="175.0" maxWidth="380.0" minHeight="170.0" minWidth="362.0" prefHeight="170.0" prefWidth="362.0" spacing="12.0" style="-fx-background-color: #ededf2; -fx-background-radius: 10;" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController">
    <padding>
-      <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+      <Insets bottom="12.0" left="14.0" right="12.0" top="12.0" />
    </padding>
    <children>
-      <Label fx:id="inizialeLabel" alignment="CENTER" prefHeight="130.0" prefWidth="134.0" text="M" textAlignment="CENTER">
-         <font>
-            <Font name="System Bold" size="50.0" />
-         </font>
-         <styleClass>
-            <String fx:value="scrittaBold" />
-            <String fx:value="font50" />
-         </styleClass>
-      </Label>
-      <VBox alignment="CENTER_LEFT" minWidth="0.0" prefHeight="150.0" prefWidth="239.0" spacing="12.0" HBox.hgrow="ALWAYS">
+      <!-- Cerchio bianco con bordo blu e iniziale al centro -->
+      <StackPane maxHeight="116.0" maxWidth="116.0" minHeight="116.0" minWidth="116.0" prefHeight="116.0" prefWidth="116.0" styleClass="avatar-circle">
          <children>
-            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0" styleClass="surname-badge">
-               <children>
-                  <SVGPath fx:id="cognomeIcon" content="M14,13h5V11H14v2Zm0-3h5V8H14v2ZM5,16h8V15.45q0-1.13-1.1-1.79T9,13T6.1,13.66T5,15.45V16Zm5.41-4.59Q11,10.83 11,10q0-0.83-0.59-1.41T9,8Q8.18,8 7.59,8.59T7,10t0.59,1.41T9,12q0.83,0 1.41-0.59ZM4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4H20q0.83,0 1.41,0.59Q22,5.18 22,6V18q0,0.82-0.59,1.41T20,20H4Zm0-2H20V6H4V18Zm0,0V6V18Z" scaleX="1.4" scaleY="1.4" />
-                  <Label fx:id="cognomeLabel" text="Rossi">
-                     <font>
-                        <Font name="System Bold" size="22.0" />
-                     </font>
-                     <styleClass>
-                        <String fx:value="font22" />
-                        <String fx:value="scrittaBold" />
-                        <String fx:value="biancoSuBlu" />
-                     </styleClass>
-                     <padding>
-                        <Insets left="10.0" right="10.0" />
-                     </padding></Label>
-               </children>
+            <Circle fill="WHITE" radius="58.0" stroke="#2b3252" strokeType="INSIDE" strokeWidth="1.5" />
+            <Label fx:id="inizialeLabel" alignment="CENTER" text="M" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="50.0" />
+               </font>
+               <styleClass>
+                  <String fx:value="scrittaBold" />
+                  <String fx:value="font50" />
+               </styleClass>
+            </Label>
+         </children>
+      </StackPane>
+
+      <!-- Colonna centrale: Cognome, Nome, Email -->
+      <VBox alignment="CENTER_LEFT" minWidth="0.0" spacing="10.0" HBox.hgrow="ALWAYS">
+         <children>
+            <!-- Badge blu con icona gruppo + Cognome -->
+            <HBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="8.0" styleClass="biancoSuBlu">
                <padding>
-                  <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
+                  <Insets bottom="5.0" left="8.0" right="10.0" top="5.0" />
                </padding>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
+                  <StackPane maxHeight="22.0" maxWidth="22.0" minHeight="22.0" minWidth="22.0" prefHeight="22.0" prefWidth="22.0">
+                     <children>
+                        <Group>
+                           <children>
+                              <SVGPath fx:id="cognomeIcon" content="M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.52 2.61-.91 4.24-.91zM4 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58C.48 14.9 0 15.62 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29zM20 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 3.43c0-.81-.48-1.53-1.22-1.85-.85-.37-1.79-.58-2.78-.58-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24v-1.57zM12 6c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z" fill="WHITE" scaleX="0.85" scaleY="0.85" />
+                           </children>
+                        </Group>
+                     </children>
+                  </StackPane>
+                  <Label fx:id="cognomeLabel" styleClass="font18" text="Rossi" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+
+            <!-- Riga Nome -->
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <padding>
+                  <Insets left="8.0" right="4.0" />
+               </padding>
+               <children>
+                  <StackPane maxHeight="22.0" maxWidth="22.0" minHeight="22.0" minWidth="22.0" prefHeight="22.0" prefWidth="22.0">
+                     <children>
+                        <Group>
+                           <children>
+                              <SVGPath fx:id="nomeIcon" content="M12,12q-1.65,0-2.82-1.18Q8,9.65 8,8t1.18-2.82Q10.35,4 12,4t2.82,1.18Q16,6.35 16,8t-1.18,2.82Q13.65,12 12,12ZM4,20v-2.8q0-0.85 0.44-1.56 0.43-0.71 1.16-1.09 1.55-0.77 3.15-1.16Q10.35,13 12,13t3.25,0.39q1.6,0.39 3.15,1.16 0.73,0.38 1.16,1.09 0.44,0.71 0.44,1.56V20H4Zm2-2H18v-0.8q0-0.28-0.14-0.5-0.13-0.23-0.36-0.35-1.35-0.67-2.72-1.01Q13.4,15 12,15t-2.78,0.34Q7.85,15.68 6.5,16.35q-0.23,0.12-0.36,0.35Q6,16.92 6,17.2V18Zm6-8q0.83,0 1.41-0.59Q14,8.83 14,8t-0.59-1.41Q12.83,6 12,6t-1.41,0.59Q10,7.17 10,8t0.59,1.41Q11.17,10 12,10Zm0-2Zm0,10Z" fill="#2b3252" />
+                           </children>
+                        </Group>
+                     </children>
+                  </StackPane>
                   <Label fx:id="nomeLabel" text="Mario">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="System Bold" size="17.0" />
                      </font>
                      <styleClass>
-                        <String fx:value="font20" />
+                        <String fx:value="font17" />
                         <String fx:value="scrittaBold" />
-                     </styleClass></Label>
+                     </styleClass>
+                  </Label>
                </children>
-               <padding>
-                  <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
-               </padding>
             </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="12.0">
+
+            <!-- Riga Email -->
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <padding>
+                  <Insets left="8.0" right="4.0" />
+               </padding>
                <children>
-                  <SVGPath fx:id="emailIcon" content="M4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4H20q0.83,0 1.41,0.59Q22,5.18 22,6V18q0,0.82-0.59,1.41T20,20H4Zm8-7L4,8V18H20V8l-8,5Zm0-2l8-5H4l8,5ZM4,8V6V8V18V8Z" scaleX="1.2" scaleY="1.2" />
-                  <Label fx:id="emailLabel" prefHeight="18.0" prefWidth="297.0" text="rossimario@example.com" HBox.hgrow="ALWAYS">
+                  <StackPane maxHeight="22.0" maxWidth="22.0" minHeight="22.0" minWidth="22.0" prefHeight="22.0" prefWidth="22.0">
+                     <children>
+                        <Group>
+                           <children>
+                              <SVGPath fx:id="emailIcon" content="M4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4H20q0.83,0 1.41,0.59Q22,5.18 22,6V18q0,0.82-0.59,1.41T20,20H4Zm8-7L4,8V18H20V8l-8,5Zm0-2l8-5H4l8,5ZM4,8V6V8V18V8Z" fill="#2b3252" scaleX="0.95" scaleY="0.95" />
+                           </children>
+                        </Group>
+                     </children>
+                  </StackPane>
+                  <Label fx:id="emailLabel" maxWidth="Infinity" minWidth="0.0" text="mario@example.com" HBox.hgrow="ALWAYS">
                      <font>
-                        <Font size="9.0" />
+                        <Font name="System Bold" size="12.0" />
                      </font>
                      <styleClass>
-                        <String fx:value="font13" />
+                        <String fx:value="font12" />
                         <String fx:value="scrittaBold" />
-                     </styleClass></Label>
+                     </styleClass>
+                  </Label>
                </children>
-               <padding>
-                  <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
-               </padding>
             </HBox>
          </children>
       </VBox>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+
+      <!-- Colonna destra: 3 pulsanti circolari -->
+      <VBox alignment="CENTER" spacing="8.0">
          <children>
-            <Button fx:id="prenotazioniButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#cercaPrenotazionePerDocente" prefHeight="32.0" prefWidth="32.0" styleClass="greenCardButton">
+            <Button fx:id="prenotazioniButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#cercaPrenotazionePerDocente" prefHeight="32.0" prefWidth="32.0" style="-fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;" styleClass="greenCardButton">
                <graphic>
-                  <SVGPath fx:id="prenotazioniIcon" content="M5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Zm7,6q-0.42,0-0.71-0.29Q11,13.43 11,13t0.29-0.71T12,12t0.71,0.29T13,13t-0.29,0.71T12,14ZM7.29,13.71Q7,13.43 7,13t0.29-0.71T8,12t0.71,0.29T9,13T8.71,13.71T8,14q-0.42,0-0.71-0.29ZM16,14q-0.42,0-0.71-0.29Q15,13.43 15,13t0.29-0.71T16,12q0.43,0 0.71,0.29T17,13t-0.29,0.71T16,14Zm-4,4q-0.42,0-0.71-0.29Q11,17.43 11,17t0.29-0.71T12,16t0.71,0.29T13,17t-0.29,0.71T12,18ZM7.29,17.71Q7,17.43 7,17t0.29-0.71T8,16t0.71,0.29T9,17T8.71,17.71T8,18q-0.42,0-0.71-0.29ZM16,18q-0.42,0-0.71-0.29Q15,17.43 15,17t0.29-0.71T16,16q0.43,0 0.71,0.29T17,17t-0.29,0.71T16,18Z" scaleX="0.75" scaleY="0.75" />
+                  <Group>
+                     <children>
+                        <SVGPath fx:id="prenotazioniIcon" content="M5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Zm7,6q-0.42,0-0.71-0.29Q11,13.43 11,13t0.29-0.71T12,12t0.71,0.29T13,13t-0.29,0.71T12,14ZM7.29,13.71Q7,13.43 7,13t0.29-0.71T8,12t0.71,0.29T9,13T8.71,13.71T8,14q-0.42,0-0.71-0.29ZM16,14q-0.42,0-0.71-0.29Q15,13.43 15,13t0.29-0.71T16,12q0.43,0 0.71,0.29T17,13t-0.29,0.71T16,14Zm-4,4q-0.42,0-0.71-0.29Q11,17.43 11,17t0.29-0.71T12,16t0.71,0.29T13,17t-0.29,0.71T12,18ZM7.29,17.71Q7,17.43 7,17t0.29-0.71T8,16t0.71,0.29T9,17T8.71,17.71T8,18q-0.42,0-0.71-0.29ZM16,18q-0.42,0-0.71-0.29Q15,17.43 15,17t0.29-0.71T16,16q0.43,0 0.71,0.29T17,17t-0.29,0.71T16,18Z" fill="WHITE" scaleX="0.7" scaleY="0.7" />
+                     </children>
+                  </Group>
                </graphic>
             </Button>
-            <Button fx:id="modificaDocenteButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#modificaDocenteButtonPressed" prefHeight="32.0" prefWidth="32.0" styleClass="yellowCardButton">
+            <Button fx:id="modificaDocenteButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#modificaDocenteButtonPressed" prefHeight="32.0" prefWidth="32.0" style="-fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;" styleClass="yellowCardButton">
                <graphic>
-                  <SVGPath fx:id="modificaIcon" content="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z" scaleX="0.75" scaleY="0.75" />
+                  <Group>
+                     <children>
+                        <SVGPath fx:id="modificaIcon" content="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z" fill="WHITE" scaleX="0.7" scaleY="0.7" />
+                     </children>
+                  </Group>
                </graphic>
             </Button>
-            <Button fx:id="eliminaDocenteButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#eliminaDocenteButtonPressed" prefHeight="32.0" prefWidth="32.0" styleClass="redCardButton">
+            <Button fx:id="eliminaDocenteButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#eliminaDocenteButtonPressed" prefHeight="32.0" prefWidth="32.0" style="-fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;" styleClass="redCardButton">
                <graphic>
-                  <SVGPath fx:id="eliminaIcon" content="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z" scaleX="0.75" scaleY="0.75" />
+                  <Group>
+                     <children>
+                        <SVGPath fx:id="eliminaIcon" content="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z" fill="WHITE" scaleX="0.7" scaleY="0.7" />
+                     </children>
+                  </Group>
                </graphic>
             </Button>
          </children>
       </VBox>
-      <Button fx:id="selezionatoButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="32.0" prefWidth="32.0" styleClass="greenButton" stylesheets="@../common/style.css">
+
+      <!-- Pulsante selezione (gestito dal controller) -->
+      <Button fx:id="selezionatoButton" maxHeight="32.0" maxWidth="32.0" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" onAction="#selezionatoButtonPressed" prefHeight="32.0" prefWidth="32.0" style="-fx-border-color: transparent; -fx-padding: 0; -fx-cursor: hand;" styleClass="greenCardButton">
          <graphic>
-            <SVGPath content="M9.55,18L3.85,12.3L5.27,10.88L9.55,15.15L18.73,5.98L20.15,7.4L9.55,18Z" scaleX="0.75" scaleY="0.75" />
+            <Group>
+               <children>
+                  <SVGPath content="M9.55,18L3.85,12.3L5.27,10.88L9.55,15.15L18.73,5.98L20.15,7.4L9.55,18Z" fill="WHITE" scaleX="0.7" scaleY="0.7" />
+               </children>
+            </Group>
          </graphic>
       </Button>
    </children>
-   <effect>
-      <ColorAdjust />
-   </effect>
 </HBox>
