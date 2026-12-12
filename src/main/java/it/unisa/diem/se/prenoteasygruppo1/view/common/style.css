@@ -8,6 +8,8 @@ and open the template in the editor.
     Author     : Renyl
 */
 
+
+/*PALETTE*/
 .root {
     -blu-scuro:      #2b3252;   /* header card, pulsanti principali, titoli */
     -grigio-chiaro:  #ededf2;   /* sfondo toolbar e card docenti */
@@ -20,6 +22,27 @@ and open the template in the editor.
     -fx-font-family: "Segoe UI", "Helvetica", sans-serif;
     -fx-font-size: 13px;
     -fx-background-color: white;
+}
+/*****************************************************/
+
+/*FONT*/
+
+.scrittaBold{
+    -fx-text-fill: -blu-scuro;
+    -fx-font-weight: bold;
+    
+}
+
+.scrittaSemplice{
+      -fx-text-fill: -blu-scuro;
+}
+
+.biancoSuBlu{
+    -fx-background-color:  -blu-scuro;
+    -fx-background-radius:10;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    
 }
 
 .font5 { -fx-font-size: 5px; }
@@ -78,9 +101,9 @@ and open the template in the editor.
 .font58 { -fx-font-size: 58px; }
 .font59 { -fx-font-size: 59px; }
 .font60 { -fx-font-size: 60px; }
+/*****************************************************/
 
-
-/* PULSANTE - STATO NORMALE */
+/*TOOLBAR*/
 .toolbar-button {
     -fx-background-color: white;
     -fx-text-fill: -blu-scuro;
@@ -90,7 +113,6 @@ and open the template in the editor.
     -fx-cursor: hand;
 }
 
-/* ICONA - STATO NORMALE */
 .toolbar-button .toolbar-icon {
     -fx-fill: transparent;
     -fx-stroke: -blu-scuro;
@@ -108,13 +130,12 @@ and open the template in the editor.
     -fx-scale-x: 3;
     -fx-scale-y: 3;  
 }
-/* PULSANTE - HOVER */
+
 .toolbar-button:hover {
     -fx-background-color: -blu-scuro;
     -fx-text-fill: white;
 }
 
-/* ICONA - HOVER */
 .toolbar-button:hover .toolbar-icon{
     -fx-fill: transparent;
     -fx-stroke: white;
@@ -125,13 +146,11 @@ and open the template in the editor.
     -fx-stroke: white;
 }
 
-/* PULSANTE - SELEZIONATO */
 .toolbar-button.selected {
     -fx-background-color: -blu-scuro;
     -fx-text-fill: white;
 }
 
-/* ICONA - SELEZIONATA */
 .toolbar-button.selected .toolbar-icon{
     -fx-fill: transparent;
     -fx-stroke: white;
@@ -141,26 +160,9 @@ and open the template in the editor.
     -fx-fill: white;
     -fx-stroke: white;
 }
+/*****************************************************/
 
-.scrittaBold{
-    -fx-text-fill: -blu-scuro;
-    -fx-font-weight: bold;
-    
-}
-
-.scrittaSemplice{
-      -fx-text-fill: -blu-scuro;
-}
-
-.biancoSuBlu{
-    -fx-background-color:  -blu-scuro;
-    -fx-background-radius:10;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    
-}
-
-
+/*CARD/BOX*/
 .card{
     -fx-border-color: -grigio-chiaro;
     -fx-background-radius: 10;
@@ -177,6 +179,16 @@ and open the template in the editor.
     -fx-border-color: -blu-scuro; 
 }
 
+.boxViola{
+    -fx-background-color: -lavanda;
+    -fx-background-radius: 5;
+    -fx-border-color: -blu-scuro;
+    -fx-border-width: 0;
+    
+}
+/*****************************************************/
+
+/*BUTTONS*/
 .annullaButton{
     -fx-background-color:  -grigio-chiaro;
     -fx-background-radius:10;
@@ -187,7 +199,6 @@ and open the template in the editor.
     -fx-padding: 0;
     -fx-cursor: hand;    
 }
-
 
 .greenButton{
     -fx-background-color:  -verde;
@@ -254,21 +265,9 @@ and open the template in the editor.
     -fx-padding: 0;
     -fx-cursor: hand;
 }
+/*****************************************************/
 
-
-
-
-
-.boxViola{
-    -fx-background-color: -lavanda;
-    -fx-background-radius: 5;
-    -fx-border-color: -blu-scuro;
-    -fx-border-width: 0;
-    
-}
-
-
-
+/*CAMPI DI TESTO*/
 .textfield {
     -fx-background-color: -grigio-chiaro;
     -fx-text-fill: -blu-scuro;
@@ -298,8 +297,9 @@ and open the template in the editor.
     -fx-font-size: 15px;
     -fx-font-family: "Arial";
 }
+/*****************************************************/
 
-
+/*DATE PICKER*/
 .date-picker {
     -fx-background-color: -grigio-chiaro;
     -fx-background-radius: 10;
@@ -331,7 +331,6 @@ and open the template in the editor.
     -fx-border-radius: 10;
 }
 
-
 .date-picker-popup {
     -fx-background-color: -grigio-chiaro;
 }
@@ -358,7 +357,9 @@ and open the template in the editor.
     -fx-background-color: -blu-scuro;
     -fx-text-fill: white;
 }
+/*****************************************************/
 
+/*SPINNER (ORE E MINUTI)*/
 .spinner {
     -fx-background-color: -grigio-chiaro;
     -fx-background-radius: 10;
@@ -389,15 +390,19 @@ and open the template in the editor.
     -fx-border-color: -blu-scuro;
     -fx-border-width: 1.5;
 }
+/*****************************************************/
+
+/*CHECKBOX*/
 
 .check-box {
     -fx-text-fill: -blu-scuro;
     -fx-font-size: 15px;
     -fx-font-family: "Arial";
     -fx-spacing: 8;
+    -fx-cursor: hand;
+    
 }
 
-/* Quadratino */
 .check-box .box {
     -fx-background-color: -grigio-chiaro;
     -fx-background-radius: 5;
@@ -406,30 +411,64 @@ and open the template in the editor.
     -fx-border-width: 1.5;
 }
 
-/* Quando selezionato */
 .check-box:selected .box {
     -fx-background-color: -blu-scuro;
     -fx-border-color: -blu-scuro;
 }
 
-/* Spunta */
 .check-box:selected .mark {
     -fx-background-color: -grigio-chiaro;
 }
 
-/* Quando passi sopra */
 .check-box:hover .box {
     -fx-border-color: -blu-scuro;
     -fx-border-width: 2;
 }
 
-/* Quando è disabilitato */
 .check-box:disabled {
     -fx-opacity: 0.5;
 }
+/*****************************************************/
 
-/*iconee*/
+/*TREEVIEW*/
+.tree-view {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 5px;
+}
 
+.tree-cell {
+    -fx-background-color: white;
+    -fx-text-fill: -blu-scuro;
+    -fx-font-size: 14px;
+    -fx-padding: 8px;
+}
+
+
+.tree-cell:filled:hover {
+    -fx-background-color: -lavanda; /*derive(-blu-scuro, 90%);*/
+    -fx-text-fill: -blu-scuro;
+}
+
+
+.tree-cell:selected {
+    -fx-background-color: -lavanda;
+    -fx-text-fill: -blu-scuro;
+}
+
+
+.tree-cell:filled:selected {
+    -fx-background-color: -lavanda;
+    -fx-text-fill: -blu-scuro;
+}
+
+.tree-cell .tree-disclosure-node .arrow {
+    -fx-background-color: -blu-scuro;
+}
+/*****************************************************/
+
+/*ICONE*/
 .iconaGrandeHome{
     -fx-fill: transparent;
     -fx-stroke: white;
@@ -473,10 +512,3 @@ and open the template in the editor.
 
     
 }
-
-
-.icona{
-    
-    
-}
-

@@ -109,6 +109,7 @@
                <styleClass>
                   <String fx:value="scrittaBold" />
                   <String fx:value="font18" />
+                  <String fx:value="tree-view" />
                </styleClass></TreeView>
             <Separator orientation="VERTICAL" prefHeight="200.0" />
             <VBox prefHeight="200.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
