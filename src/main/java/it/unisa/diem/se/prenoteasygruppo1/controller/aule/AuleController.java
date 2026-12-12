@@ -167,18 +167,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }   
     
     /**
-     * @brief Imposta il riferimento al controller della barra di navigazione.
-     *
-     * @details Associa al controller un'istanza di @c ToolBarController,
-     * consentendo alla schermata attuale di delegare la navigazione verso le
-     * altre viste applicative.
-     *
-     * @param[in] toolBarController Istanza del controller della barra di navigazione da associare.
-     *
-     * @post Il riferimento @p toolBarController viene assegnato all'attributo
-     *       @c toolBarController della classe.
-     *
-     * @see ToolBarController
+     * @copydoc IntControllerPrincipale::setToolBarController(ToolBarController)
      */
     @Override
     public void setToolBarController(ToolBarController toolBarController){
@@ -186,21 +175,15 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
     
     /**
-     * @brief Imposta il gestore dell'applicazione per l'accesso ai dati e ai servizi.
+     * @copydoc IntControllerPrincipale::setGestoreApplicazione(GestoreApplicazione)
      *
-     * @details Assegna il riferimento a @c GestoreApplicazione e invoca
-     * @ref aggiornaCards() per popolare le schede delle aule e l'albero degli
-     * edifici con i dati aggiornati.
+     * @details Invoca inoltre @ref aggiornaCards() per popolare immediatamente le
+     * schede delle aule e l'albero degli edifici con i dati correnti.
      *
-     * @param[in] gestoreApplicazione Istanza di @c GestoreApplicazione da associare.
+     * @pre @p gestoreApplicazione deve essere inizializzato (non @c null).
      *
-     * @pre Il parametro @p gestoreApplicazione deve essere inizializzato (non @c null)
-     *      prima dell'aggiornamento delle schede.
+     * @post L'albero degli edifici e dei piani risulta popolato e sincronizzato.
      *
-     * @post Il riferimento al gestore dell'applicazione è impostato sull'istanza e
-     *       le schede e l'albero risultano aggiornati.
-     *
-     * @see GestoreApplicazione
      * @see aggiornaCards()
      */
     @Override
@@ -271,22 +254,19 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
 
     /**
-     * @brief Aggiorna le schede visualizzate nella vista corrente e l'albero degli edifici.
+     * @copydoc IntControllerPrincipale::aggiornaCards()
      *
-     * @details Svuota il contenitore @c tileAule, ricrea una scheda per ciascuna
-     * aula presente in @c gestoreApplicazione tramite @ref aggiungiCard(Object)
-     * e aggiorna la struttura ad albero richiamando @ref aggiornaAlbero().
+     * @details Svuota @c tileAule, ricrea le card delle aule tramite
+     * @ref aggiungiCard(Object) e sincronizza @c treeEdifici invocando
+     * @ref aggiornaAlbero().
      *
-     * @pre @c gestoreApplicazione e il relativo gestore delle aule devono essere
-     *      inizializzati (non @c null), così come @c tileAule.
+     * @pre @c gestoreApplicazione, il relativo gestore delle aule e @c tileAule
+     *      devono essere inizializzati (non @c null).
      *
-     * @post Le schede presenti nella vista riflettono i dati aggiornati del
-     *       gestore dell'applicazione e l'albero degli edifici e dei piani
-     *       risulta sincronizzato.
+     * @post L'albero @c treeEdifici risulta sincronizzato con gli edifici e i
+     *       piani presenti nel gestore applicativo.
      *
-     * @see aggiungiCard(Object)
      * @see aggiornaAlbero()
-     * @see GestoreApplicazione
      */
     @Override
     public void aggiornaCards(){
@@ -299,27 +279,21 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
     
     /**
-     * @brief Crea e aggiunge alla vista la scheda relativa all'oggetto indicato.
+     * @copydoc IntControllerPrincipale::aggiungiCard(Object)
      *
-     * @details Verifica che @p obj sia un'istanza di @c Aula, carica il layout
-     * @c AuleCard.fxml tramite @c FXMLLoader, imposta controller e modello
-     * (@c AuleCardController e @c Aula), applica la modalità di selezione tramite
-     * @ref AuleCardController::setSelectionMode() se attiva e aggiunge il nodo
-     * caricato a @c tileAule.
+     * @details Carica il layout @c AuleCard.fxml tramite @c FXMLLoader per un'istanza
+     * di @c Aula, configura @c AuleCardController, abilita la modalità di
+     * selezione tramite @ref AuleCardController::setSelectionMode() se
+     * @c modalitaSelezione è @c true e aggiunge il nodo a @c tileAule.
      *
-     * @param[in] obj Oggetto da cui ricavare i dati per costruire la scheda.
+     * @pre @c tileAule deve essere inizializzato (non @c null) e la risorsa
+     *      @c AuleCard.fxml deve essere presente nel classpath.
      *
-     * @pre @c tileAule deve essere inizializzato (non @c null) e il file FXML
-     *      @c AuleCard.fxml deve essere disponibile sul classpath.
-     *
-     * @post Se @p obj è del tipo atteso (@c Aula) e il caricamento FXML va a buon
-     *       fine, la relativa scheda viene aggiunta al contenitore della vista e
-     *       @c auleCardController referenzia il controller dell'ultima card caricata.
+     * @post @c auleCardController referenzia il controller dell'ultima card caricata.
      *
      * @see AuleCardController
      * @see AuleCardController::setSelectionMode()
      * @see Aula
-     * @see aggiornaCards()
      */
     @Override
     public void aggiungiCard(Object obj){
@@ -410,26 +384,23 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
 
     /**
-     * @brief Predispone il pannello laterale per l'inserimento di un nuovo elemento.
+     * @copydoc IntControllerPrincipale::mostraAggiunta()
      *
-     * @details Azzera @c aula, svuota i campi di testo (@c textInputCodice,
-     * @c textInputNome, @c textInputEdificio, @c textInputPiano,
-     * @c textInputCapienza), imposta @c modalitaModifica a @c false, aggiorna
-     * stile e testo di @c confermaButton e rende visibili @c pannelloLaterale,
-     * @c separatoreLaterale e @c codiceUnivocoBox.
+     * @details Azzera @c aula, imposta lo stile verde su @c confermaButton,
+     * @c aggiungiModificaDocenteIcon e @c boxIconaAggiuntaModifica, imposta il
+     * titolo su @c "Aggiungi Aula" e il pulsante su @c "Aggiungi", rende visibili
+     * @c separatoreLaterale e @c codiceUnivocoBox e nasconde @c errorLabel.
      *
-     * @pre I controlli @c confermaButton, i campi @c textInputCodice,
-     *      @c textInputNome, @c textInputEdificio, @c textInputPiano,
-     *      @c textInputCapienza, @c pannelloLaterale, @c separatoreLaterale,
-     *      @c titoloPannelloLaterale, @c codiceUnivocoBox ed @c errorLabel
-     *      sono inizializzati.
+     * @pre I controlli FXML del pannello laterale (@c confermaButton,
+     *      @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica, i campi
+     *      di input, @c titoloPannelloLaterale, @c codiceUnivocoBox,
+     *      @c errorLabel, @c pannelloLaterale e @c separatoreLaterale) devono
+     *      essere inizializzati (non @c null).
      *
-     * @post La modalità di modifica è disattivata (@c modalitaModifica = @c false),
-     *       i campi del pannello sono pronti per l'inserimento e il pannello
-     *       laterale è visibile.
+     * @post @c aula è @c null, @c codiceUnivocoBox è visibile ed @c errorLabel
+     *       è nascosta.
      *
      * @see confermaButtonPressed(ActionEvent)
-     * @see mostraModifica(Object)
      * @see Aula
      */
     @Override
@@ -460,29 +431,24 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
 
     /**
-     * @brief Predispone il pannello laterale per la modifica di un elemento esistente.
+     * @copydoc IntControllerPrincipale::mostraModifica(Object)
      *
-     * @details Se @p obj è un'istanza di @c Aula, assegna il riferimento a
-     * @c aula, imposta @c modalitaModifica a @c true, aggiorna stile e testo di
-     * @c confermaButton e @c titoloPannelloLaterale, popola @c textInputNome,
-     * @c textInputEdificio, @c textInputPiano e @c textInputCapienza con i dati
-     * dell'aula, nasconde @c codiceUnivocoBox ed @c errorLabel e rende visibili
-     * @c pannelloLaterale e @c separatoreLaterale.
+     * @details Salva l'istanza @c Aula in @c aula, imposta lo stile giallo su
+     * @c confermaButton, @c aggiungiModificaDocenteIcon e
+     * @c boxIconaAggiuntaModifica, imposta il titolo su @c "Modifica Aula" e il
+     * pulsante su @c "Salva", nasconde @c codiceUnivocoBox ed @c errorLabel e
+     * rende visibile @c separatoreLaterale.
      *
-     * @param[in] obj Oggetto da modificare, se compatibile con il tipo @c Aula
-     *                gestito dal controller.
+     * @pre I controlli FXML del pannello laterale (@c confermaButton,
+     *      @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica, i campi
+     *      di input, @c titoloPannelloLaterale, @c codiceUnivocoBox,
+     *      @c errorLabel, @c pannelloLaterale e @c separatoreLaterale) devono
+     *      essere inizializzati (non @c null).
      *
-     * @pre I controlli @c confermaButton, @c titoloPannelloLaterale, i campi
-     *      @c textInputNome, @c textInputEdificio, @c textInputPiano,
-     *      @c textInputCapienza, @c codiceUnivocoBox, @c errorLabel,
-     *      @c pannelloLaterale e @c separatoreLaterale sono inizializzati.
-     *
-     * @post Se @p obj è valido per il controller (@c Aula), la modalità di
-     *       modifica è attivata, i campi sono popolati con i dati dell'elemento e
-     *       il pannello laterale è visibile.
+     * @post Se @p obj è un'istanza di @c Aula, @c aula referenzia l'aula da
+     *       modificare e @c codiceUnivocoBox ed @c errorLabel risultano nascosti.
      *
      * @see confermaButtonPressed(ActionEvent)
-     * @see mostraAggiunta()
      * @see Aula
      */
     @Override
@@ -609,23 +575,18 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
     
     /**
-     * @brief Rimuove l'elemento associato all'oggetto indicato e aggiorna la vista.
+     * @copydoc IntControllerPrincipale::rimuovi(Object)
      *
-     * @details Se @p obj è un'istanza di @c Aula, rimuove le prenotazioni
-     * associate e l'aula tramite @c gestoreApplicazione, azzera la selezione in
-     * @c treeEdifici e @c ultimoSelezionato, nasconde @c edificioTitoloLabel e
-     * @c pianoTitoloLabel, svuota @c tileAule e richiama @ref aggiornaCards().
-     *
-     * @param[in] obj Oggetto da rimuovere, se compatibile con il tipo @c Aula
-     *                gestito dal controller.
+     * @details Rimuove tutte le prenotazioni associate all'@c Aula
+     * tramite @c gestoreApplicazione, azzera la selezione in @c treeEdifici e
+     * @c ultimoSelezionato e nasconde @c edificioTitoloLabel e @c pianoTitoloLabel.
      *
      * @pre I controlli @c treeEdifici, @c edificioTitoloLabel,
-     *      @c pianoTitoloLabel e @c tileAule sono inizializzati.
+     *      @c pianoTitoloLabel e @c tileAule devono essere inizializzati (non @c null).
      *
-     * @post Se @p obj è valido per il controller (@c Aula), l'elemento e le
-     *       relative prenotazioni vengono rimossi e la vista risulta aggiornata.
+     * @post Se @p obj è un'istanza di @c Aula, le relative prenotazioni sono
+     *       rimosse e la selezione sull'albero risulta azzerata.
      *
-     * @see aggiornaCards()
      * @see aggiornaAlbero()
      * @see Aula
      */
