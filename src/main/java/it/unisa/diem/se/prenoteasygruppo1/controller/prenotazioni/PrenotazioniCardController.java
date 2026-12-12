@@ -25,6 +25,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 import javafx.scene.shape.SVGPath;
+import javafx.scene.Node;
 
 
 public class PrenotazioniCardController implements Initializable {
@@ -169,6 +170,9 @@ public class PrenotazioniCardController implements Initializable {
             controllerEliminazione.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.", this);
             
             Stage stage = new Stage();
+            Stage owner = (Stage) ((Node) event.getSource()).getScene().getWindow(); 
+            stage.initOwner(owner); 
+            stage.getIcons().addAll(owner.getIcons());
             stage.setTitle("Conferma Eliminazione");
             stage.setScene(new Scene(root));
         
