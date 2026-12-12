@@ -213,10 +213,13 @@ public class MenuController implements Initializable {
             Parent root = loader.load();
 
             Scene scene = new Scene(root);
+            Stage owner = (Stage) toolBarController.getMainBorderPane().getScene().getWindow();
 
             scene.getStylesheets().addAll(toolBarController.getMainBorderPane().getStylesheets());
 
             Stage stage = new Stage();
+            stage.initOwner(owner); 
+            stage.getIcons().addAll(owner.getIcons());
             stage.setTitle("Crediti");
             stage.setScene(scene);
 
