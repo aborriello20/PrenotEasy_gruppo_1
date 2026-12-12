@@ -9,7 +9,7 @@
 package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.AulaComparator;
+//import it.unisa.diem.se.prenoteasygruppo1.model.aule.AulaComparator;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.RisolutoreAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.RisolutoreDocenti;
@@ -434,7 +434,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
             al.add(p.getAula());
         }
         List<Aula> alSorted = new LinkedList<Aula>(al);
-        alSorted.sort(new AulaComparator());
+        //alSorted.sort(new AulaComparator());
         return alSorted;
 
     }
