@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="644.0" prefWidth="965.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.view.common.CreditiController">
+<BorderPane prefHeight="644.0" prefWidth="965.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" >
 
    <top>
       <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="biancoSuBlu">
