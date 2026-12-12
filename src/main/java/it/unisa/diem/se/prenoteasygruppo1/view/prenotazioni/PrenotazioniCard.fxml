@@ -12,44 +12,48 @@
 
 <VBox fx:id="card" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="316.0" prefWidth="620.0" styleClass="card" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniCardController">
    <children>
-      <HBox alignment="CENTER_LEFT" prefHeight="82.0" prefWidth="595.0" spacing="14.0" styleClass="boxTitoloCard">
+      <HBox alignment="CENTER_LEFT" prefHeight="92.0" prefWidth="618.0" spacing="14.0">
          <padding>
             <Insets left="20.0" right="20.0" />
          </padding>
          <children>
             <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="2.0" HBox.hgrow="ALWAYS">
                <children>
-                  <Label fx:id="nomeLabel" text="Analisi Matematica II">
+                  <Label fx:id="nomeLabel" text="Analisi Matematica II" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="28.0" />
                      </font>
                      <styleClass>
                         <String fx:value="font28" />
-                        <String fx:value="scrittaBold" />
+                        <String fx:value="scrittaBoldBianca" />
                      </styleClass>
                   </Label>
-                  <Label fx:id="tipoLabel" text="Lezione">
+                  <Label fx:id="tipoLabel" text="Lezione" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="19.0" />
                      </font>
                      <styleClass>
                         <String fx:value="font19" />
-                        <String fx:value="scrittaBold" />
+                        <String fx:value="scrittaBoldBianca" />
                      </styleClass>
                   </Label>
                </children>
             </VBox>
             <Button fx:id="modificaButton" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#modificaButtonPressed" prefHeight="42.0" prefWidth="42.0" styleClass="yellowCardButton">
                <graphic>
-                  <SVGPath content="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z" />
+                  <SVGPath content="M5,19H6.43L16.2,9.23L14.78,7.8L5,17.58V19ZM3,21V16.75L16.2,3.57q0.3-0.28 0.66-0.43T17.63,3q0.4,0 0.78,0.15T19.05,3.6L20.43,5q0.3,0.27 0.44,0.65T21,6.4q0,0.4-0.14,0.76T20.43,7.82L7.25,21H3ZM19,6.4L17.6,5L19,6.4ZM15.48,8.52L14.78,7.8L16.2,9.23l-0.72-0.7Z" fill="WHITE" scaleX="1.2" scaleY="1.2" />
                </graphic>
             </Button>
             <Button fx:id="rimuoviButton" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#rimuoviButtonPressed" prefHeight="42.0" prefWidth="42.0" styleClass="redCardButton">
                <graphic>
-                  <SVGPath content="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z" />
+                  <SVGPath content="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9ZM7,6V19V6Z" fill="WHITE" scaleX="1.2" scaleY="1.2" />
                </graphic>
             </Button>
          </children>
+         <styleClass>
+            <String fx:value="boxTitoloCard" />
+            <String fx:value="biancoSuBlu" />
+         </styleClass>
       </HBox>
       <HBox prefHeight="234.0" prefWidth="610.0" spacing="16.0" VBox.vgrow="ALWAYS">
          <padding>

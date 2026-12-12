@@ -27,10 +27,14 @@ and open the template in the editor.
 
 /*FONT*/
 
+.scrittaBoldBianca{
+    -fx-text-fill: white;
+    -fx-font-weight: bold; 
+}
+
 .scrittaBold{
     -fx-text-fill: -blu-scuro;
     -fx-font-weight: bold;
-    
 }
 
 .scrittaSemplice{

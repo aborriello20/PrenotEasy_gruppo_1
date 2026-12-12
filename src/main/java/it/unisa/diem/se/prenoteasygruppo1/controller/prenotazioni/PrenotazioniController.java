@@ -163,6 +163,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        aggiungiButton.setVisible(true);
+        
         ricorrenzaButton.managedProperty().bind(ricorrenzaButton.visibleProperty());
         ricorrenzaButton.setVisible(true);
 
@@ -297,6 +299,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     public void mostraAggiunta() {
         prenotazione = null;
         modalitaModifica = false;
+        
+        aggiungiButton.setVisible(false);
 
         textInputNome.clear();
         
@@ -348,6 +352,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
 
         prenotazione = (Prenotazione) obj;
         modalitaModifica = true;
+        
+        aggiungiButton.setVisible(false);
         
         confermaButton.getStyleClass().remove("greenButton");
         confermaButton.getStyleClass().add("yellowButton");
@@ -438,6 +444,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         }
 
         aggiornaCards();
+        aggiungiButton.setVisible(true);
     }
 
     /**
@@ -451,6 +458,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private void annullaButtonPressed(ActionEvent event) {
         separatoreLaterale.setVisible(false);
         pannelloLaterale.setVisible(false);
+        aggiungiButton.setVisible(true);
     }
 
     @Override
