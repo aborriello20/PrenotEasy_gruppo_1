@@ -223,6 +223,7 @@ and open the template in the editor.
     -fx-stroke-line-join: round;
     -fx-scale-x: 8;
     -fx-scale-y: 8;
+}
     
 .avatar-circle {
     -fx-background-color: white;
@@ -231,8 +232,9 @@ and open the template in the editor.
     -fx-border-width: 1.5;
     -fx-border-radius: 999;
 }
-        
+
+.logoSvg {
+    -fx-fill: -blu-scuro;
 }
-
-
+        
 
