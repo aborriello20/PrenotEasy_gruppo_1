@@ -266,14 +266,14 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     /**
      * @brief Gestisce la pressionne del pulsante Aggiungi
      * 
-     * Il metodo richiama @ref mostraAggiuntaAule(), che 
+     * Il metodo richiama @ref mostraAggiunta(), che 
      *  mostra il pannello per l'aggiunta di una nuova aula.
      * 
      * @param[in] event Evento generato dall'attivazione del pulsante di aggiunta
      * 
      * @post Viene richiesta la visualizzazione del pannello laterale.
      * 
-     * @see mostraAggiuntaAule()
+     * @see mostraAggiunta()
      * 
      */
     @FXML
@@ -350,8 +350,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * 
      * @note Le operazioni effettive di aggiunta e modifica devono ancora essere implementate.
      * 
-     * @see mostraAggiuntaAule()
-     * @see mostraModificaAule()
+     * @see mostraAggiunta()
+     * @see mostraModifica()
      * 
      */
     @FXML
@@ -416,8 +416,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * @post Il separatore verticale viene reso invisibile.
      * @post Il contenuto dei campi del pannello non viene modificato né cancellato.
      * 
-     * @see mostraAggiuntaAule()
-     * @see mostraModificaAule();
+     * @see mostraAggiunta()
+     * @see mostraModifica();
      */
     
     @FXML

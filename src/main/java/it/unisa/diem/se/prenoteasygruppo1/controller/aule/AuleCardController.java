@@ -28,7 +28,6 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 
-
 public class AuleCardController implements Initializable {
     private boolean modalitaSelezione = false;
     private Aula aula;
@@ -80,10 +79,15 @@ public class AuleCardController implements Initializable {
         rimuoviButton.managedProperty().bind(rimuoviButton.visibleProperty());
     } 
     
+    /**
+     * @brief Restituisce l'aula associata alla card.
+     *
+     * @return L'istanza di @c Aula assegnata a questo controller, oppure
+     *         @c null se non ancora impostata.
+     */
     public Aula getAula(){
         return aula;
     }
-    
     
     /**
      * @brief Imposta il riferimento al controller della schermata delle aule.
@@ -102,9 +106,6 @@ public class AuleCardController implements Initializable {
     public void setController(AuleController controller){
         this.auleController=controller;
     }
-    
-    
-
     
     /**
      * @brief Richiede l'apertura della schermata delle prenotazioni per l'aula.
@@ -140,7 +141,7 @@ public class AuleCardController implements Initializable {
      * @brief Richiede l'apertura del pannello laterale per la modifica dell'aula.
      *
      * @details Alla pressione del pulsante di modifica sulla card, invoca
-     * @ref AuleController::mostraModificaAule() sul controller genitore
+     * @ref AuleController::mostraModifica() sul controller genitore
      * per predisporre il pannello laterale in modalità modifica.
      *
      * @param[in] event Evento generato dall'attivazione del pulsante di modifica.
@@ -151,7 +152,7 @@ public class AuleCardController implements Initializable {
      * @post Il pannello laterale della schermata aule viene aperto in
      *       modalità modifica.
      *
-     * @see AuleController::mostraModificaAule()
+     * @see AuleController::mostraModifica()
      * @see setAuleController(AuleController)
      */
     @FXML
@@ -208,19 +209,53 @@ public class AuleCardController implements Initializable {
         }
     }
 
-    
+    /**
+     * @brief Popola i campi della card con i dati dell'aula specificata.
+     *
+     * @details Associa l'istanza di @c Aula al controller e aggiorna le
+     *          etichette grafiche (nome, codice univoco, edificio, piano e
+     *          capienza) prima di restituire il contenitore radice della card.
+     *
+     * @param[in] aula Istanza di @c Aula da visualizzare sulla card.
+     *
+     * @pre Il parametro @p aula e i controlli @c FXML associati alle
+     *      etichette e al contenitore @c card non devono essere @c null.
+     *
+     * @post L'attributo @c aula viene impostato al valore passato, le
+     *       etichette riflettono i dati dell'aula e viene restituito il
+     *       nodo @c HBox della card.
+     *
+     * @return Il contenitore grafico @c HBox rappresentante la card dell'aula.
+     *
+     * @see Aula
+     */
     public HBox setCardAula(Aula aula){
         this.aula=aula;
         
         nomeLabel.setText(aula.getNome());
         codiceUnivocoLabel.setText(aula.getCodice());
-        edificioLabel.setText(aula.getEdificio());
-        pianoLabel.setText("Piano"+aula.getPiano());
+        edificioLabel.setText("Edificio: "+aula.getEdificio());
+        pianoLabel.setText("Piano: "+aula.getPiano());
         capienzaLabel.setText(String.valueOf(aula.getCapienza()));
         
         return card;
     }
 
+    /**
+     * @brief Gestisce la conferma della selezione dell'aula e chiude la finestra.
+     *
+     * @details Comunica l'aula corrente al controller genitore tramite
+     *          @c auleController.setAulaSelezionata(aula) e chiude lo
+     *          @c Stage associato all'evento che ha attivato il pulsante.
+     *
+     * @param[in] event Evento generato dalla pressione del pulsante di selezione.
+     *
+     * @pre Il riferimento @c auleController e il controllo sorgente dell'evento
+     *      con relativa @c Scene e @c Window devono essere validi e non @c null.
+     *
+     * @post L'aula viene impostata su @c auleController e la finestra
+     *       corrente viene chiusa.
+     */
     @FXML
     private void selezionatoButtonPressed(ActionEvent event) {
         auleController.setAulaSelezionata(aula);
@@ -234,10 +269,5 @@ public class AuleCardController implements Initializable {
      modificaButton.setVisible(false);
      rimuoviButton.setVisible(false);
     }
-    
-
-    
-    
-    
-    
+       
 }

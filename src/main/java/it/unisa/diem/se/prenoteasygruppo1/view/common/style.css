@@ -407,6 +407,10 @@ and open the template in the editor.
         
 }
 
+.logoSvg {
+    -fx-fill: -blu-scuro;
+}
+        
 
 .iconaToolBar {
     -fx-fill: transparent;
@@ -426,7 +430,6 @@ and open the template in the editor.
     
     
 }
-
 
 
 
