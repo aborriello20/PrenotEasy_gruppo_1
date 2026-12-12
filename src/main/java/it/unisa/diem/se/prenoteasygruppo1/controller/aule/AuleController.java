@@ -543,6 +543,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         if(!ok){
              errorLabel.setText("Uno o più campi errati");
              errorLabel.setVisible(true);
+             
+             return;
         }
             
         treeEdifici.getSelectionModel().clearSelection();

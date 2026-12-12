@@ -487,6 +487,8 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         if(!ok){
             errorLabel.setText("Uno o più campi errati");
             errorLabel.setVisible(true);
+            
+            return;
         }
         
         aggiornaCards();

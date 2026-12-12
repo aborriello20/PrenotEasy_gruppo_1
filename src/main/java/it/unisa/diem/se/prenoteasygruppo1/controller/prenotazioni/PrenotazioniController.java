@@ -441,6 +441,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         if (!ok) {
             errorLabel.setText("Errore aggiunta/modifica");
             errorLabel.setVisible(true);
+            
+            return;
         }
 
         aggiornaCards();
