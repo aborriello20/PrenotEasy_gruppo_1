@@ -288,7 +288,7 @@ and open the template in the editor.
     -fx-background-color: -blu-scuro;
     -fx-text-fill: white;
     -fx-prompt-text-fill: -blu-scuro;
-        -fx-background-radius: 10;
+    -fx-background-radius: 10;
     -fx-border-radius: 10;
     -fx-border-color: transparent;
     -fx-border-width: 1.5;
@@ -313,6 +313,7 @@ and open the template in the editor.
     -fx-prompt-text-fill: -blu-scuro;
     -fx-font-size: 15px;
     -fx-background-radius: 10;
+    -fx-font-weight: bold;
 }
 
 .date-picker .arrow-button {
@@ -373,6 +374,7 @@ and open the template in the editor.
     -fx-prompt-text-fill: -blu-scuro;
     -fx-font-size: 15px;
     -fx-alignment: CENTER;
+    -fx-font-weight: bold;
 }
 
 .spinner .increment-arrow-button,
@@ -393,7 +395,6 @@ and open the template in the editor.
 /*****************************************************/
 
 /*CHECKBOX*/
-
 .check-box {
     -fx-text-fill: -blu-scuro;
     -fx-font-size: 15px;
