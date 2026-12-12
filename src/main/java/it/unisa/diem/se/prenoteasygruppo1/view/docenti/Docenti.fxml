@@ -17,7 +17,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController">
+<BorderPane prefHeight="581.0" prefWidth="906.0" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">

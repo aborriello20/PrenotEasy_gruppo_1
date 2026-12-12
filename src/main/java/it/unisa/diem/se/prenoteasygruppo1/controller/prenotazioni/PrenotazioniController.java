@@ -452,7 +452,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     }
 
     /*RICERCA*/
-
+    
     private void cercaPrenotazione(ActionEvent event) {
         if (docenteRadioButton.isSelected() && docenteCercato != null) {
             ricercaPerDocente(docenteCercato);
