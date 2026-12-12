@@ -1,10 +1,10 @@
 /**
- * @file CardAuleController.java
+ * @file AuleCardController.java
  * @brief Questo file definisce il controller JavaFX associato alla card della singola aula.
  *
- * @details La classe @c CardAuleController è responsabile della
- * gestione delle interazioni utente relative a una singola scheda aula
- * caricata dinamicamente nella vista @c Aule.fxml.
+ * @details La classe @c AuleCardController è responsabile della gestione delle
+ * interazioni utente relative a una singola scheda aula caricata dinamicamente
+ * nella vista @c Aule.fxml.
  */
 package it.unisa.diem.se.prenoteasygruppo1.controller.aule;
 
@@ -28,6 +28,19 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 
+/**
+ * @class AuleCardController
+ * @brief Controller JavaFX per la gestione di una singola scheda aula.
+ *
+ * @details Gestisce l'inizializzazione dei controlli della card, l'associazione
+ * con l'istanza di @c Aula, la delega delle azioni verso @c AuleController
+ * (prenotazioni, modifica, selezione) e l'apertura della finestra modale di
+ * conferma per l'eliminazione dell'aula.
+ *
+ * @see AuleController
+ * @see Aula
+ * @see ConfermaEliminazioneController
+ */
 public class AuleCardController implements Initializable {
     private boolean modalitaSelezione = false;
     private Aula aula;
@@ -58,15 +71,18 @@ public class AuleCardController implements Initializable {
      * @brief Inizializza il controller della card aula.
      *
      * @details Il metodo viene invocato automaticamente da JavaFX dopo il
-     * caricamento del file @c CardAule.fxml. Non esegue ulteriori
-     * operazioni di inizializzazione.
+     * caricamento del file @c AuleCard.fxml. Imposta @c modalitaSelezione a
+     * @c false, associa le proprietà @c managed alle rispettive proprietà
+     * @c visible dei pulsanti della card e rende inizialmente invisibile
+     * @c selezionatoButton.
      *
      * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
      *                alla classe radice, oppure @c null se non specificato.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,
      *               oppure @c null se non specificate.
      *
-     * @post Il controller della card aula risulta inizializzato.
+     * @post @c modalitaSelezione è impostata a @c false e @c selezionatoButton
+     *       risulta invisibile.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -84,6 +100,11 @@ public class AuleCardController implements Initializable {
      *
      * @return L'istanza di @c Aula assegnata a questo controller, oppure
      *         @c null se non ancora impostata.
+     *
+     * @post Lo stato interno del controller non viene modificato.
+     *
+     * @see Aula
+     * @see setCardAula(Aula)
      */
     public Aula getAula(){
         return aula;
@@ -93,8 +114,8 @@ public class AuleCardController implements Initializable {
      * @brief Imposta il riferimento al controller della schermata delle aule.
      *
      * @details Associa alla card l'istanza di @c AuleController che la ospita,
-     * consentendo ai pulsanti della scheda di delegare la navigazione e
-     * l'apertura del pannello laterale di modifica.
+     * consentendo ai pulsanti della scheda di delegare la navigazione, la
+     * selezione e l'apertura del pannello laterale di modifica.
      *
      * @param[in] controller Istanza di @c AuleController da associare alla card.
      *
@@ -111,22 +132,18 @@ public class AuleCardController implements Initializable {
      * @brief Richiede l'apertura della schermata delle prenotazioni per l'aula.
      *
      * @details In seguito alla pressione del pulsante delle prenotazioni sulla
-     * card, il metodo delega l'apertura della vista delle prenotazioni
-     * richiamando @ref AuleController::apriPrenotazioni(ActionEvent).
-     * L'operazione viene eseguita solo se il riferimento al controller genitore
-     * è stato impostato e non è @c null.
+     * card, delega l'apertura della vista delle prenotazioni filtrata sull'aula
+     * richiamando @ref AuleController::apriPrenotazioniAula(Aula) se
+     * @c auleController non è @c null.
      *
      * @param[in] event Evento generato dall'attivazione del pulsante delle prenotazioni.
      *
      * @post Se @c auleController non è @c null, viene invocato
-     *       @ref AuleController::apriPrenotazioni(ActionEvent).
+     *       @ref AuleController::apriPrenotazioniAula(Aula).
      * @post Se @c auleController è @c null, non viene eseguita alcuna operazione.
      *
-     * @note Il filtraggio automatico delle prenotazioni sulla specifica aula
-     *       rappresentata dalla card sarà completato in fase di implementazione.
-     *
-     * @see AuleController::apriPrenotazioni(ActionEvent)
-     * @see setAuleController(AuleController)
+     * @see AuleController::apriPrenotazioniAula(Aula)
+     * @see setController(AuleController)
      */
     @FXML
     private void prenotazioniButtonPressed(ActionEvent event) {
@@ -141,40 +158,40 @@ public class AuleCardController implements Initializable {
      * @brief Richiede l'apertura del pannello laterale per la modifica dell'aula.
      *
      * @details Alla pressione del pulsante di modifica sulla card, invoca
-     * @ref AuleController::mostraModifica() sul controller genitore
-     * per predisporre il pannello laterale in modalità modifica.
+     * @ref AuleController::mostraModifica(Object) sul controller genitore
+     * passando l'istanza @c aula corrente.
      *
      * @param[in] event Evento generato dall'attivazione del pulsante di modifica.
      *
      * @pre Il riferimento @c auleController deve essere stato inizializzato
-     *      tramite @ref setAuleController(AuleController) e non essere @c null.
+     *      tramite @ref setController(AuleController) e non essere @c null.
      *
      * @post Il pannello laterale della schermata aule viene aperto in
-     *       modalità modifica.
+     *       modalità modifica con i dati di @c aula.
      *
-     * @see AuleController::mostraModifica()
-     * @see setAuleController(AuleController)
+     * @see AuleController::mostraModifica(Object)
+     * @see setController(AuleController)
      */
     @FXML
     private void modificaButtonPressed(ActionEvent event) {
         auleController.mostraModifica(aula);
     }
     
-
-/**
+    /**
      * @brief Apre la finestra modale di conferma per l'eliminazione dell'aula.
      *
      * @details Carica la vista @c ConfermaEliminazione.fxml tramite @c FXMLLoader,
-     * configura i testi della finestra invocando
-     * @ref ConfermaEliminazioneController::setView(String, String, String)
-     * e visualizza un nuovo @c Stage con modalità @c Modality.APPLICATION_MODAL.
-     * In caso di errore di I/O durante il caricamento della risorsa FXML,
-     * l'eccezione @c IOException viene catturata e ne viene stampato lo stack trace.
+     * configura i testi e i riferimenti del controller di conferma
+     * (@c ConfermaEliminazioneController) e visualizza un nuovo @c Stage con
+     * modalità @c Modality.APPLICATION_MODAL. In caso di errore di I/O durante il
+     * caricamento della risorsa FXML, l'eccezione @c IOException viene catturata
+     * e ne viene stampato lo stack trace.
      *
      * @param[in] event Evento generato dall'attivazione del pulsante di rimozione.
      *
-     * @pre La risorsa @c /testmockup/view/ConfermaEliminazione.fxml deve essere
-     *      presente e accessibile nel classpath.
+     * @pre La risorsa
+     *      @c /it/unisa/diem/se/prenoteasygruppo1/view/confermaEliminazione/ConfermaEliminazione.fxml
+     *      deve essere presente e accessibile nel classpath.
      *
      * @post Se il caricamento riesce, viene creata e mostrata la finestra modale
      *       di conferma configurata per la rimozione dell'aula.
@@ -182,7 +199,7 @@ public class AuleCardController implements Initializable {
      *       la traccia dell'errore viene stampata su standard error.
      *
      * @see ConfermaEliminazioneController
-     * @see ConfermaEliminazioneController::setView(String, String, String)
+     * @see AuleController::rimuovi(Object)
      */
     @FXML
     private void rimuoviButtonPressed(ActionEvent event) {
@@ -213,21 +230,22 @@ public class AuleCardController implements Initializable {
      * @brief Popola i campi della card con i dati dell'aula specificata.
      *
      * @details Associa l'istanza di @c Aula al controller e aggiorna le
-     *          etichette grafiche (nome, codice univoco, edificio, piano e
-     *          capienza) prima di restituire il contenitore radice della card.
+     * etichette grafiche (nome, codice univoco, edificio, piano e capienza)
+     * prima di restituire il contenitore radice della card.
      *
      * @param[in] aula Istanza di @c Aula da visualizzare sulla card.
      *
-     * @pre Il parametro @p aula e i controlli @c FXML associati alle
-     *      etichette e al contenitore @c card non devono essere @c null.
+     * @pre Il parametro @p aula e i controlli @c FXML associati alle etichette
+     *      e al contenitore @c card non devono essere @c null.
      *
-     * @post L'attributo @c aula viene impostato al valore passato, le
-     *       etichette riflettono i dati dell'aula e viene restituito il
-     *       nodo @c HBox della card.
+     * @post L'attributo @c aula viene impostato al valore passato, le etichette
+     *       riflettono i dati dell'aula e viene restituito il nodo @c HBox
+     *       della card.
      *
      * @return Il contenitore grafico @c HBox rappresentante la card dell'aula.
      *
      * @see Aula
+     * @see getAula()
      */
     public HBox setCardAula(Aula aula){
         this.aula=aula;
@@ -245,16 +263,21 @@ public class AuleCardController implements Initializable {
      * @brief Gestisce la conferma della selezione dell'aula e chiude la finestra.
      *
      * @details Comunica l'aula corrente al controller genitore tramite
-     *          @c auleController.setAulaSelezionata(aula) e chiude lo
-     *          @c Stage associato all'evento che ha attivato il pulsante.
+     * @ref AuleController::setAulaSelezionata(Aula) e chiude lo @c Stage
+     * associato all'evento che ha attivato il pulsante.
      *
      * @param[in] event Evento generato dalla pressione del pulsante di selezione.
      *
-     * @pre Il riferimento @c auleController e il controllo sorgente dell'evento
-     *      con relativa @c Scene e @c Window devono essere validi e non @c null.
+     * @pre @c auleController deve essere inizializzato (non @c null).
      *
-     * @post L'aula viene impostata su @c auleController e la finestra
-     *       corrente viene chiusa.
+     * @post L'aula viene impostata su @c auleController e la finestra corrente
+     *       viene chiusa.
+     *
+     * @note Il pulsante di selezione è visibile solo quando la card è in
+     *       modalità selezione (@ref setSelectionMode()).
+     *
+     * @see AuleController::setAulaSelezionata(Aula)
+     * @see setSelectionMode()
      */
     @FXML
     private void selezionatoButtonPressed(ActionEvent event) {
@@ -263,6 +286,21 @@ public class AuleCardController implements Initializable {
         stage.close();
     }
     
+    /**
+     * @brief Abilita la modalità di selezione della card nascondendo i pulsanti di gestione.
+     *
+     * @details Rende visibile il pulsante di conferma selezione (@c selezionatoButton)
+     * e nasconde i pulsanti per prenotazioni, modifica e rimozione dell'aula.
+     *
+     * @pre I pulsanti @c selezionatoButton, @c prenotazioniButton, @c modificaButton
+     *      e @c rimuoviButton devono essere stati inizializzati (non @c null).
+     *
+     * @post @c selezionatoButton è visibile, mentre @c prenotazioniButton,
+     *       @c modificaButton e @c rimuoviButton non sono visibili.
+     *
+     * @see selezionatoButtonPressed(ActionEvent)
+     * @see AuleController::setModalitaSelezione(boolean)
+     */
     public void setSelectionMode(){
      selezionatoButton.setVisible(true);
      prenotazioniButton.setVisible(false);

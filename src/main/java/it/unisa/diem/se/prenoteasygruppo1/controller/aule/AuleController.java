@@ -1,7 +1,10 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file AuleController.java
+ * @brief Questo file definisce il controller JavaFX per la gestione delle aule.
+ *
+ * @details La classe @c AuleController coordina la vista @c Aule.fxml,
+ * gestendo l'albero di edifici e piani, le schede delle aule, i filtri di
+ * ricerca, la selezione di un'aula e il pannello laterale di aggiunta o modifica.
  */
 package it.unisa.diem.se.prenoteasygruppo1.controller.aule;
 
@@ -36,9 +39,24 @@ import it.unisa.diem.se.prenoteasygruppo1.controller.common.IntControllerPrincip
 import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 
 /**
- * FXML Controller class
+ * @class AuleController
+ * @brief Controller JavaFX principale per la vista di gestione delle aule.
  *
- * @author Renyl
+ * @details Implementa @c Initializable e @c IntControllerPrincipale per gestire
+ * l'elenco e le schede delle aule, la gerarchia ad albero di edifici e piani,
+ * la ricerca per nome, codice o capienza minima, l'apertura del pannello
+ * laterale di aggiunta o modifica, l'eliminazione e la modalità di selezione.
+ *
+ * @invariant @c gestoreApplicazione è inizializzato e non @c null per le
+ *            operazioni che accedono ai dati applicativi.
+ *
+ * @see IntControllerPrincipale
+ * @see AuleCardController
+ * @see GestoreApplicazione
+ * @see ToolBarController
+ * @see Aula
+ * @see Edificio
+ * @see Piano
  */
 public class AuleController implements Initializable, IntControllerPrincipale {
     private boolean modalitaModifica;
@@ -100,39 +118,28 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     @FXML
     private HBox campoPianoEdificio;
 
-
-    
-
     /*INIZIALIZAZIONE E SET*/
     
     /**
-     * @brief Inizializza il controller della gestione delle aule
-     * 
-     * Il metodo viene invocato automaticamente da JavaFX dopo aver caricato 
-     *  il file FXML associato al controller
-     * 
-     * Associa le proprietà @c managed del pannello laterale e del separatore verticale 
-     *  alle rispettive proprietà @visible
-     * Rende inizialmente invisibili il separatore verticale e il pannello laterale
-     * Rende inizialmente visibile il contenitore del codice univoco
-     * Imposta la modialita di modifica @c fasle
-     * Popola l'albero degli edifici.
-     * Inizializza le schede delle aule.
-     * 
-     * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi alla classe radice,
-     *  oppure @c null se non specificato
-     * 
-     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice, 
-     *  oppure @c null se non specificate
-     * 
-     * @post Le etichette degli errori risultano invisibili.
-     * @post Il contenitore del codice univoco risulta visibile.
-     * @post Il separatore verticale e il pannello laterale risultano invisibili.
-     * @post L'albero degli edifici è popolato.
-     * @post L'elenco delle card è popolato.
-     * @post La modalità di modifica è disattivata.
-     *  
-     * @see initErrorLabels()
+     * @brief Inizializza il controller della gestione delle aule.
+     *
+     * @details Il metodo viene invocato automaticamente da JavaFX dopo aver
+     * caricato il file FXML associato al controller. Seleziona il filtro di
+     * ricerca per nome, associa le proprietà @c managed alle rispettive
+     * proprietà @c visible dei controlli dinamici, nasconde le etichette titolo
+     * e il pannello laterale, rende visibile @c codiceUnivocoBox e imposta
+     * @c modalitaModifica a @c false.
+     *
+     * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
+     *                alla classe radice, oppure @c null se non specificato.
+     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,
+     *               oppure @c null se non specificate.
+     *
+     * @post @c nomeRadioButton risulta selezionato.
+     * @post @c edificioTitoloLabel, @c pianoTitoloLabel, @c separatoreLaterale e
+     *       @c pannelloLaterale risultano invisibili.
+     * @post @c codiceUnivocoBox risulta visibile.
+     * @post La modalità di modifica è disattivata (@c modalitaModifica = @c false).
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {  
@@ -156,22 +163,85 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         modalitaModifica=false;
     }   
     
-    
+    /**
+     * @brief Imposta il riferimento al controller della barra di navigazione.
+     *
+     * @details Associa al controller un'istanza di @c ToolBarController,
+     * consentendo alla schermata attuale di delegare la navigazione verso le
+     * altre viste applicative.
+     *
+     * @param[in] toolBarController Istanza del controller della barra di navigazione da associare.
+     *
+     * @post Il riferimento @p toolBarController viene assegnato all'attributo
+     *       @c toolBarController della classe.
+     *
+     * @see ToolBarController
+     */
     @Override
     public void setToolBarController(ToolBarController toolBarController){
         this.toolBarController=toolBarController;
     }
     
+    /**
+     * @brief Imposta il gestore dell'applicazione per l'accesso ai dati e ai servizi.
+     *
+     * @details Assegna il riferimento a @c GestoreApplicazione e invoca
+     * @ref aggiornaCards() per popolare le schede delle aule e l'albero degli
+     * edifici con i dati aggiornati.
+     *
+     * @param[in] gestoreApplicazione Istanza di @c GestoreApplicazione da associare.
+     *
+     * @pre Il parametro @p gestoreApplicazione deve essere inizializzato (non @c null)
+     *      prima dell'aggiornamento delle schede.
+     *
+     * @post Il riferimento al gestore dell'applicazione è impostato sull'istanza e
+     *       le schede e l'albero risultano aggiornati.
+     *
+     * @see GestoreApplicazione
+     * @see aggiornaCards()
+     */
     @Override
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
         aggiornaCards();
     }
     
+    /**
+     * @brief Restituisce l'ultimo controller di card aula caricato.
+     *
+     * @details Consente di accedere all'ultima istanza di @c AuleCardController
+     * associata a una scheda aula caricata tramite @ref aggiungiCard(Object).
+     *
+     * @return L'istanza di @c AuleCardController più recente, oppure @c null
+     *         se non è stata ancora caricata alcuna card.
+     *
+     * @post Lo stato interno del controller non viene modificato.
+     *
+     * @see AuleCardController
+     * @see aggiungiCard(Object)
+     */
     public AuleCardController getCardController(){
         return auleCardController;
     }
     
+    /**
+     * @brief Popola e aggiorna la struttura ad albero degli edifici e dei piani.
+     *
+     * @details Azzera la radice corrente di @c treeEdifici, costruisce una nuova
+     * gerarchia di @c TreeItem a partire dagli oggetti @c Edificio e dai relativi
+     * @c Piano recuperati da @c gestoreApplicazione, nasconde il nodo radice ed
+     * espande tutti i nodi edificio.
+     *
+     * @pre @c gestoreApplicazione, il relativo gestore delle aule e @c treeEdifici
+     *      devono essere inizializzati (non @c null).
+     *
+     * @post @c treeEdifici contiene la gerarchia aggiornata ed espansa di edifici
+     *       e piani con nodo radice nascosto.
+     *
+     * @see aggiornaCards()
+     * @see Edificio
+     * @see Piano
+     */
     private void aggiornaAlbero() {
 
         treeEdifici.setRoot(null);
@@ -197,7 +267,24 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         root.getChildren().forEach(edificio -> edificio.setExpanded(true));
     }
 
-    
+    /**
+     * @brief Aggiorna le schede visualizzate nella vista corrente e l'albero degli edifici.
+     *
+     * @details Svuota il contenitore @c tileAule, ricrea una scheda per ciascuna
+     * aula presente in @c gestoreApplicazione tramite @ref aggiungiCard(Object)
+     * e aggiorna la struttura ad albero richiamando @ref aggiornaAlbero().
+     *
+     * @pre @c gestoreApplicazione e il relativo gestore delle aule devono essere
+     *      inizializzati (non @c null), così come @c tileAule.
+     *
+     * @post Le schede presenti nella vista riflettono i dati aggiornati del
+     *       gestore dell'applicazione e l'albero degli edifici e dei piani
+     *       risulta sincronizzato.
+     *
+     * @see aggiungiCard(Object)
+     * @see aggiornaAlbero()
+     * @see GestoreApplicazione
+     */
     @Override
     public void aggiornaCards(){
         tileAule.getChildren().clear();
@@ -208,6 +295,29 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         aggiornaAlbero();
     }
     
+    /**
+     * @brief Crea e aggiunge alla vista la scheda relativa all'oggetto indicato.
+     *
+     * @details Verifica che @p obj sia un'istanza di @c Aula, carica il layout
+     * @c AuleCard.fxml tramite @c FXMLLoader, imposta controller e modello
+     * (@c AuleCardController e @c Aula), applica la modalità di selezione tramite
+     * @ref AuleCardController::setSelectionMode() se attiva e aggiunge il nodo
+     * caricato a @c tileAule.
+     *
+     * @param[in] obj Oggetto da cui ricavare i dati per costruire la scheda.
+     *
+     * @pre @c tileAule deve essere inizializzato (non @c null) e il file FXML
+     *      @c AuleCard.fxml deve essere disponibile sul classpath.
+     *
+     * @post Se @p obj è del tipo atteso (@c Aula) e il caricamento FXML va a buon
+     *       fine, la relativa scheda viene aggiunta al contenitore della vista e
+     *       @c auleCardController referenzia il controller dell'ultima card caricata.
+     *
+     * @see AuleCardController
+     * @see AuleCardController::setSelectionMode()
+     * @see Aula
+     * @see aggiornaCards()
+     */
     @Override
     public void aggiungiCard(Object obj){
         if(!(obj instanceof Aula)) return;
@@ -235,20 +345,19 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     /*NAVIGAZIONE*/
         
     /**
-     * @brief Visualizza la schermata delle prenotazioni
-     * 
-     * In seguito alla pressione del pulsante prenotazioni, il metodo richiama
-     *  il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
-     * L'operazione viene eseguita solo se il riferimento al controller della
-     *  toolbar è stato impostato e non è @c null.
-     * 
-     * @param[in] event Evento generato dall'attivazione del pulsante prenotazioni
-     * 
-     * @post Se @p toolBarController non è @c null, viene invocato il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
-     * 
-     * @post Se @p toolBarController è @c null, non viene eseguita nessuna operazione.
-     * 
-     * @see ToolBarController:apriPrenotazioni(ActionEvent)
+     * @brief Visualizza la schermata delle prenotazioni.
+     *
+     * @details In seguito alla pressione del pulsante delle prenotazioni, delega
+     * l'apertura della vista richiamando @ref ToolBarController::apriPrenotazioni(ActionEvent)
+     * se @c toolBarController non è @c null.
+     *
+     * @param[in] event Evento generato dall'attivazione del pulsante prenotazioni.
+     *
+     * @post Se @c toolBarController non è @c null, viene invocato
+     *       @ref ToolBarController::apriPrenotazioni(ActionEvent).
+     * @post Se @c toolBarController è @c null, non viene eseguita alcuna operazione.
+     *
+     * @see ToolBarController::apriPrenotazioni(ActionEvent)
      * @see setToolBarController(ToolBarController)
      */
     public void apriPrenotazioni(ActionEvent event){
@@ -257,6 +366,23 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      }   
     }
     
+    /**
+     * @brief Richiede l'apertura della schermata delle prenotazioni filtrata sull'aula.
+     *
+     * @details Se il riferimento a @c toolBarController è impostato e diverso da @c null,
+     * delega l'apertura della vista delle prenotazioni per l'aula specificata
+     * invocando @ref ToolBarController::apriPrenotazioniAula(Aula).
+     *
+     * @param[in] aula Istanza di @c Aula per cui aprire la schermata delle prenotazioni.
+     *
+     * @post Se @c toolBarController non è @c null, viene invocato
+     *       @ref ToolBarController::apriPrenotazioniAula(Aula).
+     * @post Se @c toolBarController è @c null, non viene eseguita alcuna operazione.
+     *
+     * @see ToolBarController::apriPrenotazioniAula(Aula)
+     * @see setToolBarController(ToolBarController)
+     * @see Aula
+     */
     public void apriPrenotazioniAula(Aula aula){
         if(toolBarController!=null){
             toolBarController.apriPrenotazioniAula(aula);
@@ -264,24 +390,45 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
     
     /**
-     * @brief Gestisce la pressionne del pulsante Aggiungi
-     * 
-     * Il metodo richiama @ref mostraAggiunta(), che 
-     *  mostra il pannello per l'aggiunta di una nuova aula.
-     * 
-     * @param[in] event Evento generato dall'attivazione del pulsante di aggiunta
-     * 
-     * @post Viene richiesta la visualizzazione del pannello laterale.
-     * 
+     * @brief Gestisce la pressione del pulsante Aggiungi.
+     *
+     * @details Richiama @ref mostraAggiunta() per predisporre e visualizzare il
+     * pannello laterale per l'inserimento di una nuova aula.
+     *
+     * @param[in] event Evento generato dall'attivazione del pulsante di aggiunta.
+     *
+     * @post Viene richiesta la visualizzazione del pannello laterale in modalità inserimento.
+     *
      * @see mostraAggiunta()
-     * 
      */
     @FXML
     private void aggiungiButtonPressed(ActionEvent event) {
         mostraAggiunta();
     }
 
-
+    /**
+     * @brief Predispone il pannello laterale per l'inserimento di un nuovo elemento.
+     *
+     * @details Azzera @c aula, svuota i campi di testo (@c textInputCodice,
+     * @c textInputNome, @c textInputEdificio, @c textInputPiano,
+     * @c textInputCapienza), imposta @c modalitaModifica a @c false, aggiorna
+     * stile e testo di @c confermaButton e rende visibili @c pannelloLaterale,
+     * @c separatoreLaterale e @c codiceUnivocoBox.
+     *
+     * @pre I controlli @c confermaButton, i campi @c textInputCodice,
+     *      @c textInputNome, @c textInputEdificio, @c textInputPiano,
+     *      @c textInputCapienza, @c pannelloLaterale, @c separatoreLaterale,
+     *      @c titoloPannelloLaterale, @c codiceUnivocoBox ed @c errorLabel
+     *      sono inizializzati.
+     *
+     * @post La modalità di modifica è disattivata (@c modalitaModifica = @c false),
+     *       i campi del pannello sono pronti per l'inserimento e il pannello
+     *       laterale è visibile.
+     *
+     * @see confermaButtonPressed(ActionEvent)
+     * @see mostraModifica(Object)
+     * @see Aula
+     */
     @Override
     public void mostraAggiunta() {
         aula=null;
@@ -306,6 +453,32 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         errorLabel.setVisible(false);
     }
 
+    /**
+     * @brief Predispone il pannello laterale per la modifica di un elemento esistente.
+     *
+     * @details Se @p obj è un'istanza di @c Aula, assegna il riferimento a
+     * @c aula, imposta @c modalitaModifica a @c true, aggiorna stile e testo di
+     * @c confermaButton e @c titoloPannelloLaterale, popola @c textInputNome,
+     * @c textInputEdificio, @c textInputPiano e @c textInputCapienza con i dati
+     * dell'aula, nasconde @c codiceUnivocoBox ed @c errorLabel e rende visibili
+     * @c pannelloLaterale e @c separatoreLaterale.
+     *
+     * @param[in] obj Oggetto da modificare, se compatibile con il tipo @c Aula
+     *                gestito dal controller.
+     *
+     * @pre I controlli @c confermaButton, @c titoloPannelloLaterale, i campi
+     *      @c textInputNome, @c textInputEdificio, @c textInputPiano,
+     *      @c textInputCapienza, @c codiceUnivocoBox, @c errorLabel,
+     *      @c pannelloLaterale e @c separatoreLaterale sono inizializzati.
+     *
+     * @post Se @p obj è valido per il controller (@c Aula), la modalità di
+     *       modifica è attivata, i campi sono popolati con i dati dell'elemento e
+     *       il pannello laterale è visibile.
+     *
+     * @see confermaButtonPressed(ActionEvent)
+     * @see mostraAggiunta()
+     * @see Aula
+     */
     @Override
     public void mostraModifica(Object obj) {
         if(!(obj instanceof Aula)) return;
@@ -333,26 +506,29 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     }
      
     /**
-     * @brief Gestisce la pressione del pulsante di conferma del pannello laterale
-     * 
-     * Il metodo verifica il valore dell'attributo @c modalitaModifica per distinguere
-     *  il flusso di operazioni nel caso della modifica e nel caso dell'aggiunta.
-     * 
-     * I rami condizionali vanno completati nel momento dell'implementazione.
-     * 
-     * @param[in] event Evento generato dall'attivazione del tasto di conferma sul pannello laterale
-     *  
-     * @post Se @c modalitaModifica è @c true, viene selezionato il ramo destinato
-     *  alla modifica dell'aula
-     * 
-     * @post Se @c modalitaModifica è @c false, viene selezionato il ramo destinato
-     *  all'aggiunta di una nuova aula.
-     * 
-     * @note Le operazioni effettive di aggiunta e modifica devono ancora essere implementate.
-     * 
+     * @brief Gestisce la conferma dell'inserimento o della modifica di un'aula.
+     *
+     * @details Legge e valida i valori inseriti nei campi del pannello laterale
+     * (inclusa la conversione intera di piano e capienza). In caso di errore di
+     * formato o campi non validi, visualizza il messaggio su @c errorLabel e
+     * interrompe l'operazione; altrimenti esegue la modifica o l'aggiunta tramite
+     * @c gestoreApplicazione, azzera la selezione dell'albero, aggiorna le schede
+     * e nasconde il pannello laterale.
+     *
+     * @param[in] event Evento generato dall'attivazione del tasto di conferma sul pannello laterale.
+     *
+     * @pre I controlli del pannello laterale, @c gestoreApplicazione,
+     *      @c treeEdifici e @c tileAule sono inizializzati (non @c null).
+     *
+     * @post Se i dati inseriti non sono validi, @c errorLabel è visibile e il
+     *       pannello laterale resta aperto.
+     * @post Se i dati sono validi, l'aula viene aggiunta o modificata tramite
+     *       @c gestoreApplicazione, le schede e l'albero sono aggiornati e
+     *       @c pannelloLaterale e @c separatoreLaterale sono nascosti.
+     *
      * @see mostraAggiunta()
-     * @see mostraModifica()
-     * 
+     * @see mostraModifica(Object)
+     * @see aggiornaCards()
      */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
@@ -402,30 +578,48 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         separatoreLaterale.setVisible(false);
     }
     
-    
     /**
-     * @brief Annulla l'operazione corrente.
-     * 
-     * Il metodo gestisce la pressione del pulsante di annullamento.
-     * Rende non visibili il separatore verticale e il pannello laterale,
-     *  ripristinando la visualizzazione principale della schermata.
-     * 
+     * @brief Annulla l'operazione corrente e chiude il pannello laterale.
+     *
+     * @details Gestisce la pressione del pulsante di annullamento rendendo non
+     * visibili @c separatoreLaterale e @c pannelloLaterale, ripristinando la
+     * visualizzazione principale della schermata senza alterare i dati.
+     *
      * @param[in] event Evento generato dall'attivazione del pulsante di annullamento.
-     * 
-     * @post Il pannello laterale viene reso invisibile.
-     * @post Il separatore verticale viene reso invisibile.
+     *
+     * @post @c pannelloLaterale e @c separatoreLaterale vengono resi invisibili.
      * @post Il contenuto dei campi del pannello non viene modificato né cancellato.
-     * 
+     *
      * @see mostraAggiunta()
-     * @see mostraModifica();
+     * @see mostraModifica(Object)
      */
-    
     @FXML
     private void annullaButtonPressed(ActionEvent event) {
         separatoreLaterale.setVisible(false);
         pannelloLaterale.setVisible(false);
     }
     
+    /**
+     * @brief Rimuove l'elemento associato all'oggetto indicato e aggiorna la vista.
+     *
+     * @details Se @p obj è un'istanza di @c Aula, rimuove le prenotazioni
+     * associate e l'aula tramite @c gestoreApplicazione, azzera la selezione in
+     * @c treeEdifici e @c ultimoSelezionato, nasconde @c edificioTitoloLabel e
+     * @c pianoTitoloLabel, svuota @c tileAule e richiama @ref aggiornaCards().
+     *
+     * @param[in] obj Oggetto da rimuovere, se compatibile con il tipo @c Aula
+     *                gestito dal controller.
+     *
+     * @pre I controlli @c treeEdifici, @c edificioTitoloLabel,
+     *      @c pianoTitoloLabel e @c tileAule sono inizializzati.
+     *
+     * @post Se @p obj è valido per il controller (@c Aula), l'elemento e le
+     *       relative prenotazioni vengono rimossi e la vista risulta aggiornata.
+     *
+     * @see aggiornaCards()
+     * @see aggiornaAlbero()
+     * @see Aula
+     */
     @Override
     public void rimuovi(Object obj){
         if(!(obj instanceof Aula)) return;
@@ -448,6 +642,29 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     
     /*RICERCA*/
     
+    /**
+     * @brief Avvia la ricerca delle aule in base al criterio selezionato e a @c searchbar.
+     *
+     * @details Svuota @c tileAule, legge il testo da @c searchbar e delega il
+     * filtro a @ref ricercaPerNome(String), @ref ricercaPerCodice(String) oppure
+     * @ref ricercaPerCapienza(String) in base al radio button selezionato tra
+     * @c nomeRadioButton, @c codiceRadioButton e @c capienzaRadioButton.
+     *
+     * @param[in] event Evento generato dall'attivazione della ricerca.
+     *
+     * @pre I controlli @c tileAule, @c searchbar, @c nomeRadioButton,
+     *      @c codiceRadioButton e @c capienzaRadioButton sono inizializzati.
+     *
+     * @post @c tileAule viene svuotato e, se uno dei radio button
+     *       (@c nomeRadioButton, @c codiceRadioButton o @c capienzaRadioButton)
+     *       è selezionato, viene popolato con le schede restituite dal metodo di
+     *       ricerca corrispondente.
+     *
+     * @see ricercaPerNome(String)
+     * @see ricercaPerCodice(String)
+     * @see ricercaPerCapienza(String)
+     * @see Aula
+     */
     @FXML
     private void cercaAula(ActionEvent event) {
         tileAule.getChildren().clear();
@@ -468,7 +685,23 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         }
     }
 
-    
+    /**
+     * @brief Filtra le aule in base a @p nome e aggiorna le schede in @c tileAule.
+     *
+     * @details Svuota @c tileAule, recupera da @c gestoreApplicazione le aule
+     * corrispondenti a @p nome e aggiunge ciascuna scheda tramite
+     * @ref aggiungiCard(Object).
+     *
+     * @param[in] nome Criterio di ricerca sul nome dell'aula.
+     *
+     * @pre Il contenitore @c tileAule è inizializzato.
+     *
+     * @post @c tileAule contiene le schede delle aule corrispondenti a @p nome.
+     *
+     * @see cercaAula(ActionEvent)
+     * @see aggiungiCard(Object)
+     * @see Aula
+     */
     private void ricercaPerNome(String nome){
         tileAule.getChildren().clear();
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConNome(nome)){
@@ -476,11 +709,51 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         }
     }
     
+    /**
+     * @brief Filtra l'aula in base a @p codice e aggiorna le schede in @c tileAule.
+     *
+     * @details Svuota @c tileAule, recupera da @c gestoreApplicazione l'aula
+     * associata a @p codice e tenta di aggiungerne la scheda tramite
+     * @ref aggiungiCard(Object).
+     *
+     * @param[in] codice Codice univoco dell'aula da cercare.
+     *
+     * @pre Il contenitore @c tileAule è inizializzato.
+     *
+     * @post @c tileAule contiene la scheda dell'aula corrispondente a @p codice,
+     *       se presente.
+     *
+     * @see ricercaPerNome(String)
+     * @see cercaAula(ActionEvent)
+     * @see aggiungiCard(Object)
+     * @see Aula
+     */
     private void ricercaPerCodice(String codice){
         tileAule.getChildren().clear();
                 aggiungiCard(gestoreApplicazione.getGestoreAule().getAulaConCodice(codice));
     }
     
+    /**
+     * @brief Filtra le aule in base alla capienza minima indicata in @p capienza.
+     *
+     * @details Svuota @c tileAule, converte @p capienza in intero, recupera da
+     * @c gestoreApplicazione le aule con capienza almeno pari al valore
+     * indicato e aggiunge ciascuna scheda tramite @ref aggiungiCard(Object).
+     *
+     * @param[in] capienza Valore numerico testuale della capienza minima richiesta.
+     *
+     * @pre Il contenitore @c tileAule è inizializzato e @p capienza rappresenta
+     *      un numero intero valido.
+     *
+     * @post @c tileAule contiene le schede delle aule che soddisfano la
+     *       capienza minima indicata.
+     *
+     * @see cercaAula(ActionEvent)
+     * @see ricercaPerNome(String)
+     * @see ricercaPerCodice(String)
+     * @see aggiungiCard(Object)
+     * @see Aula
+     */
     private void ricercaPerCapienza(String capienza){
         tileAule.getChildren().clear();
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConCapienzaMinima(Integer.parseInt(capienza))){
@@ -488,6 +761,24 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         }
     }
     
+    /**
+     * @brief Filtra le aule appartenenti a @p edificio e aggiorna @c tileAule.
+     *
+     * @details Svuota @c tileAule, recupera da @c gestoreApplicazione le aule
+     * associate a @p edificio e aggiunge ciascuna scheda tramite
+     * @ref aggiungiCard(Object).
+     *
+     * @param[in] edificio Nome dell'edificio di cui mostrare le aule.
+     *
+     * @pre Il contenitore @c tileAule è inizializzato.
+     *
+     * @post @c tileAule contiene le schede delle aule appartenenti a @p edificio.
+     *
+     * @see ricercaPerPiano(String, int)
+     * @see gestisciSelezioneAlbero(MouseEvent)
+     * @see aggiungiCard(Object)
+     * @see Aula
+     */
     private void ricercaPerEdificio(String edificio){
         tileAule.getChildren().clear();
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleIn(edificio)){
@@ -495,6 +786,25 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         }
     }
     
+    /**
+     * @brief Filtra le aule in base a edificio e numero di piano e aggiorna le schede.
+     *
+     * @details Svuota @c tileAule, recupera da @c gestoreApplicazione le aule
+     * appartenenti a @p edificio e al @p piano indicato e aggiunge ciascuna
+     * aula a @c tileAule tramite @ref aggiungiCard(Object).
+     *
+     * @param[in] edificio Nome dell'edificio di riferimento.
+     * @param[in] piano Numero del piano all'interno di @p edificio.
+     *
+     * @pre Il contenitore @c tileAule è inizializzato (non @c null).
+     *
+     * @post @c tileAule contiene le schede delle aule presenti in @p edificio
+     *       al @p piano specificato.
+     *
+     * @see ricercaPerEdificio(String)
+     * @see aggiungiCard(Object)
+     * @see Aula
+     */
     private void ricercaPerPiano(String edificio, int piano){
         tileAule.getChildren().clear(); 
         for(Aula a : gestoreApplicazione.getGestoreAule().getAuleIn(edificio, piano)){
@@ -502,6 +812,32 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         }
     }
 
+    /**
+     * @brief Gestisce la selezione di un nodo in @c treeEdifici e aggiorna il filtro delle aule.
+     *
+     * @details Recupera l'elemento selezionato in @c treeEdifici; se coincide con
+     * @c ultimoSelezionato, deseleziona l'albero, azzera @c ultimoSelezionato,
+     * nasconde @c edificioTitoloLabel e @c pianoTitoloLabel e ripristina tutte le
+     * schede tramite @ref aggiornaCards(). Se invece viene selezionato un nuovo
+     * nodo @c Edificio o @c Piano, aggiorna le etichette titolo e filtra le
+     * schede tramite @ref ricercaPerEdificio(String) o
+     * @ref ricercaPerPiano(String, int).
+     *
+     * @param[in] event Evento del mouse generato sull'albero degli edifici.
+     *
+     * @pre I controlli @c treeEdifici, @c edificioTitoloLabel,
+     *      @c pianoTitoloLabel e @c tileAule sono inizializzati (non @c null).
+     *
+     * @post @c ultimoSelezionato e la visibilità/testo di @c edificioTitoloLabel
+     *       e @c pianoTitoloLabel riflettono la selezione corrente, e @c tileAule
+     *       mostra le schede coerenti con il filtro o l'elenco completo.
+     *
+     * @see ricercaPerEdificio(String)
+     * @see ricercaPerPiano(String, int)
+     * @see aggiornaCards()
+     * @see Edificio
+     * @see Piano
+     */
     @FXML
     private void gestisciSelezioneAlbero(MouseEvent event) {
         TreeItem<NodoAlberoAule> selezionato = treeEdifici.getSelectionModel().getSelectedItem();  
@@ -545,14 +881,58 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         
     }
     
+    /**
+     * @brief Imposta la modalità di selezione delle schede aula.
+     *
+     * @details Aggiorna l'attributo @c modalitaSelezione per determinare se le
+     * schede caricate devono abilitare la selezione di un'aula.
+     *
+     * @param[in] modalitaSelezione @c true per attivare la modalità di selezione,
+     *                              @c false per disattivarla.
+     *
+     * @post @c modalitaSelezione assume il valore del parametro passato.
+     *
+     * @see aggiungiCard(Object)
+     * @see getAulaSelezionata()
+     * @see setAulaSelezionata(Aula)
+     */
     public void setModalitaSelezione(boolean modalitaSelezione){
         this.modalitaSelezione=modalitaSelezione;
     }
-    
+
+    /**
+     * @brief Restituisce l'aula attualmente selezionata.
+     *
+     * @details Fornisce l'istanza di @c Aula salvata in @c aulaSelezionata.
+     *
+     * @return L'istanza di @c Aula selezionata, oppure @c null se nessuna aula
+     *         è selezionata.
+     *
+     * @post Lo stato interno del controller non viene modificato.
+     *
+     * @see setAulaSelezionata(Aula)
+     * @see setModalitaSelezione(boolean)
+     * @see Aula
+     */
     public Aula getAulaSelezionata(){
         return aulaSelezionata;
     }
-    
+
+    /**
+     * @brief Imposta l'aula attualmente selezionata.
+     *
+     * @details Aggiorna il riferimento @c aulaSelezionata con l'istanza di
+     * @c Aula fornita.
+     *
+     * @param[in] a Istanza di @c Aula da impostare come selezionata, oppure
+     *            @c null per azzerare la selezione.
+     *
+     * @post @c aulaSelezionata referenzia il parametro @p a.
+     *
+     * @see getAulaSelezionata()
+     * @see setModalitaSelezione(boolean)
+     * @see Aula
+     */
     public void setAulaSelezionata(Aula a){
         this.aulaSelezionata=a;
     }
