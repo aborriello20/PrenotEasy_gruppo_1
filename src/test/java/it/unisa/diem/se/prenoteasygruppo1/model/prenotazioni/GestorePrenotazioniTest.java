@@ -481,4 +481,167 @@ public class GestorePrenotazioniTest {
         File percorso = new File(new File(cartella, "cartella_inesistente"), "prenotazioni.csv");
         assertFalse(new GestorePrenotazioni(percorso.getPath()).addPrenotazione(base));
     }
+    
+    /**
+     * @test
+     * @brief Metodo che testa removePrenotazioneESuccessive(Prenotazione) partendo
+     *        da un'occorrenza centrale, dalla prima e dall'ultima di una ricorrenza
+     *
+     * ID: TC-GPR-09
+     * Test item: removePrenotazioneESuccessive(Prenotazione),
+     *            getPrenotazioni().
+     * Input: gestore.addPrenotazione(base, DATA_1 + 21 giorni),
+     *        gestore.removePrenotazioneESuccessive(occorrenza a +14),
+     *        gestore.removePrenotazioneESuccessive(occorrenza a +7),
+     *        gestore.removePrenotazioneESuccessive(base).
+     * Oracolo: 4 == gestore.getPrenotazioni().size() dopo l'inserimento,
+     *          true e rimangono le occorrenze a DATA_1 e +7 (le precedenti non
+     *          vengono toccate) partendo da +14,
+     *          true e rimane solo base partendo da +7,
+     *          true e 0 prenotazioni rimaste partendo dalla prima.
+     */
+    @Test
+    public void testRemovePrenotazioneESuccessive() {
+        Prenotazione seconda = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(7), INIZIO_1, FINE_1);
+        Prenotazione terza = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(14), INIZIO_1, FINE_1);
+        Prenotazione quarta = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(21), INIZIO_1, FINE_1);
+
+        assertTrue(gestore.addPrenotazione(base, DATA_1.plusDays(21)));
+        assertEquals(4, gestore.getPrenotazioni().size());
+
+        // dalla terza occorrenza: rimuove terza e quarta, restano base e seconda
+        assertTrue(gestore.removePrenotazioneESuccessive(terza));
+        assertEquals(2, gestore.getPrenotazioni().size());
+        assertTrue(gestore.searchPrenotazione(base));
+        assertTrue(gestore.searchPrenotazione(seconda));
+        assertFalse(gestore.searchPrenotazione(terza));
+        assertFalse(gestore.searchPrenotazione(quarta));
+
+        // dalla seconda occorrenza: resta solo base
+        assertTrue(gestore.removePrenotazioneESuccessive(seconda));
+        assertEquals(1, gestore.getPrenotazioni().size());
+        assertTrue(gestore.searchPrenotazione(base));
+
+        // dalla prima occorrenza: non resta nulla
+        assertTrue(gestore.removePrenotazioneESuccessive(base));
+        assertTrue(gestore.getPrenotazioni().isEmpty());
+    }
+
+    /**
+     * @test
+     * @brief Metodo che testa removePrenotazioneESuccessive(Prenotazione) su
+     *        prenotazioni non registrate, singole, e su prenotazioni dello stesso
+     *        gruppo che non fanno parte della catena settimanale
+     *
+     * ID: TC-GPR-10
+     * Test item: removePrenotazioneESuccessive(Prenotazione),
+     *            getPrenotazioni().
+     * Input: gestore.removePrenotazioneESuccessive(nonPresente),
+     *        gestore.removePrenotazioneESuccessive(nonPresenteStessoGruppo),
+     *        gestore.removePrenotazioneESuccessive(singola),
+     *        gestore.removePrenotazioneESuccessive(base) con base ricorrente e
+     *        con una prenotazione estranea alla catena (stessi docente, aula,
+     *        tipo e nome, ma altra fascia oraria e data non multipla di 7 giorni),
+     *        gestore.removePrenotazioneESuccessive(base) già rimossa.
+     * Oracolo: false su prenotazione non registrata e nessuna modifica,
+     *          false su prenotazione non registrata con stesso gruppo di una registrata,
+     *          true su prenotazione singola, che sparisce lasciando le altre,
+     *          true su base, la prenotazione estranea alla catena resta registrata,
+     *          false se si richiama il metodo sulla stessa prenotazione.
+     */
+    @Test
+    public void testRemovePrenotazioneESuccessiveCasiParticolari() {
+        Prenotazione nonPresente = new Prenotazione(docente2, aula2, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1, INIZIO_1, FINE_1);
+        Prenotazione singola = new Prenotazione(docente2, aula2, TipoAttivita.SEMINARIO,
+                "Seminario", DATA_1.plusDays(3), INIZIO_1, FINE_1);
+        Prenotazione estranea = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(8), LocalTime.of(14, 0), LocalTime.of(16, 0));
+        Prenotazione nonPresenteStessoGruppo = new Prenotazione(docente1, aula1, TIPO_1,
+                NOME_ATTIVITA_1, DATA_1.plusDays(28), INIZIO_1, FINE_1);
+
+        assertTrue(gestore.addPrenotazione(base, DATA_1.plusDays(14)));
+        assertTrue(gestore.addPrenotazione(singola));
+        assertTrue(gestore.addPrenotazione(estranea));
+        assertEquals(5, gestore.getPrenotazioni().size());
+
+        assertFalse(gestore.removePrenotazioneESuccessive(nonPresente));
+        assertFalse(gestore.removePrenotazioneESuccessive(nonPresenteStessoGruppo));
+        assertEquals(5, gestore.getPrenotazioni().size());
+
+        // prenotazione singola: viene rimossa solo lei
+        assertTrue(gestore.removePrenotazioneESuccessive(singola));
+        assertFalse(gestore.searchPrenotazione(singola));
+        assertEquals(4, gestore.getPrenotazioni().size());
+
+        // ricorrenza: la prenotazione estranea alla catena non deve essere rimossa
+        assertTrue(gestore.removePrenotazioneESuccessive(base));
+        assertEquals(1, gestore.getPrenotazioni().size());
+        assertTrue(gestore.searchPrenotazione(estranea));
+
+        // seconda rimozione della stessa prenotazione
+        assertFalse(gestore.removePrenotazioneESuccessive(base));
+        assertEquals(1, gestore.getPrenotazioni().size());
+    }
+
+    /**
+     * @test
+     * @brief Metodo che testa la persistenza di removePrenotazioneESuccessive e
+     *        il comportamento in caso di errore di scrittura
+     *
+     * ID: TC-GPR-11
+     * Test item: removePrenotazioneESuccessive(Prenotazione),
+     *            salva(),
+     *            fromRow(String).
+     * Input: gestore.addPrenotazione(base, DATA_1 + 14 giorni),
+     *        gestore.addPrenotazione(singola),
+     *        gestore.removePrenotazioneESuccessive(seconda),
+     *        gestoreNonScrivibile.fromRow(riga) per tutte le occorrenze,
+     *        gestoreNonScrivibile.removePrenotazioneESuccessive(base).
+     * Oracolo: 2 == righe.size() dopo la rimozione (intestazione e base)...
+     *          e righe che contengono base.toRow() e singola.toRow(),
+     *          false == gestoreNonScrivibile.removePrenotazioneESuccessive(base),
+     *          3 == gestoreNonScrivibile.getPrenotazioni().size() (ripristino
+     *          dello stato in memoria quando il salvataggio fallisce).
+     */
+    @Test
+    public void testRemovePrenotazioneESuccessiveSalvataggio() throws IOException {
+        Prenotazione seconda = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(7), INIZIO_1, FINE_1);
+        Prenotazione terza = new Prenotazione(docente1, aula1, TIPO_1, NOME_ATTIVITA_1,
+                DATA_1.plusDays(14), INIZIO_1, FINE_1);
+        Prenotazione singola = new Prenotazione(docente2, aula2, TipoAttivita.SEMINARIO,
+                "Seminario", DATA_1.plusDays(3), INIZIO_1, FINE_1);
+
+        assertTrue(gestore.addPrenotazione(base, DATA_1.plusDays(14)));
+        assertTrue(gestore.addPrenotazione(singola));
+
+        assertTrue(gestore.removePrenotazioneESuccessive(seconda));
+        List<String> righe = Files.readAllLines(file.toPath());
+        assertEquals(3, righe.size()); // intestazione, base e singola
+        assertTrue(righe.contains(base.toRow()));
+        assertTrue(righe.contains(singola.toRow()));
+        assertFalse(righe.contains(seconda.toRow()));
+        assertFalse(righe.contains(terza.toRow()));
+
+        // errore di scrittura: lo stato in memoria deve restare invariato
+        File percorso = new File(new File(cartella, "cartella_inesistente"), "prenotazioni.csv");
+        GestorePrenotazioni nonScrivibile = new GestorePrenotazioni(percorso.getPath());
+        nonScrivibile.setRisolutori(
+                codice -> codice.equals("1") ? aula1 : codice.equals("2") ? aula2 : null,
+                email -> email.equals(docente1.getEmail()) ? docente1
+                        : email.equals(docente2.getEmail()) ? docente2 : null);
+        assertTrue(nonScrivibile.fromRow(base.toRow()));
+        assertTrue(nonScrivibile.fromRow(seconda.toRow()));
+        assertTrue(nonScrivibile.fromRow(terza.toRow()));
+
+        assertFalse(nonScrivibile.removePrenotazioneESuccessive(base));
+        assertEquals(3, nonScrivibile.getPrenotazioni().size());
+        assertTrue(nonScrivibile.searchPrenotazione(base));
+        assertTrue(nonScrivibile.searchPrenotazione(seconda));
+        assertTrue(nonScrivibile.searchPrenotazione(terza));
+    }
 }

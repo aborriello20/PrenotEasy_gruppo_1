@@ -109,6 +109,18 @@ public interface IntGestorePrenotazioni {
     boolean removePrenotazione(Prenotazione prenotazione);
     
     /**
+     * @brief Rimuove una prenotazione e tutte le sue successive.
+     *
+     * @pre @p prenotazione != null
+     * @post se il risultato è @c true, la prenotazione e le sue successive non sono più 
+     * registrate e la nuova collezione è salvata sul file
+     * @param[in] prenotazione prenotazione da rimuovere
+     * @return @c true se la prenotazione e le successive sono state rimosse, @c false se non
+     *         era registrata
+     */
+    boolean removePrenotazioneESuccessive(Prenotazione prenotazione);
+    
+    /**
      * @brief Rimuove tutte le prenotazioni di un docente.
      *
      * @pre @p docente != null
