@@ -109,8 +109,8 @@ and open the template in the editor.
 
 .card{
     -fx-border-color: -grigio-chiaro;
-    -fx-background-radius: 5;
-    -fx-border-radius: 5;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
     -fx-border-width: 1; 
     -fx-border-color: -blu-scuro;
 }
@@ -126,65 +126,79 @@ and open the template in the editor.
 .annullaButton{
     -fx-background-color:  -grigio-chiaro;
     -fx-background-radius:10;
-    -fx-border-color: -blu-scuro;
+    -fx-border-color: transparent;
     -fx-border-radius:  10;
     -fx-text-fill: black;
     -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;    
 }
 
 
 .greenButton{
     -fx-background-color:  -verde;
     -fx-background-radius:10;
-    -fx-border-color: -blu-scuro;
+    -fx-border-color: transparent;
     -fx-border-radius:  10;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;    
 }
 
 .yellowButton{
     -fx-background-color:-giallo;
     -fx-background-radius:10;
-    -fx-border-color:-blu-scuro;
+    -fx-border-color:transparent;
     -fx-border-radius:10;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
 }
 
 .redButton{
     -fx-background-color:-rosso;
     -fx-background-radius:10;
-    -fx-border-color:-blu-scuro;
+    -fx-border-color: transparent;
     -fx-border-radius:10;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
 }
 
 .greenCardButton{
     -fx-background-color:  -verde;
     -fx-background-radius:20;
-    -fx-border-color: -blu-scuro;
+    -fx-border-color: transparent;
     -fx-border-radius:  20;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
 }
 
 .yellowCardButton{
     -fx-background-color:-giallo;
     -fx-background-radius:20;
-    -fx-border-color:-blu-scuro;
+    -fx-border-color:transparent;
     -fx-border-radius:20;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
 }
 
 .redCardButton{
     -fx-background-color:-rosso;
     -fx-background-radius:20;
-    -fx-border-color:-blu-scuro;
+    -fx-border-color:transparent;
     -fx-border-radius:20;
     -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-cursor: hand;
 }
 
 
@@ -201,6 +215,166 @@ and open the template in the editor.
     
 }
 
+
+
+.textfield {
+    -fx-background-color: -grigio-chiaro;
+    -fx-text-fill: -blu-scuro;
+    -fx-prompt-text-fill: -blu-scuro;
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.5;
+
+    -fx-padding: 5 7;
+    -fx-font-size: 15px;
+    -fx-font-family: "Arial";
+}
+
+.textfield:focused {
+    -fx-border-width: 2;
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: -blu-scuro;
+        -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.5;
+
+    -fx-padding: 5 7;
+    -fx-font-size: 15px;
+    -fx-font-family: "Arial";
+}
+
+
+.date-picker {
+    -fx-background-color: -grigio-chiaro;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: -blu-scuro;
+    -fx-prompt-text-fill: -blu-scuro;
+    -fx-font-size: 15px;
+    -fx-background-radius: 10;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: -blu-scuro;
+    -fx-background-radius: 0 10 10 0;
+}
+
+.date-picker .arrow {
+    -fx-background-color: -grigio-chiaro;
+}
+
+.date-picker:focused {
+    -fx-border-color: -blu-scuro;
+    -fx-border-width: 1.5;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+
+.date-picker-popup {
+    -fx-background-color: -grigio-chiaro;
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: -blu-scuro;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: -grigio-chiaro;
+    -fx-text-fill: -blu-scuro;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: -blu-scuro;
+    -fx-text-fill: white;
+}
+
+.spinner {
+    -fx-background-color: -grigio-chiaro;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+}
+
+.spinner .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: -blu-scuro;
+    -fx-prompt-text-fill: -blu-scuro;
+    -fx-font-size: 15px;
+    -fx-alignment: CENTER;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: -blu-scuro;
+    -fx-background-radius: 0 10 10 0;
+}
+
+.spinner .increment-arrow,
+.spinner .decrement-arrow {
+    -fx-background-color: -grigio-chiaro;
+}
+
+.spinner:focused {
+    -fx-border-color: -blu-scuro;
+    -fx-border-width: 1.5;
+}
+
+.check-box {
+    -fx-text-fill: -blu-scuro;
+    -fx-font-size: 15px;
+    -fx-font-family: "Arial";
+    -fx-spacing: 8;
+}
+
+/* Quadratino */
+.check-box .box {
+    -fx-background-color: -grigio-chiaro;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: -blu-scuro;
+    -fx-border-width: 1.5;
+}
+
+/* Quando selezionato */
+.check-box:selected .box {
+    -fx-background-color: -blu-scuro;
+    -fx-border-color: -blu-scuro;
+}
+
+/* Spunta */
+.check-box:selected .mark {
+    -fx-background-color: -grigio-chiaro;
+}
+
+/* Quando passi sopra */
+.check-box:hover .box {
+    -fx-border-color: -blu-scuro;
+    -fx-border-width: 2;
+}
+
+/* Quando è disabilitato */
+.check-box:disabled {
+    -fx-opacity: 0.5;
+}
 
 /*iconee*/
 
@@ -222,6 +396,14 @@ and open the template in the editor.
     -fx-stroke-line-join: round;
     -fx-scale-x: 8;
     -fx-scale-y: 8;
+    
+.avatar-circle {
+    -fx-background-color: white;
+    -fx-background-radius: 999;
+    -fx-border-color: -blu-scuro;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 999;
+}
         
 }
 
@@ -240,7 +422,7 @@ and open the template in the editor.
 }
 
 
-iconaToolBar:hover{
+.iconaToolBar:hover{
     
     
 }

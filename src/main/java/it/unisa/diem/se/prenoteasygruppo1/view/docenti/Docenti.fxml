@@ -17,7 +17,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController">
+<BorderPane prefHeight="1080.0" prefWidth="1920.0" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -26,7 +26,11 @@
         </padding>
 
         <children>
-            <SVGPath fx:id="docentiIcon" content="M40,60 C42,48 44,30 25,32" HBox.hgrow="ALWAYS" />
+            <SVGPath content="M 12.005 11.729 C 14.165 11.729 16.023 9.801 16.023 7.289 C 16.023 4.808 14.155 2.969 12.005 2.969 C 9.856 2.969 7.987 4.848 7.987 7.309 C 7.987 9.801 9.856 11.729 12.005 11.729 Z M 5.697 21.030 H 18.313 C 19.890 21.030 20.453 20.578 20.453 19.695 C 20.453 17.103 17.208 13.527 12.005 13.527 C 6.792 13.527 3.547 17.103 3.547 19.695 C 3.547 20.578 4.110 21.030 5.697 21.030 Z" scaleX="3.0" scaleY="3.0" style="-fx-fill: transparent; -fx-stroke: -blu-scuro; -fx-stroke-width: 2; -fx-stroke-line-cap: round; -fx-stroke-line-join: round;" HBox.hgrow="ALWAYS">
+               <HBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </HBox.margin>
+            </SVGPath>
 
             <VBox spacing="5.0" HBox.hgrow="ALWAYS">
                 <children>
@@ -53,18 +57,21 @@
                                     <ToggleGroup fx:id="ricercaRadio" />
                                  </toggleGroup>
                                  <styleClass>
-                                    <String fx:value="font12" />
+                                    <String fx:value="check-box" />
                                     <String fx:value="scrittaBold" />
+                                    <String fx:value="scritta12" />
                                  </styleClass></RadioButton>
                                     <RadioButton fx:id="cognomeRadioButton" text="Cognome" toggleGroup="$ricercaRadio">
                                  <styleClass>
-                                    <String fx:value="font12" />
+                                    <String fx:value="check-box" />
                                     <String fx:value="scrittaBold" />
+                                    <String fx:value="font12" />
                                  </styleClass></RadioButton>
                                     <RadioButton fx:id="emailRadioButton" text="Email" toggleGroup="$ricercaRadio">
                                  <styleClass>
-                                    <String fx:value="font12" />
+                                    <String fx:value="check-box" />
                                     <String fx:value="scrittaBold" />
+                                    <String fx:value="font12" />
                                  </styleClass></RadioButton>
                                 </children>
                             </HBox>
@@ -75,7 +82,7 @@
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
 
-                            <TextField fx:id="searchbar" maxWidth="Infinity" onAction="#cercaDocente" prefWidth="515.0" promptText="Cerca docente..." HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="searchbar" maxWidth="Infinity" onAction="#cercaDocente" prefWidth="515.0" promptText="Cerca docente..." styleClass="textfield" HBox.hgrow="ALWAYS" />
 
                         </children>
                     </HBox>
@@ -94,6 +101,9 @@
             </Button>
 
         </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
     </HBox>
 </top>
    <center>
@@ -116,7 +126,15 @@
                <children>
                   <HBox alignment="CENTER_LEFT" prefHeight="78.0" prefWidth="268.0">
                      <children>
-                        <SVGPath fx:id="aggiungiModificaDocenteIcon" content="M40,60 C42,48 44,30 25,32" />
+                        <VBox alignment="CENTER" prefHeight="51.0" prefWidth="82.0">
+                           <children>
+                              <HBox fx:id="boxIconaAggiuntaModifica" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="50.0" styleClass="greenButton">
+                                 <children>
+                                    <SVGPath fx:id="aggiungiModificaDocenteIcon" content="M 28,12 L 20,12 L 20,4 C 20,1.79 18.209,0 16,0 C 13.791,0 12,1.79 12,4 L 12,12 L 4,12 C 1.791,12 0,13.79 0,16 C 0,18.21 1.791,20 4,20 L 12,20 L 12,28 C 12,30.21 13.791,32 16,32 C 18.209,32 20,30.21 20,28 L 20,20 L 28,20 C 30.209,20 32,18.21 32,16 C 32,13.79 30.209,12 28,12" fill="WHITE" strokeWidth="0.5" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
                         <Label fx:id="titoloPannelloLaterale" text="Aggiungi docente">
                            <font>
                               <Font size="20.0" />
@@ -147,7 +165,7 @@
                                     <String fx:value="scrittaBold" />
                                  </styleClass>
                               </Label>
-                              <TextField fx:id="textInputNome" promptText="Mario" />
+                              <TextField fx:id="textInputNome" promptText="Mario" styleClass="textfield" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
@@ -174,7 +192,7 @@
                                     <String fx:value="scrittaBold" />
                                  </styleClass>
                               </Label>
-                              <TextField fx:id="textInputCognome" promptText="Rossi" />
+                              <TextField fx:id="textInputCognome" promptText="Rossi" styleClass="textfield" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
@@ -201,7 +219,7 @@
                                     <String fx:value="scrittaBold" />
                                  </styleClass>
                               </Label>
-                              <TextField fx:id="textInputEmail" promptText="mario@example.com" />
+                              <TextField fx:id="textInputEmail" promptText="mario@example.com" styleClass="textfield" />
                               <HBox prefHeight="100.0" prefWidth="200.0" />
                            </children>
                         </VBox>
