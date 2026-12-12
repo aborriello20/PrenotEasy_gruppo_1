@@ -10,15 +10,14 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.control.TreeView?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="581.0" prefWidth="906.0" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController">
+<BorderPane prefHeight="1080.0" prefWidth="1920.0" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController">
    
 <top>
     <HBox alignment="CENTER_LEFT" spacing="15.0">
@@ -27,12 +26,11 @@
         </padding>
 
         <children>
-
-            <ImageView fitHeight="75.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
-                <image>
-                    <Image url="@../../images/home.png" />
-                </image>
-            </ImageView>
+            <SVGPath content="M11.063,2.46883 C11.5716714,2.06187429 12.2791765,2.03280602 12.8162528,2.3816252 L12.937,2.46883 L17.2494,5.91871 C17.67636,6.260305 17.942778,6.7599067 17.991792,7.29932962 L18,7.48045 L18,18.9999 L19,18.9999 L19,10.4999 C19,10.2543889 19.1769086,10.0502644 19.4101355,10.0079345 L19.5,9.99988 L20,9.99988 C21.0543909,9.99988 21.9181678,10.8157482 21.9945144,11.8506337 L22,11.9999 L22,19.8999 C22,20.4669 21.5709778,20.9337222 21.0198548,20.9934452 L20.9,20.9999 L3.1,20.9999 C2.53299067,20.9999 2.06617653,20.5708778 2.00645469,20.0197548 L2,19.8999 L2,11.9999 C2,10.9455091 2.81587733,10.081714 3.85073759,10.0053657 L4,9.99988 L4.5,9.99988 C4.74545778,9.99988 4.9496079,10.1767254 4.99194425,10.4100085 L5,10.4999 L5,18.9999 L6,18.9999 L6,7.48045 C6,6.933637 6.2237058,6.4135135 6.61430643,6.03826498 L6.75061,5.91871 L11.063,2.46883 Z M12,8.99988 C10.8954,8.99988 10,9.89531 10,10.9999 C10,12.1044 10.8954,12.9999 12,12.9999 C13.1046,12.9999 14,12.1044 14,10.9999 C14,9.89531 13.1046,8.99988 12,8.99988 Z" fill="#2b325200" scaleX="4.0" scaleY="4.0" stroke="#2a3151" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="1.5">
+               <HBox.margin>
+                  <Insets left="20.0" right="20.0" />
+               </HBox.margin>
+            </SVGPath>
 
             <VBox spacing="5.0" HBox.hgrow="ALWAYS">
                 <children>
@@ -59,17 +57,20 @@
                                     <ToggleGroup fx:id="ricercaRadio" />
                                  </toggleGroup>
                                  <styleClass>
-                                    <String fx:value="scrittaSemplice" />
+                                    <String fx:value="check-box" />
+                                    <String fx:value="scrittaBold" />
                                     <String fx:value="font12" />
                                  </styleClass></RadioButton>
                                     <RadioButton fx:id="codiceRadioButton" text="Codice" toggleGroup="$ricercaRadio">
                                  <styleClass>
+                                    <String fx:value="check-box" />
                                     <String fx:value="scrittaBold" />
                                     <String fx:value="font12" />
                                  </styleClass></RadioButton>
                                     <RadioButton fx:id="capienzaRadioButton" text="Capienza" toggleGroup="$ricercaRadio">
                                  <styleClass>
-                                    <String fx:value="scrittaSemplice" />
+                                    <String fx:value="check-box" />
+                                    <String fx:value="scrittaBold" />
                                     <String fx:value="font12" />
                                  </styleClass></RadioButton>
                                 </children>
@@ -81,7 +82,7 @@
                     <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="609.0" spacing="12.0">
                         <children>
 
-                            <TextField fx:id="searchbar" maxWidth="Infinity" onAction="#cercaAula" prefWidth="515.0" promptText="Cerca aula..." HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="searchbar" maxWidth="Infinity" onAction="#cercaAula" prefWidth="515.0" promptText="Cerca aula..." styleClass="textfield" HBox.hgrow="ALWAYS" />
 
                         </children>
                     </HBox>
@@ -146,15 +147,19 @@
                <children>
                   <Separator orientation="VERTICAL" prefHeight="438.0" prefWidth="0.0" />
                </children></VBox>
-            <VBox fx:id="pannelloLaterale" alignment="TOP_CENTER" maxWidth="-Infinity" prefHeight="468.0" prefWidth="500.0" spacing="12.0" HBox.hgrow="ALWAYS">
+            <VBox fx:id="pannelloLaterale" alignment="TOP_CENTER" maxWidth="-Infinity" prefHeight="468.0" prefWidth="500.0" spacing="36.0" HBox.hgrow="ALWAYS">
                <children>
                   <HBox alignment="CENTER_LEFT" prefHeight="78.0" prefWidth="268.0">
                      <children>
-                        <ImageView fitHeight="54.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true">
-                           <HBox.margin>
-                              <Insets left="10.0" />
-                           </HBox.margin>
-                        </ImageView>
+                        <VBox alignment="CENTER" prefHeight="51.0" prefWidth="82.0">
+                           <children>
+                              <HBox fx:id="boxIconaAggiuntaModifica" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="50.0" styleClass="greenButton">
+                                 <children>
+                                    <SVGPath fx:id="aggiungiModificaDocenteIcon" content="M 28,12 L 20,12 L 20,4 C 20,1.79 18.209,0 16,0 C 13.791,0 12,1.79 12,4 L 12,12 L 4,12 C 1.791,12 0,13.79 0,16 C 0,18.21 1.791,20 4,20 L 12,20 L 12,28 C 12,30.21 13.791,32 16,32 C 18.209,32 20,30.21 20,28 L 20,20 L 28,20 C 30.209,20 32,18.21 32,16 C 32,13.79 30.209,12 28,12" fill="WHITE" strokeWidth="0.5" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
                         <Label fx:id="titoloPannelloLaterale" text="Aggiungi aula">
                            <font>
                               <Font size="29.0" />
@@ -167,16 +172,16 @@
                      </children>
                   </HBox>
                   <Separator maxWidth="-Infinity" prefHeight="0.0" prefWidth="469.0" />
-                  <HBox fx:id="campoCodiceUnivoco" alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
+                  <HBox fx:id="campoCodiceUnivoco" alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
                      <children>
-                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                        <SVGPath content="M6.93417 4L7 4L17.0658 4C17.9523 3.99995 18.7161 3.99991 19.3278 4.08215C19.9833 4.17028 20.6117 4.36902 21.1213 4.87868C21.631 5.38835 21.8297 6.0167 21.9179 6.67221C22.0001 7.28387 22.0001 8.04767 22 8.93414V15.0659C22.0001 15.9523 22.0001 16.7161 21.9179 17.3278C21.8297 17.9833 21.631 18.6117 21.1213 19.1213C20.6117 19.631 19.9833 19.8297 19.3278 19.9179C18.7161 20.0001 17.9523 20.0001 17.0658 20H6.93417C6.04769 20.0001 5.28387 20.0001 4.67221 19.9179C4.0167 19.8297 3.38835 19.631 2.87868 19.1213C2.36902 18.6117 2.17028 17.9833 2.08215 17.3278C1.99991 16.7161 1.99995 15.9523 2 15.0658L2 9L2 8.93417C1.99995 8.04769 1.99991 7.28387 2.08215 6.67221C2.17028 6.0167 2.36902 5.38835 2.87868 4.87868C3.38835 4.36902 4.0167 4.17028 4.67221 4.08215C5.28387 3.99991 6.04769 3.99995 6.93417 4ZM8.5 10C8.22386 10 8 10.2239 8 10.5C8 10.7761 8.22386 11 8.5 11C8.77614 11 9 10.7761 9 10.5C9 10.2239 8.77614 10 8.5 10ZM6 10.5C6 9.11929 7.11929 8 8.5 8C9.88071 8 11 9.11929 11 10.5C11 11.8807 9.88071 13 8.5 13C7.11929 13 6 11.8807 6 10.5ZM13 8C12.4477 8 12 8.44772 12 9C12 9.55228 12.4477 10 13 10H17C17.5523 10 18 9.55228 18 9C18 8.44772 17.5523 8 17 8H13ZM12 12C12 11.4477 12.4477 11 13 11H17C17.5523 11 18 11.4477 18 12C18 12.5523 17.5523 13 17 13H13C12.4477 13 12 12.5523 12 12ZM7 14C6.44772 14 6 14.4477 6 15C6 15.5523 6.44772 16 7 16H17C17.5523 16 18 15.5523 18 15C18 14.4477 17.5523 14 17 14H7Z" fill="#29304d00" scaleX="3.0" scaleY="3.0" stroke="#29304d">
                            <HBox.margin>
-                              <Insets left="10.0" />
+                              <Insets left="15.0" right="30.0" />
                            </HBox.margin>
-                        </ImageView>
-                        <VBox fx:id="codiceUnivocoBox" alignment="TOP_CENTER" prefHeight="110.0" prefWidth="315.0">
+                        </SVGPath>
+                        <VBox fx:id="codiceUnivocoBox" prefHeight="110.0" prefWidth="315.0">
                            <children>
-                              <Label text="Codice Univoco">
+                              <Label alignment="TOP_LEFT" text="Codice Univoco">
                                  <font>
                                     <Font size="20.0" />
                                  </font>
@@ -185,7 +190,7 @@
                                     <String fx:value="font20" />
                                  </styleClass>
                               </Label>
-                              <TextField fx:id="textInputCodice" prefHeight="26.0" prefWidth="289.0" />
+                              <TextField fx:id="textInputCodice" prefHeight="26.0" prefWidth="289.0" styleClass="textfield" />
                               <HBox prefHeight="20.0" prefWidth="315.0" />
                            </children>
                         </VBox>
@@ -194,14 +199,14 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <HBox alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
+                  <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
                      <children>
-                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                        <SVGPath content="M 20.20,7.14 C 21.09,7.19 21.92,7.62 23.57,8.50 L 31.05,12.49 C 31.10,12.52 31.11,12.53 31.14,12.55 A 2.40,2.40 0 0 1 32.37,14.59 V 14.88 A 2.40,2.40 0 0 1 30.05,17.20 A 1.08,1.08 0 0 0 28.97,18.28 V 26.60 C 28.97,26.79 28.97,26.89 28.98,26.97 A 1.20,1.20 0 0 0 30.01,28.00 C 30.09,28.01 30.18,28.01 30.37,28.01 A 2.40,2.40 0 0 1 30.37,32.81 H 9.60 A 2.40,2.40 0 1 1 9.60,28.01 C 9.79,28.01 9.89,28.01 9.97,28.00 A 1.20,1.20 0 0 0 11.00,26.97 C 11.01,26.89 11.01,26.79 11.01,26.60 V 18.28 A 1.08,1.08 0 0 0 9.93,17.20 A 2.40,2.40 0 0 1 7.61,14.88 V 14.59 A 2.40,2.40 0 0 1 8.84,12.55 L 8.94,12.50 L 16.42,8.50 C 18.07,7.62 18.89,7.19 19.79,7.14 A 4,4 0 0 1 20.20,7.14 Z M 21.80,26.20 C 21.80,26.76 21.80,27.04 21.89,27.26 A 1.20,1.20 0 0 0 22.54,27.91 C 22.76,28.00 23.04,28.00 23.60,28.00 C 24.16,28.00 24.44,28.00 24.66,27.91 A 1.20,1.20 0 0 0 25.31,27.26 C 25.40,27.04 25.40,26.76 25.40,26.20 V 19.00 C 25.40,18.44 25.40,18.16 25.31,17.94 A 1.20,1.20 0 0 0 24.66,17.29 C 24.44,17.20 24.16,17.20 23.60,17.20 C 23.04,17.20 22.76,17.20 22.54,17.29 A 1.20,1.20 0 0 0 21.89,17.94 C 21.80,18.16 21.80,18.44 21.80,19.00 V 26.20 Z M 14.60,26.20 C 14.60,26.76 14.60,27.04 14.69,27.26 A 1.20,1.20 0 0 0 15.34,27.91 C 15.56,28.00 15.84,28.00 16.40,28.00 C 16.96,28.00 17.24,28.00 17.46,27.91 A 1.20,1.20 0 0 0 18.11,27.26 C 18.20,27.04 18.20,26.76 18.20,26.20 V 19.00 C 18.20,18.44 18.20,18.16 18.11,17.94 A 1.20,1.20 0 0 0 17.46,17.29 C 17.24,17.20 16.96,17.20 16.40,17.20 C 15.84,17.20 15.56,17.20 15.34,17.29 A 1.20,1.20 0 0 0 14.69,17.94 C 14.60,18.16 14.60,18.44 14.60,19.00 V 26.20 Z" fill="#29304d00" scaleX="2.0" scaleY="2.0" stroke="#29304d" strokeWidth="2.0">
                            <HBox.margin>
-                              <Insets left="10.0" />
+                              <Insets left="15.0" right="23.0" />
                            </HBox.margin>
-                        </ImageView>
-                        <VBox alignment="TOP_CENTER" prefHeight="74.0" prefWidth="237.0">
+                        </SVGPath>
+                        <VBox prefHeight="74.0" prefWidth="237.0">
                            <children>
                               <Label text="Nome">
                                  <font>
@@ -212,7 +217,7 @@
                                     <String fx:value="font20" />
                                  </styleClass>
                               </Label>
-                              <TextField fx:id="textInputNome" prefHeight="26.0" prefWidth="232.0" />
+                              <TextField fx:id="textInputNome" prefHeight="26.0" prefWidth="232.0" promptText="Aula A" styleClass="textfield" />
                               <HBox prefHeight="20.0" prefWidth="200.0" />
                            </children>
                         </VBox>
@@ -221,76 +226,61 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <HBox fx:id="campoPianoEdificio" alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
+                  <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="236.0">
                      <children>
-                        <VBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="270.0">
+                        <SVGPath content="M8.93417 2C8.04768 1.99995 7.28387 1.99991 6.67221 2.08215C6.01669 2.17028 5.38834 2.36902 4.87868 2.87868C4.36902 3.38835 4.17027 4.0167 4.08214 4.67221C3.9999 5.28387 3.99995 6.04769 4 6.93417L4 20H3C2.44772 20 2 20.4477 2 21C2 21.5523 2.44772 22 3 22H21C21.5523 22 22 21.5523 22 21C22 20.4477 21.5523 20 21 20H20L20 6.93417C20.0001 6.04769 20.0001 5.28387 19.9179 4.67221C19.8297 4.0167 19.631 3.38835 19.1213 2.87868C18.6117 2.36902 17.9833 2.17028 17.3278 2.08215C16.7161 1.99991 15.9523 1.99995 15.0658 2H8.93417ZM11 8C11 8.55228 10.5523 9 10 9H9C8.44772 9 8 8.55228 8 8C8 7.44772 8.44772 7 9 7H10C10.5523 7 11 7.44772 11 8ZM10 13C10.5523 13 11 12.5523 11 12C11 11.4477 10.5523 11 10 11H9C8.44772 11 8 11.4477 8 12C8 12.5523 8.44772 13 9 13H10ZM11 16C11 16.5523 10.5523 17 10 17H9C8.44772 17 8 16.5523 8 16C8 15.4477 8.44772 15 9 15H10C10.5523 15 11 15.4477 11 16ZM15 9C15.5523 9 16 8.55228 16 8C16 7.44772 15.5523 7 15 7H14C13.4477 7 13 7.44772 13 8C13 8.55228 13.4477 9 14 9H15ZM16 12C16 12.5523 15.5523 13 15 13H14C13.4477 13 13 12.5523 13 12C13 11.4477 13.4477 11 14 11H15C15.5523 11 16 11.4477 16 12ZM15 17C15.5523 17 16 16.5523 16 16C16 15.4477 15.5523 15 15 15H14C13.4477 15 13 15.4477 13 16C13 16.5523 13.4477 17 14 17H15Z" fill="#29304d00" scaleX="2.8" scaleY="2.8" stroke="#2b3252" strokeWidth="1.5">
+                           <HBox.margin>
+                              <Insets left="20.0" right="25.0" />
+                           </HBox.margin>
+                        </SVGPath>
+                        <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
                            <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="236.0">
-                                 <children>
-                                    <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                                       <HBox.margin>
-                                          <Insets left="10.0" />
-                                       </HBox.margin>
-                                    </ImageView>
-                                    <VBox alignment="TOP_CENTER" prefHeight="60.0" prefWidth="196.0">
-                                       <children>
-                                          <Label text="Edificio">
-                                             <font>
-                                                <Font size="18.0" />
-                                             </font>
-                                             <styleClass>
-                                                <String fx:value="scrittaBold" />
-                                                <String fx:value="font20" />
-                                             </styleClass>
-                                          </Label>
-                                          <TextField fx:id="textInputEdificio" />
-                                          <HBox prefHeight="20.0" prefWidth="200.0" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
-                        <VBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="250.0">
-                           <children>
-                              <HBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="192.0">
-                                 <children>
-                                    <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                                       <HBox.margin>
-                                          <Insets left="10.0" />
-                                       </HBox.margin>
-                                    </ImageView>
-                                    <VBox alignment="TOP_CENTER" prefHeight="74.0" prefWidth="117.0">
-                                       <children>
-                                          <Label text="Piano">
-                                             <font>
-                                                <Font size="20.0" />
-                                             </font>
-                                             <styleClass>
-                                                <String fx:value="scrittaBold" />
-                                                <String fx:value="font20" />
-                                             </styleClass>
-                                          </Label>
-                                          <TextField fx:id="textInputPiano" />
-                                          <HBox prefHeight="20.0" prefWidth="200.0" />
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
+                              <Label text="Edificio">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="scrittaBold" />
+                                    <String fx:value="font20" />
+                                 </styleClass>
+                              </Label>
+                              <TextField fx:id="textInputEdificio" promptText="E2" styleClass="textfield" />
+                              <HBox prefHeight="20.0" prefWidth="200.0" />
                            </children>
                         </VBox>
                      </children>
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
                   </HBox>
-                  <HBox alignment="TOP_CENTER" prefHeight="55.0" prefWidth="268.0">
+                  <HBox alignment="CENTER_LEFT" prefHeight="74.0" prefWidth="192.0">
                      <children>
-                        <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                        <SVGPath content="M 22.36,2 L 22.36,9.64 L 14.72,9.64 L 14.72,16 L 8.36,16 L 8.36,22.36 L 2,22.36 L 2,30 L 30,30 L 30,19.81 L 30,10.91 L 30,9.64 L 30,2 Z" fill="#29304d00" scaleX="1.7" scaleY="1.7" stroke="#2b3252" strokeWidth="2.5">
                            <HBox.margin>
-                              <Insets left="10.0" />
+                              <Insets left="15.0" right="20.0" />
                            </HBox.margin>
-                        </ImageView>
+                        </SVGPath>
+                        <VBox alignment="TOP_CENTER" prefHeight="74.0" prefWidth="117.0">
+                           <children>
+                              <Label text="Piano">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="scrittaBold" />
+                                    <String fx:value="font20" />
+                                 </styleClass>
+                              </Label>
+                              <TextField fx:id="textInputPiano" promptText="2" styleClass="textfield" />
+                              <HBox prefHeight="20.0" prefWidth="200.0" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="268.0">
+                     <children>
+                        <SVGPath content="M0,18V16.43q0-1.08 1.1-1.75T4,14q0.33,0 0.63,0.01T5.2,14.08q-0.35,0.53-0.53,1.1T4.5,16.38V18H0Zm6,0V16.38q0-0.8 0.44-1.46t1.24-1.16T9.59,13T12,12.75q1.33,0 2.44,0.25t1.91,0.75t1.22,1.16T18,16.38V18H6Zm13.5,0V16.38q0-0.65-0.16-1.22t-0.49-1.08q0.27-0.05 0.56-0.06T20,14q1.8,0 2.9,0.66T24,16.43V18H19.5ZM8.13,16H15.9q-0.25-0.5-1.39-0.88T12,14.75T9.49,15.13T8.13,16ZM4,13q-0.82,0-1.41-0.59T2,11q0-0.85 0.59-1.43T4,9Q4.85,9 5.43,9.57T6,11q0,0.82-0.57,1.41T4,13Zm16,0q-0.82,0-1.41-0.59T18,11q0-0.85 0.59-1.43T20,9q0.85,0 1.43,0.57T22,11q0,0.82-0.57,1.41T20,13Zm-8-1q-1.25,0-2.13-0.88T9,9Q9,7.72 9.88,6.86T12,6q1.28,0 2.14,0.86Q15,7.72 15,9q0,1.25-0.86,2.13T12,12Zm0-2q0.43,0 0.71-0.29T13,9q0-0.43-0.29-0.71T12,8T11.29,8.29T11,9q0,0.42 0.29,0.71T12,10Zm0.03,6ZM12,9Z" fill="#2b325200" scaleX="2.7" scaleY="2.7" stroke="#2b3252" strokeWidth="1.5">
+                           <HBox.margin>
+                              <Insets left="20.0" right="25.0" />
+                           </HBox.margin>
+                        </SVGPath>
                         <VBox alignment="TOP_CENTER" prefHeight="74.0" prefWidth="274.0">
                            <children>
                               <Label text="Capienza">
@@ -302,7 +292,7 @@
                                     <String fx:value="font20" />
                                  </styleClass>
                               </Label>
-                              <TextField fx:id="textInputCapienza" promptText="Rossi" />
+                              <TextField fx:id="textInputCapienza" promptText="200" styleClass="textfield" />
                               <HBox prefHeight="20.0" prefWidth="200.0" />
                            </children>
                         </VBox>
@@ -320,8 +310,8 @@
                   <Separator maxWidth="-Infinity" prefHeight="0.0" prefWidth="480.0" />
                   <HBox alignment="CENTER" prefHeight="141.0" prefWidth="500.0" spacing="150.0">
                      <children>
-                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="30.0" prefWidth="140.0" styleClass="annullaButton" text="Annulla" />
-                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="30.0" prefWidth="140.0" styleClass="greenButton" text="Aggiungi" />
+                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaButtonPressed" prefHeight="50.0" prefWidth="140.0" styleClass="annullaButton" text="Annulla" />
+                        <Button fx:id="confermaButton" mnemonicParsing="false" onAction="#confermaButtonPressed" prefHeight="50.0" prefWidth="140.0" styleClass="greenButton" text="Aggiungi" />
                      </children>
                   </HBox>
                </children>
