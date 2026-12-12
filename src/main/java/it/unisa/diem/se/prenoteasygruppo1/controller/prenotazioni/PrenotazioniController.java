@@ -452,7 +452,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     }
 
     /*RICERCA*/
-
+    /*
     private void cercaPrenotazione(ActionEvent event) {
         if (docenteRadioButton.isSelected() && docenteCercato != null) {
             ricercaPerDocente(docenteCercato);
@@ -460,6 +460,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
             ricercaPerAula(aulaCercata);
         }
     }
+    */
 
     public void ricercaPerDocente(Docente docente) {
         tilePrenotazioni.getChildren().clear();

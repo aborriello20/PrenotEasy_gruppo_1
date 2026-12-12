@@ -23,7 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import it.unisa.diem.se.prenoteasygruppo1.controller.common.ConfermaEliminazioneController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 import javafx.scene.shape.SVGPath;
 
 
@@ -155,7 +155,7 @@ public class PrenotazioniCardController implements Initializable {
     private void rimuoviButtonPressed(ActionEvent event) {
         System.out.println("Tasto premuto");
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/common/ConfermaEliminazione.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/confermaEliminazione/ConfermaEliminazione.fxml"));
             Parent root = loader.load();
             
             ConfermaEliminazioneController controllerEliminazione = loader.getController();
