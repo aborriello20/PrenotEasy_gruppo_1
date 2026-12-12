@@ -1,5 +1,11 @@
-
-
+/**
+ * @file DocentiController.java
+ * @brief Questo file definisce il controller JavaFX per la gestione dei docenti.
+ *
+ * @details La classe @c DocentiController coordina la vista @c Docenti.fxml,
+ * gestendo le schede dei docenti, i filtri di ricerca per nome, cognome ed
+ * email, la selezione di un docente e il pannello laterale di aggiunta o modifica.
+ */
 package it.unisa.diem.se.prenoteasygruppo1.controller.docenti;
 
 import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController;
@@ -29,7 +35,24 @@ import it.unisa.diem.se.prenoteasygruppo1.controller.common.IntControllerPrincip
 import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 import javafx.scene.shape.SVGPath;
 
-
+/**
+ * @class DocentiController
+ * @brief Controller JavaFX principale per la vista di gestione dei docenti.
+ *
+ * @details Implementa @c Initializable e @c IntControllerPrincipale per gestire
+ * l'elenco e le schede dei docenti, la ricerca per nome, cognome o indirizzo
+ * email, l'apertura del pannello laterale di aggiunta o modifica, l'eliminazione
+ * e la modalità di selezione.
+ *
+ * @invariant @c gestoreApplicazione è inizializzato e non @c null per le
+ *            operazioni che accedono ai dati applicativi.
+ *
+ * @see IntControllerPrincipale
+ * @see DocentiCardController
+ * @see GestoreApplicazione
+ * @see ToolBarController
+ * @see Docente
+ */
 public class DocentiController implements Initializable, IntControllerPrincipale{
     
     private boolean modalitaModifica;    //indica se il pannello laterale è settato per la modifica o per l'aggiunta
@@ -84,36 +107,26 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     private HBox boxIconaAggiuntaModifica;
     
      
-     /**
-      * @brief Inizializza il controller della gestione dei docenti.
-      * 
-      * Il metodo viene invocato automaticamente da JavaFX dopo il caricamento del file FXML associato al controller.
-      * 
-      * 
-      * Associa le proprietà @c managed e @c visible del pannello laterale e del separatore verticali.
-      * Rende il pannello laterale e il separatore verticale non visibili.
-      * Associa le proprietà @c managed e @c visible del campo email.
-      * Imposta la modalità di modifica a @c false.
-      * Inizializza le card dei docenti nell'elenco.
-      * Inizializza la Label di errore.
-      * 
-      * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
-      *     alla classe radice, oppure @c null se non specificato.
-      * 
-      * @param[in] rb Risorse utilizzare per localizzare l'oggetto radice,
-      *     oppure @c null se non specificate.
-      * 
-      * @post Le etichette degli errori risultano inizialmente invisibili.
-      * @post Il pannello laterale e il relativo separatore risultano nascosti.
-      * @post Il campo email viene inizializzato e la sua proprietà @c managed
-      *     dipende dalla proprietà @c visible.
-      * @post La modalità di modifica viene impostata a @c false.
-      * @post Le schede dei docenti sono inizializzate.
-      * 
-      * @see initErrorLabels()
-      * 
-      * @see initCards()
-      */
+    /**
+     * @brief Inizializza il controller della gestione dei docenti.
+     *
+     * @details Il metodo viene invocato automaticamente da JavaFX dopo il
+     * caricamento del file FXML associato al controller. Seleziona il filtro di
+     * ricerca per nome, nasconde @c errorLabel, associa le proprietà @c managed
+     * alle rispettive proprietà @c visible di @c errorLabel,
+     * @c pannelloLaterale, @c separatoreLaterale e @c campoEmail, rende non
+     * visibili @c pannelloLaterale e @c separatoreLaterale e imposta
+     * @c modalitaModifica a @c false.
+     *
+     * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
+     *                alla classe radice, oppure @c null se non specificato.
+     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,
+     *               oppure @c null se non specificate.
+     *
+     * @post @c nomeRadioButton risulta selezionato.
+     * @post @c errorLabel, @c pannelloLaterale e @c separatoreLaterale risultano invisibili.
+     * @post La modalità di modifica viene impostata a @c false.
+     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         nomeRadioButton.setSelected(true);
@@ -141,6 +154,15 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     
     /**
      * @copydoc IntControllerPrincipale::setGestoreApplicazione(GestoreApplicazione)
+     *
+     * @details Invoca inoltre @ref aggiornaCards() per popolare immediatamente le
+     * schede dei docenti nella vista con i dati correnti.
+     *
+     * @pre @p gestoreApplicazione deve essere inizializzato (non @c null).
+     *
+     * @post Le schede dei docenti risultano popolate.
+     *
+     * @see aggiornaCards()
      */
     @Override
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
@@ -148,10 +170,35 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         aggiornaCards();
     }
     
+    /**
+     * @brief Restituisce l'ultimo controller di card docente caricato.
+     *
+     * @details Consente di accedere all'ultima istanza di @c DocentiCardController
+     * associata a una scheda docente caricata tramite @ref aggiungiCard(Object).
+     *
+     * @return L'istanza di @c DocentiCardController più recente, oppure @c null
+     *         se non è stata ancora caricata alcuna card.
+     *
+     * @post Lo stato interno del controller non viene modificato.
+     *
+     * @see DocentiCardController
+     * @see aggiungiCard(Object)
+     */
     public DocentiCardController getCardController(){
         return docentiCardController;
     }
     
+    /**
+     * @copydoc IntControllerPrincipale::aggiornaCards()
+     *
+     * @details Svuota @c tileDocenti e ricrea una card per ciascun @c Docente
+     * presente in @c gestoreApplicazione tramite @ref aggiungiCard(Object).
+     *
+     * @pre @c gestoreApplicazione, il relativo gestore dei docenti e
+     *      @c tileDocenti devono essere inizializzati (non @c null).
+     *
+     * @post @c tileDocenti contiene le schede aggiornate di tutti i docenti.
+     */
     @Override
     public void aggiornaCards(){
         tileDocenti.getChildren().clear();
@@ -160,6 +207,23 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         }
     }
     
+    /**
+     * @copydoc IntControllerPrincipale::aggiungiCard(Object)
+     *
+     * @details Carica il layout @c DocentiCard.fxml tramite @c FXMLLoader per
+     * un'istanza di @c Docente, configura @c DocentiCardController, abilita la
+     * modalità di selezione tramite @ref DocentiCardController::setSelectionMode()
+     * se @c modalitaSelezione è @c true e aggiunge il nodo a @c tileDocenti.
+     *
+     * @pre @c tileDocenti deve essere inizializzato (non @c null) e la risorsa
+     *      @c DocentiCard.fxml deve essere presente nel classpath.
+     *
+     * @post @c docentiCardController referenzia il controller dell'ultima card caricata.
+     *
+     * @see DocentiCardController
+     * @see DocentiCardController::setSelectionMode()
+     * @see Docente
+     */
     @Override
     public void aggiungiCard(Object obj) {
         if(!(obj instanceof Docente)) return;
@@ -188,15 +252,19 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     /*NAVIGAZIONE*/ 
     /**
      * @brief Richiede l'apertura della schermata dedicata alle prenotazioni.
-     * 
-     * Il metodo di navigazione chiama il metodo @ref ToolBarController::apriPrenotazioni(ActionEvent).
-     * L'operazione viene eseguita solo se il riferimento al controller della toolbar è stato impostato
-     * e non è @c null.
-     * 
+     *
+     * @details Delega l'apertura della vista delle prenotazioni chiamando
+     * @ref ToolBarController::apriPrenotazioni(ActionEvent) se
+     * @c toolBarController non è @c null.
+     *
      * @param[in] event Evento generato dall'attivazione del pulsante delle prenotazioni.
-     * 
-     * @post Se @p toolBarController è @c null, non viene eseguita nessuna operazione.
-     * 
+     *
+     * @post Se @c toolBarController non è @c null, viene invocato
+     *       @ref ToolBarController::apriPrenotazioni(ActionEvent).
+     * @post Se @c toolBarController è @c null, non viene eseguita nessuna operazione.
+     *
+     * @see ToolBarController::apriPrenotazioni(ActionEvent)
+     * @see setToolBarController(ToolBarController)
      */
      public void apriPrenotazioni(ActionEvent event){
         if(toolBarController !=null){
@@ -204,7 +272,23 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         }
      }
     
-     
+     /**
+      * @brief Richiede l'apertura della schermata delle prenotazioni filtrata sul docente.
+      *
+      * @details Se @c toolBarController non è @c null, delega l'apertura della
+      * vista delle prenotazioni per il docente specificato invocando
+      * @ref ToolBarController::apriPrenotazioniDocente(Docente).
+      *
+      * @param[in] docente Istanza di @c Docente per cui filtrare le prenotazioni.
+      *
+      * @post Se @c toolBarController non è @c null, viene invocato
+      *       @ref ToolBarController::apriPrenotazioniDocente(Docente).
+      * @post Se @c toolBarController è @c null, non viene eseguita alcuna operazione.
+      *
+      * @see ToolBarController::apriPrenotazioniDocente(Docente)
+      * @see setToolBarController(ToolBarController)
+      * @see Docente
+      */
      public void apriPrenotazioniDocente(Docente docente){
          if(toolBarController!=null){
              toolBarController.apriPrenotazioniDocente(docente);
@@ -213,17 +297,16 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     
     /**
      * @brief Gestisce la pressione del pulsante per l'aggiunta di un nuovo docente.
-     * 
-     * Il metodo richiama @ref mostraAggiuntaDocente(), che predisponde
-     * l'interfaccia grafica alla modalità di inserimento di un nuovo docente,
-     * mostrando il pannello laterale e i relativi campi.
-     * 
+     *
+     * @details Richiama @ref mostraAggiunta() per predisporre e visualizzare il
+     * pannello laterale in modalità di inserimento di un nuovo docente.
+     *
      * @param[in] event Evento generato dall'attivazione del pulsante di aggiunta.
-     * 
-     * @post Viene richiesta la visualizzazione del pannello laterale 
-     *  nella modalità di aggiunta di un nuovo docente.
-     * 
-     * @see mostraAggiuntaDocente()
+     *
+     * @post Viene richiesta la visualizzazione del pannello laterale nella
+     *       modalità di aggiunta di un nuovo docente.
+     *
+     * @see mostraAggiunta()
      */
     @FXML
     private void aggiungiButtonPressed(ActionEvent event) {
@@ -232,6 +315,23 @@ public class DocentiController implements Initializable, IntControllerPrincipale
 
     /**
      * @copydoc IntControllerPrincipale::mostraAggiunta()
+     *
+     * @details Azzera @c docente, imposta lo stile verde su
+     * @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica e
+     * @c confermaButton, imposta il titolo su @c "Aggiungi docente" e il
+     * pulsante su @c "Aggiungi", rende visibili @c separatoreLaterale e
+     * @c campoEmail e nasconde @c errorLabel.
+     *
+     * @pre I controlli FXML del pannello laterale (@c aggiungiModificaDocenteIcon,
+     *      @c boxIconaAggiuntaModifica, @c confermaButton, i campi di input,
+     *      @c titoloPannelloLaterale, @c campoEmail, @c errorLabel,
+     *      @c pannelloLaterale e @c separatoreLaterale) devono essere
+     *      inizializzati (non @c null).
+     *
+     * @post @c docente è @c null, @c campoEmail è visibile ed @c errorLabel è nascosta.
+     *
+     * @see confermaButtonPressed(ActionEvent)
+     * @see Docente
      */
     @Override
     public void mostraAggiunta() {
@@ -260,6 +360,24 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     
     /**
      * @copydoc IntControllerPrincipale::mostraModifica(Object)
+     *
+     * @details Salva l'istanza @c Docente in @c docente, imposta lo stile giallo
+     * su @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica e
+     * @c confermaButton, imposta il titolo su @c "Modifica docente" e il
+     * pulsante su @c "Salva", nasconde @c campoEmail ed @c errorLabel e rende
+     * visibile @c separatoreLaterale.
+     *
+     * @pre I controlli FXML del pannello laterale (@c aggiungiModificaDocenteIcon,
+     *      @c boxIconaAggiuntaModifica, @c confermaButton, i campi di input,
+     *      @c titoloPannelloLaterale, @c campoEmail, @c errorLabel,
+     *      @c pannelloLaterale e @c separatoreLaterale) devono essere
+     *      inizializzati (non @c null).
+     *
+     * @post Se @p obj è un'istanza di @c Docente, @c docente referenzia il
+     *       docente da modificare e @c campoEmail ed @c errorLabel risultano nascosti.
+     *
+     * @see confermaButtonPressed(ActionEvent)
+     * @see Docente
      */
     @Override
     public void mostraModifica(Object obj) {
@@ -288,23 +406,23 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         separatoreLaterale.setVisible(true);
     }
     
-        /**
-    * @brief Annulla l'operazione corrente nascondendo il pannello laterale.
-    *
-    * Il metodo gestisce la pressione del pulsante di annullamento,
-    * nascondendo il pannello laterale e il relativo separatore,
-    * ripristinando la visualizzazione principale della schermata dei docenti.
-    *
-    * @param[in] event Evento generato dall'attivazione del pulsante di annullamento.
-    *
-    * @post Il pannello laterale risulta nascosto.
-    * @post Il separatore laterale risulta nascosto.
-    * @post Il contenuto dei campi del pannello non viene modificato
-    *       né cancellato dal metodo.
-    *
-    * @see mostraAggiuntaDocente()
-    * @see mostraModificaDocente()
-    */
+    /**
+     * @brief Annulla l'operazione corrente nascondendo il pannello laterale.
+     *
+     * @details Il metodo gestisce la pressione del pulsante di annullamento,
+     * nascondendo il pannello laterale e il relativo separatore,
+     * ripristinando la visualizzazione principale della schermata dei docenti.
+     *
+     * @param[in] event Evento generato dall'attivazione del pulsante di annullamento.
+     *
+     * @post Il pannello laterale risulta nascosto.
+     * @post Il separatore laterale risulta nascosto.
+     * @post Il contenuto dei campi del pannello non viene modificato
+     *       né cancellato dal metodo.
+     *
+     * @see mostraAggiunta()
+     * @see mostraModifica(Object)
+     */
     @FXML
     private void annullaButtonPressed(ActionEvent event) {
         pannelloLaterale.setVisible(false);
@@ -312,25 +430,29 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     }
 
     /** 
-     * @brief Gestisce la pressione del pulsante di conferma del pannello laterale
-     * 
-     * Il metodo verifica il valore dell'attributo @c modalitaModifica per distinguere
-     *  il flusso di operazioni nel caso della modifica e nel caso dell'aggiunta.
-     * 
-     * I rami condizionali vanno completati nel momento dell'implementazione.
-     * 
-     * @param[in] event Evento generato dall'attivazione del tasto di conferma sul pannello laterale
-     *  
-     * @post Se @c modalitaModifica è @c true, viene selezionato il ramo destinato
-     *  alla modifica del docente.
-     * 
-     * @post Se @c modalitaModifica è @c false, viene selezionato il ramo destinato
-     *  all'aggiunta di un nuovo docente.
-     * 
-     * @note Le operazioni effettive di aggiunta e modifica devono ancora essere implementate.
-     * 
-     * @see mostraAggiuntaDocente()
-     * @see mostraModificaDocente()
+     * @brief Gestisce la conferma dell'inserimento o della modifica di un docente.
+     *
+     * @details Valida i campi @c textInputNome, @c textInputCognome e (in
+     * modalità inserimento) @c textInputEmail. Se uno o più campi risultano
+     * vuoti, rende visibile @c errorLabel e interrompe l'operazione; altrimenti
+     * esegue la modifica o l'aggiunta tramite @c gestoreApplicazione, aggiorna
+     * le schede dei docenti tramite @ref aggiornaCards() e chiude il pannello
+     * laterale e il relativo separatore.
+     *
+     * @param[in] event Evento generato dall'attivazione del tasto di conferma sul pannello laterale.
+     *
+     * @pre I controlli del pannello laterale, @c gestoreApplicazione e
+     *      @c tileDocenti devono essere inizializzati (non @c null).
+     *
+     * @post Se i campi non sono validi, @c errorLabel è visibile e il pannello
+     *       laterale resta aperto.
+     * @post Se i campi sono validi, il docente viene aggiunto o modificato,
+     *       le schede vengono aggiornate e @c pannelloLaterale e
+     *       @c separatoreLaterale vengono nascosti.
+     *
+     * @see mostraAggiunta()
+     * @see mostraModifica(Object)
+     * @see aggiornaCards()
      */
     @FXML
     private void confermaButtonPressed(ActionEvent event) {
@@ -366,6 +488,20 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         separatoreLaterale.setVisible(false);
     }
     
+    /**
+     * @copydoc IntControllerPrincipale::rimuovi(Object)
+     *
+     * @details Rimuove inoltre tutte le prenotazioni associate al @c Docente
+     * tramite @c gestoreApplicazione prima di eliminare il docente stesso.
+     *
+     * @pre @c gestoreApplicazione e i relativi gestori di docenti e prenotazioni
+     *      devono essere inizializzati (non @c null).
+     *
+     * @post Se @p obj è un'istanza di @c Docente, le prenotazioni associate al
+     *       docente risultano rimosse.
+     *
+     * @see Docente
+     */
     @Override
     public void rimuovi(Object obj){
         if(!(obj instanceof Docente)) return;
@@ -378,6 +514,28 @@ public class DocentiController implements Initializable, IntControllerPrincipale
     
     /*RICERCA*/
     
+    /**
+     * @brief Avvia la ricerca dei docenti in base al criterio selezionato e a @c searchbar.
+     *
+     * @details Svuota @c tileDocenti e delega il filtro a
+     * @ref ricercaPerNome(String), @ref ricercaPerCognome(String) oppure
+     * @ref ricercaPerEmail(String) in base al radio button selezionato tra
+     * @c nomeRadioButton, @c cognomeRadioButton ed @c emailRadioButton.
+     *
+     * @param[in] event Evento generato dall'attivazione della ricerca.
+     *
+     * @pre I controlli @c tileDocenti, @c searchbar, @c nomeRadioButton,
+     *      @c cognomeRadioButton ed @c emailRadioButton devono essere
+     *      inizializzati (non @c null).
+     *
+     * @post @c tileDocenti viene svuotato e, se uno dei radio button di filtro è
+     *       selezionato, viene popolato con le schede corrispondenti al criterio.
+     *
+     * @see ricercaPerNome(String)
+     * @see ricercaPerCognome(String)
+     * @see ricercaPerEmail(String)
+     * @see Docente
+     */
     @FXML
     private void cercaDocente(ActionEvent event) {
         tileDocenti.getChildren().clear();
@@ -397,6 +555,24 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         
     }
     
+    /**
+     * @brief Filtra i docenti in base a @p nome e aggiorna le schede in @c tileDocenti.
+     *
+     * @details Svuota @c tileDocenti, recupera da @c gestoreApplicazione i
+     * docenti corrispondenti a @p nome e aggiunge ciascuna scheda tramite
+     * @ref aggiungiCard(Object).
+     *
+     * @param[in] nome Criterio di ricerca sul nome del docente.
+     *
+     * @pre Il contenitore @c tileDocenti e @c gestoreApplicazione devono essere
+     *      inizializzati (non @c null).
+     *
+     * @post @c tileDocenti contiene le schede dei docenti corrispondenti a @p nome.
+     *
+     * @see cercaDocente(ActionEvent)
+     * @see aggiungiCard(Object)
+     * @see Docente
+     */
     private void ricercaPerNome(String nome){
         tileDocenti.getChildren().clear();
         
@@ -405,6 +581,24 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         }
     }
     
+    /**
+     * @brief Filtra i docenti in base a @p cognome e aggiorna le schede in @c tileDocenti.
+     *
+     * @details Svuota @c tileDocenti, recupera da @c gestoreApplicazione i
+     * docenti corrispondenti a @p cognome e aggiunge ciascuna scheda tramite
+     * @ref aggiungiCard(Object).
+     *
+     * @param[in] cognome Criterio di ricerca sul cognome del docente.
+     *
+     * @pre Il contenitore @c tileDocenti e @c gestoreApplicazione devono essere
+     *      inizializzati (non @c null).
+     *
+     * @post @c tileDocenti contiene le schede dei docenti corrispondenti a @p cognome.
+     *
+     * @see cercaDocente(ActionEvent)
+     * @see aggiungiCard(Object)
+     * @see Docente
+     */
     private void ricercaPerCognome(String cognome){
         tileDocenti.getChildren().clear();
         
@@ -414,26 +608,84 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         }
     }
    
+    /**
+     * @brief Filtra il docente in base a @p email e aggiorna le schede in @c tileDocenti.
+     *
+     * @details Svuota @c tileDocenti, recupera da @c gestoreApplicazione il
+     * docente associato a @p email e tenta di aggiungerne la scheda tramite
+     * @ref aggiungiCard(Object).
+     *
+     * @param[in] email Indirizzo email del docente da cercare.
+     *
+     * @pre Il contenitore @c tileDocenti e @c gestoreApplicazione devono essere
+     *      inizializzati (non @c null).
+     *
+     * @post @c tileDocenti contiene la scheda del docente corrispondente a
+     *       @p email, se presente.
+     *
+     * @see cercaDocente(ActionEvent)
+     * @see aggiungiCard(Object)
+     * @see Docente
+     */
      private void ricercaPerEmail(String email){
         tileDocenti.getChildren().clear();
                 aggiungiCard(gestoreApplicazione.getGestoreDocenti().getDocentiConEmail(email));
     }
      
-     
+    /**
+     * @brief Imposta la modalità di selezione delle schede docente.
+     *
+     * @details Aggiorna l'attributo @c modalitaSelezione per determinare se le
+     * schede caricate devono abilitare la selezione di un docente.
+     *
+     * @param[in] modalitaSelezione @c true per attivare la modalità di selezione,
+     *                              @c false per disattivarla.
+     *
+     * @post @c modalitaSelezione assume il valore del parametro passato.
+     *
+     * @see aggiungiCard(Object)
+     * @see getDocenteSelezionato()
+     * @see setDocenteSelezionato(Docente)
+     */
     public void setModalitaSelezione(boolean modalitaSelezione){
         this.modalitaSelezione=modalitaSelezione;
     }
      
+    /**
+     * @brief Restituisce il docente attualmente selezionato.
+     *
+     * @details Fornisce l'istanza di @c Docente salvata in @c docenteSelezionato.
+     *
+     * @return L'istanza di @c Docente selezionata, oppure @c null se nessun
+     *         docente è selezionato.
+     *
+     * @post Lo stato interno del controller non viene modificato.
+     *
+     * @see setDocenteSelezionato(Docente)
+     * @see setModalitaSelezione(boolean)
+     * @see Docente
+     */
     public Docente getDocenteSelezionato(){
         return docenteSelezionato;
     } 
     
+    /**
+     * @brief Imposta il docente attualmente selezionato.
+     *
+     * @details Aggiorna il riferimento @c docenteSelezionato con l'istanza di
+     * @c Docente fornita.
+     *
+     * @param[in] d Istanza di @c Docente da impostare come selezionata, oppure
+     *              @c null per azzerare la selezione.
+     *
+     * @post @c docenteSelezionato referenzia il parametro @p d.
+     *
+     * @see getDocenteSelezionato()
+     * @see setModalitaSelezione(boolean)
+     * @see Docente
+     */
     public void setDocenteSelezionato(Docente d){
         this.docenteSelezionato=d;
     }
      
 }
-
-    
-
-
