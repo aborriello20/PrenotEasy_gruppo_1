@@ -27,6 +27,7 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
+import javafx.scene.shape.SVGPath;
 
 public class AuleCardController implements Initializable {
     private boolean modalitaSelezione = false;
@@ -53,6 +54,7 @@ public class AuleCardController implements Initializable {
     private Button rimuoviButton;
     @FXML
     private Button selezionatoButton;
+
 
     /**
      * @brief Inizializza il controller della card aula.
@@ -237,7 +239,7 @@ public class AuleCardController implements Initializable {
         edificioLabel.setText("Edificio: "+aula.getEdificio());
         pianoLabel.setText("Piano: "+aula.getPiano());
         capienzaLabel.setText(String.valueOf(aula.getCapienza()));
-        
+
         return card;
     }
 
