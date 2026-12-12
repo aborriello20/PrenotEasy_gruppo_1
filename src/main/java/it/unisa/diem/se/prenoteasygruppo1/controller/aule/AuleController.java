@@ -734,8 +734,20 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      */
     private void ricercaPerCapienza(String capienza){
         tileAule.getChildren().clear();
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConCapienzaMinima(Integer.parseInt(capienza))){
-                aggiungiCard(a);   
+        String testo = capienza.trim();
+
+        if (testo.isEmpty()) {
+            aggiornaCards();
+            return;
+        }
+
+        try {
+            int minCapienza = Integer.parseInt(testo);
+            for (Aula a : gestoreApplicazione.getGestoreAule().getAuleConCapienzaMinima(minCapienza)) {
+                aggiungiCard(a);
+            }
+        } catch (NumberFormatException e) {
+            
         }
     }
     
