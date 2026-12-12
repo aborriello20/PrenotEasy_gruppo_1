@@ -10,7 +10,7 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="184.0" maxWidth="388.0" minHeight="170.0" minWidth="362.0" prefHeight="184.0" prefWidth="388.0" spacing="14.0" styleClass="card" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController">
+<HBox fx:id="card" alignment="CENTER_LEFT" maxHeight="184.0" maxWidth="388.0" minHeight="170.0" minWidth="362.0" prefHeight="184.0" prefWidth="388.0" spacing="14.0" styleClass="card" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiCardController">
    <padding>
       <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
    </padding>
@@ -26,9 +26,9 @@
       </Label>
       <VBox alignment="CENTER_LEFT" minWidth="0.0" prefHeight="150.0" prefWidth="239.0" spacing="12.0" HBox.hgrow="ALWAYS">
          <children>
-            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" styleClass="surname-badge">
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0" styleClass="surname-badge">
                <children>
-                  <SVGPath fx:id="cognomeIcon" content="M40,60 C42,48 44,30 25,32" />
+                  <SVGPath fx:id="cognomeIcon" content="M14,13h5V11H14v2Zm0-3h5V8H14v2ZM5,16h8V15.45q0-1.13-1.1-1.79T9,13T6.1,13.66T5,15.45V16Zm5.41-4.59Q11,10.83 11,10q0-0.83-0.59-1.41T9,8Q8.18,8 7.59,8.59T7,10t0.59,1.41T9,12q0.83,0 1.41-0.59ZM4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4H20q0.83,0 1.41,0.59Q22,5.18 22,6V18q0,0.82-0.59,1.41T20,20H4Zm0-2H20V6H4V18Zm0,0V6V18Z" scaleX="1.4" scaleY="1.4" />
                   <Label fx:id="cognomeLabel" text="Rossi">
                      <font>
                         <Font name="System Bold" size="22.0" />
@@ -48,7 +48,6 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
-                  <SVGPath fx:id="nomeIcon" content="M40,60 C42,48 44,30 25,32" />
                   <Label fx:id="nomeLabel" text="Mario">
                      <font>
                         <Font size="20.0" />
@@ -62,9 +61,9 @@
                   <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
                </padding>
             </HBox>
-            <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
-                  <SVGPath fx:id="emailIcon" content="M40,60 C42,48 44,30 25,32" />
+                  <SVGPath fx:id="emailIcon" content="M4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4H20q0.83,0 1.41,0.59Q22,5.18 22,6V18q0,0.82-0.59,1.41T20,20H4Zm8-7L4,8V18H20V8l-8,5Zm0-2l8-5H4l8,5ZM4,8V6V8V18V8Z" scaleX="1.2" scaleY="1.2" />
                   <Label fx:id="emailLabel" prefHeight="18.0" prefWidth="297.0" text="rossimario@example.com" HBox.hgrow="ALWAYS">
                      <font>
                         <Font size="9.0" />
