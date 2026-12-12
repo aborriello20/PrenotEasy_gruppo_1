@@ -215,7 +215,8 @@ public class DocentiCardController implements Initializable {
             
             Stage stage = new Stage();
             Stage owner = (Stage) ((Node) event.getSource()).getScene().getWindow(); 
-            stage.initOwner(owner); stage.getIcons().addAll(owner.getIcons());
+            stage.initOwner(owner); 
+            stage.getIcons().addAll(owner.getIcons());
             
             stage.setTitle("Conferma Eliminazione");
             stage.setScene(new Scene(root));
