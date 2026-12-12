@@ -446,6 +446,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         }
 
         aggiornaCards();
+        pannelloLaterale.setVisible(false);
+        separatoreLaterale.setVisible(false);
         aggiungiButton.setVisible(true);
     }
 
