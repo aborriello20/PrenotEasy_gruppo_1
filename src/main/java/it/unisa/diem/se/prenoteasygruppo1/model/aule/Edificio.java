@@ -39,7 +39,7 @@ public class Edificio implements NodoAlberoAule {
      * 
      * L'oggetto nasce privo di piani
      *
-     * @pre @p nome != null
+     * @pre @p nome diverso da @c null
      *
      * @param nome nome dell'edificio
      */
@@ -100,7 +100,7 @@ public class Edificio implements NodoAlberoAule {
      * Individua il piano corretto in base al piano dell'aula, lo crea se
      * non esiste e delega a esso l'inserimento.
      *
-     * @pre @p aula != null
+     * @pre @p aula diverso da @c null
      * @pre l'edificio dell'aula coincide con il nome di questo edificio
      * @post se il risultato è @c true, l'aula compare nel piano corrispondente
      * @post se il risultato è @c false, l'edificio non è cambiato
@@ -131,7 +131,7 @@ public class Edificio implements NodoAlberoAule {
      *
      * Questo metodo si preoccupa di eliminare il piano dalla collezione se esso resta vuoto
      * 
-     * @pre @p aula != null
+     * @pre @p aula diverso da @c null
      * @post se il risultato è @c true, l'aula non compare più in nessun piano
      * @post se il risultato è @c false, l'edificio non è cambiato
      *

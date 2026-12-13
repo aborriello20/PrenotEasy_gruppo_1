@@ -56,7 +56,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @param[in] piano    Numero di piano in cui si trova l'aula
      * @param[in] capienza Numero di posti disponibili, deve essere sempre >0
      *
-     * @throws IllegalArgumentException se @p capienza minore di 0
+     * @throws IllegalArgumentException se @p capienza minore o uguale di 0
      */
     public Aula(String codice, String nome, String edificio,int piano, int capienza) {
         this.codice = codice;
@@ -129,7 +129,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      *
      * @param[in] edificio nuovo edificio
      * @warning Cambiare edificio significa spostare quest'aula nell'albero delle aule. 
-     * Questo è quello si cui si preoccupa @see IntGestoreAule 
+     * Questo è quello di cui si preoccupa @ref IntGestoreAule 
      */
     void setEdificio(String edificio) {
         this.edificio=edificio;
@@ -140,7 +140,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      *
      * @param[in] piano nuovo piano
      * @warning Cambiare piano significa spostare quest'aula nell'albero delle aule. 
-     * Questo è quello si cui si preoccupa @see IntGestoreAule
+     * Questo è quello di cui si preoccupa @ref IntGestoreAule
      */
     void setPiano(int piano) {
         this.piano=piano;
@@ -150,7 +150,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      * @brief Modifica la capienza dell'aula.
      *
      * @param capienza nuova capienza, deve essere maggiore di zero
-     * @throws IllegalArgumentException se @p capienza maggiore di 0(verifica dell'invariante ancora da implementare)
+     * @throws IllegalArgumentException se @p capienza minore o uguale a 0 
      */
     void setCapienza(int capienza) {
         if(capienza>0){
@@ -187,9 +187,9 @@ public class Aula implements Scrivibile, NodoAlberoAule {
     /**
      * @copydoc NodoAlberoAule::getEtichetta()
      * 
-     * L'etichetta deve mostrare il nome dell'aula e il suo codice
+     * L'etichetta deve mostrare il nome dell'aula e il suo codice.
      * 
-     * @return il nome dell'aula
+     * @return il nome dell'aula e il suo codice.
      */
     @Override
     public String getEtichetta() {
@@ -201,7 +201,7 @@ public class Aula implements Scrivibile, NodoAlberoAule {
      *
      * Essedo le aule foglie dell'albero, la lista restituita è sempre vuota.
      *
-     * @return una lista vuota
+     * @return una lista vuota.
      * @see NodoAlberoAule#getFigli()
      */
     @Override

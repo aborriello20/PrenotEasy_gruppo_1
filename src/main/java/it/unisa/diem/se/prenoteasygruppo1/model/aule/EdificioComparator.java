@@ -9,7 +9,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 import java.util.Comparator;
 
 /**
- * @brief Classe che implementa l'interfaccia Comparator<Piano>
+ * @brief Classe che implementa l'interfaccia Comparator<Edificio>
  * 
  * @see Edificio
  * @see Piano
@@ -22,8 +22,8 @@ public class EdificioComparator implements Comparator<Edificio>{
      * @param[in] e1 primo edificio da confrontare
      * @param[in] e2 secondo edificio da confrontare
      *
-     * @pre @p e1 != null
-     * @pre @p e2 != null
+     * @pre @p e1 diverso da @c null.
+     * @pre @p e2 diverso da @c null.
      * @post Lo stato interno degli oggetti confrontati rimane del tutto inalterato.
      *
      * @return valore negativo se @p e1 precede @p e2, @c 0 se equivalenti,
