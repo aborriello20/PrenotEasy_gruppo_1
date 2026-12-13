@@ -61,7 +61,7 @@
                                     <String fx:value="scrittaBold" />
                                     <String fx:value="font12" />
                                  </styleClass></RadioButton>
-                                    <RadioButton fx:id="codiceRadioButton" text="Codice" toggleGroup="$ricercaRadio">
+                                    <RadioButton fx:id="codiceRadioButton" text="Codice (corrispondenza esatta)" toggleGroup="$ricercaRadio">
                                  <styleClass>
                                     <String fx:value="check-box" />
                                     <String fx:value="scrittaBold" />
