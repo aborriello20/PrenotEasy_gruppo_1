@@ -77,6 +77,8 @@ public class PrenotazioniCardController implements Initializable {
     private SVGPath oraIcon;
     @FXML
     private SVGPath ricorrenzaIcon;
+    @FXML
+    private Label giornoDellaSettimanaLabel;
     
     
     /**
