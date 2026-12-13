@@ -106,7 +106,6 @@ public class Piano implements NodoAlberoAule {
      */
     @Override
     public List<NodoAlberoAule> getFigli() {
-        // TODO
         return new LinkedList<NodoAlberoAule>(aule);
     }
     
