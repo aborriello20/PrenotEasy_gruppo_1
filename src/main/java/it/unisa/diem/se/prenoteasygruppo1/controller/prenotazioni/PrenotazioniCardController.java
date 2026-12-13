@@ -1,10 +1,10 @@
 /**
- * @file CardPrenotazioniController.java
+ * @file PrenotazioniCardController.java
  * @brief Questo file definisce il controller JavaFX associato alla card della singola prenotazione.
  *
- * @details La classe @c CardPrenotazioniController è responsabile
- * della gestione delle interazioni utente relative a una singola scheda
- * prenotazione caricata dinamicamente nella vista @c Prenotazioni.fxml.
+ * @details La classe @c PrenotazioniCardController è responsabile della gestione
+ * delle interazioni utente relative a una singola scheda prenotazione caricata
+ * dinamicamente nella vista @c Prenotazioni.fxml.
  */
 package it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni;
 
@@ -26,7 +26,19 @@ import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 import javafx.scene.shape.SVGPath;
 
-
+/**
+ * @class PrenotazioniCardController
+ * @brief Controller JavaFX per la gestione di una singola scheda prenotazione.
+ *
+ * @details Implementa @c Initializable per gestire il popolamento grafico
+ * della card con i dati di una @c Prenotazione (incluso lo stato di ricorrenza
+ * settimanale o singola), la richiesta di modifica verso @c PrenotazioniController
+ * e l'apertura della finestra modale di conferma per l'eliminazione.
+ *
+ * @see PrenotazioniController
+ * @see Prenotazione
+ * @see ConfermaEliminazioneController
+ */
 public class PrenotazioniCardController implements Initializable {
 
     private Prenotazione prenotazione;
@@ -70,8 +82,8 @@ public class PrenotazioniCardController implements Initializable {
      * @brief Inizializza il controller della card prenotazione.
      *
      * @details Il metodo viene invocato automaticamente da JavaFX dopo il
-     * caricamento del file @c CardPrenotazioni.fxml. Non esegue
-     * ulteriori operazioni di inizializzazione.
+     * caricamento del file @c PrenotazioniCard.fxml. Non esegue ulteriori
+     * operazioni di inizializzazione.
      *
      * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
      *                alla classe radice, oppure @c null se non specificato.
@@ -91,7 +103,8 @@ public class PrenotazioniCardController implements Initializable {
      *
      * @details Associa alla card l'istanza di @c PrenotazioniController che la
      * ospita, consentendo ai pulsanti della scheda di delegare l'apertura del
-     * pannello laterale di modifica.
+     * pannello laterale di modifica, l'eliminazione e l'accesso al gestore
+     * applicativo.
      *
      * @param[in] controller Istanza di @c PrenotazioniController da associare alla card.
      *
@@ -108,8 +121,8 @@ public class PrenotazioniCardController implements Initializable {
      * @brief Richiede l'apertura del pannello laterale per la modifica della prenotazione.
      *
      * @details Alla pressione del pulsante di modifica sulla card, invoca
-     * @ref PrenotazioniController::mostraModificaPrenotazioni() sul controller
-     * genitore per predisporre il pannello laterale in modalità modifica.
+     * @ref PrenotazioniController::mostraModifica(Object) sul controller
+     * genitore passando l'istanza @c prenotazione corrente.
      *
      * @param[in] event Evento generato dall'attivazione del pulsante di modifica.
      *
@@ -117,9 +130,9 @@ public class PrenotazioniCardController implements Initializable {
      *      @ref setController(PrenotazioniController) e non essere @c null.
      *
      * @post Il pannello laterale della schermata prenotazioni viene aperto in
-     *       modalità modifica.
+     *       modalità modifica con i dati di @c prenotazione.
      *
-     * @see PrenotazioniController::mostraModificaPrenotazioni()
+     * @see PrenotazioniController::mostraModifica(Object)
      * @see setController(PrenotazioniController)
      */
     @FXML
@@ -133,16 +146,17 @@ public class PrenotazioniCardController implements Initializable {
      * @brief Apre la finestra modale di conferma per l'eliminazione della prenotazione.
      *
      * @details Carica la vista @c ConfermaEliminazione.fxml tramite @c FXMLLoader,
-     * configura i testi della finestra invocando
-     * @ref ConfermaEliminazioneController::setView(String, String, String)
+     * configura i riferimenti e i testi della finestra tramite
+     * @ref ConfermaEliminazioneController::setView(String, String, String, Object)
      * e visualizza un nuovo @c Stage con modalità @c Modality.APPLICATION_MODAL.
      * In caso di errore di I/O durante il caricamento della risorsa FXML,
      * l'eccezione @c IOException viene catturata e ne viene stampato lo stack trace.
      *
      * @param[in] event Evento generato dall'attivazione del pulsante di rimozione.
      *
-     * @pre La risorsa @c /testmockup/view/ConfermaEliminazione.fxml deve essere
-     *      presente e accessibile nel classpath.
+     * @pre La risorsa
+     *      @c /it/unisa/diem/se/prenoteasygruppo1/view/confermaEliminazione/ConfermaEliminazione.fxml
+     *      deve essere presente e accessibile nel classpath.
      *
      * @post Se il caricamento riesce, viene creata e mostrata la finestra modale
      *       di conferma configurata per la rimozione della prenotazione.
@@ -150,7 +164,9 @@ public class PrenotazioniCardController implements Initializable {
      *       la traccia dell'errore viene stampata su standard error.
      *
      * @see ConfermaEliminazioneController
-     * @see ConfermaEliminazioneController::setView(String, String, String)
+     * @see ConfermaEliminazioneController::setView(String, String, String, Object)
+     * @see PrenotazioniController::rimuovi(Object)
+     * @see PrenotazioniController::rimuoviRicorrenze(Prenotazione)
      */
     @FXML
     private void rimuoviButtonPressed(ActionEvent event) {
@@ -179,6 +195,28 @@ public class PrenotazioniCardController implements Initializable {
         }
     }
     
+    /**
+     * @brief Popola i campi della card con i dati della prenotazione specificata.
+     *
+     * @details Associa l'istanza di @c Prenotazione al controller e aggiorna le
+     * etichette grafiche con nome attività, tipologia, docente, aula, data,
+     * fascia oraria e informazioni sulla ricorrenza settimanale o singola,
+     * restituendo infine il contenitore radice della card.
+     *
+     * @param[in] p Istanza di @c Prenotazione da visualizzare sulla card.
+     *
+     * @pre Il parametro @p p, il riferimento @c controller con il relativo
+     *      @c GestoreApplicazione e i controlli FXML della card non devono
+     *      essere @c null.
+     *
+     * @post L'attributo @c prenotazione viene impostato su @p p, le etichette
+     *       riflettono i dati della prenotazione e viene restituito @c card.
+     *
+     * @return Il contenitore grafico @c VBox rappresentante la card della prenotazione.
+     *
+     * @see Prenotazione
+     * @see PrenotazioniController::getGestoreApplicazione()
+     */
     public VBox setCardPrenotazione(Prenotazione p){
         this.prenotazione=p;
         
