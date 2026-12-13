@@ -1,7 +1,11 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file Main.java
+ * @brief Questo file definisce il punto di ingresso dell'applicazione JavaFX PrenotEasy.
+ *
+ * @details La classe @c Main estende @c Application e si occupa dell'inizializzazione
+ * dei gestori di dominio, del caricamento dei dati persistiti su file CSV,
+ * della configurazione del contenitore applicativo e dell'avvio dell'interfaccia
+ * grafica principale.
  */
 package it.unisa.diem.se.prenoteasygruppo1;
 
@@ -16,15 +20,49 @@ import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
 import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.GestoreCaricamenti;
-import static javafx.application.Application.launch;
 import javafx.scene.image.Image;
 
 /**
+ * @class Main
+ * @brief Classe principale dell'applicazione JavaFX PrenotEasy.
  *
- * @author Renyl
+ * @details Gestisce il ciclo di vita iniziale dell'applicazione istanziando
+ * @c GestorePrenotazioni, @c GestoreDocenti e @c GestoreAule, caricando i dati
+ * dai rispettivi file CSV tramite @c GestoreCaricamenti, aggregando i servizi
+ * in @c GestoreApplicazione e caricando la vista principale @c ToolBar.fxml.
+ *
+ * @see GestoreApplicazione
+ * @see ToolBarController
+ * @see GestoreCaricamenti
  */
 public class Main extends Application {
     
+    /**
+     * @brief Inizializza i dati applicativi e avvia la finestra principale.
+     *
+     * @details Crea i gestori per prenotazioni, docenti e aule collegati ai
+     * rispettivi file CSV, imposta i risolutori delle prenotazioni e carica i
+     * dati tramite @c GestoreCaricamenti. Se il caricamento fallisce, termina
+     * l'esecuzione con codice di uscita @c 1 per preservare l'integrità dei
+     * file. Altrimenti istanzia @c GestoreApplicazione, carica @c ToolBar.fxml,
+     * configura @c ToolBarController e visualizza lo @c Stage principale.
+     *
+     * @param[in] stage Finestra principale (@c Stage) fornita dal runtime JavaFX.
+     *
+     * @throws Exception Se si verifica un errore durante il caricamento della
+     *                   risorsa FXML o dell'icona dell'applicazione.
+     *
+     * @pre Le risorse @c ToolBar.fxml e @c icona.png devono essere presenti nel
+     *      classpath.
+     *
+     * @post Se il caricamento dei file CSV ha successo, i gestori risultano
+     *       popolati e la finestra principale viene configurata e mostrata.
+     * @post Se il caricamento dei dati fallisce, il processo termina con stato @c 1.
+     *
+     * @see GestoreCaricamenti::carica
+     * @see GestoreApplicazione
+     * @see ToolBarController
+     */
     @Override
     public void start(Stage stage) throws Exception {
         
@@ -66,7 +104,11 @@ public class Main extends Application {
     }
 
     /**
-     * @param args the command line arguments
+     * @brief Punto di ingresso principale del programma Java.
+     *
+     * @details Avvia il runtime dell'applicazione JavaFX invocando @c launch(args).
+     *
+     * @param[in] args Argomenti passati da riga di comando.
      */
     public static void main(String[] args) {
         launch(args);
