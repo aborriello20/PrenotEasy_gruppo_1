@@ -461,9 +461,22 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         String cognome = textInputCognome.getText();
         String email = textInputEmail.getText();
 
-        if (nome.isEmpty() || cognome.isEmpty() || (!modalitaModifica && email.isEmpty())) {
-            errorLabel.setText("Uno o più campi errati");
+        String errorMessage = "";
+        if (nome.isEmpty()){
+            errorMessage += "nome;";
+        }
+
+        if (cognome.isEmpty()){
+            errorMessage += "cognome;";
+        }
+
+        if (!modalitaModifica && email.isEmpty()){
+            errorMessage += "email;";
+        }
+
+        if (!errorMessage.equals("")){
             errorLabel.setVisible(true);
+            errorLabel.setText("campi vuoti: " + errorMessage);
             return;
         }
 
@@ -480,7 +493,7 @@ public class DocentiController implements Initializable, IntControllerPrincipale
         }
         
         if(!ok){
-            errorLabel.setText("Uno o più campi errati");
+            errorLabel.setText("email già esistente.");
             errorLabel.setVisible(true);
             
             return;
