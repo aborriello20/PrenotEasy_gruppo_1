@@ -402,8 +402,8 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
                                                  LocalTime oraFine) {
         ArrayList<Prenotazione> al = new ArrayList<>(); 
         for(Prenotazione p: this.getPrenotazioni()){
-            if(p.getData().equals(data) && oraInizio.isBefore(p.getOraFine()) && 
-                        p.getOraInizio().isBefore(oraFine))
+            if(p.getData().equals(data) && (oraInizio.isBefore(p.getOraFine()) || oraInizio.equals(p.getOraFine())) && 
+                        (p.getOraInizio().isBefore(oraFine) || p.getOraInizio().equals(oraFine)))
                 al.add(p);
         }
         al.sort(new PrenotazioneComparator());
