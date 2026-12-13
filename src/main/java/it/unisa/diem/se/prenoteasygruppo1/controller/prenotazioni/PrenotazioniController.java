@@ -153,10 +153,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     @FXML
     private SVGPath nomeAttivitaIcon;
     @FXML
-    private SVGPath docenteIcon;
-    @FXML
-    private SVGPath aulaIcon;
-    @FXML
     private SVGPath giornoIcon;
     @FXML
     private SVGPath fineRicorrenzaIcon;
