@@ -1,19 +1,20 @@
+/**
+ * @file RisolutoreDocenti.java
+ * @brief Questo file contiene la dichiarazione dell'interfaccia RisolutoreDocenti.
+ */
 package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
 import java.util.List;
 
 /**
- * @file IntGestoreDocenti.java
- * @brief Questo file contiene la dichiarazione dell'interfaccia IntGestoreDocenti.
+ * @interface RisolutoreDocenti
+ * @brief Interfaccia per il recupero di un docente tramite indirizzo email.
  * 
- * @details L'interfaccia IntGestoreDocenti estende @ref RisolutoreDocenti e definisce il contratto 
- * per le operazioni di gestione della collezione dei docenti, quali l'inserimento, la modifica, 
- * la rimozione, la ricerca per nome, cognome ed il recupero dell'elenco completo.
- * 
- * @see RisolutoreDocenti
- * @see Docenti
- */
-public interface IntGestoreDocenti extends RisolutoreDocenti {
+ * @details L'interfaccia RisolutoreDocenti definisce il contratto per la ricerca 
+ * di un'istanza della classe @ref Docente a partire dal suo identificatore univoco (email).
+ *
+ * @see Docente
+ */public interface IntGestoreDocenti extends RisolutoreDocenti {
 
     /**
      * @brief Aggiunge un nuovo docente al sistema.

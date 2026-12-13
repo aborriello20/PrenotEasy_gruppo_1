@@ -18,7 +18,7 @@ import java.util.List;
 
 
 /**
- * @brief Gestisce l'insieme dei Docenti e mantiene la coerenza con l'archivio (senza interagire col file system).
+ * @brief Gestisce l'insieme dei Docenti e mantiene la coerenza con l'archivio.
  *
  * I docenti sono memorizzati in una collezione. 
  * Ogni modifica all'elenco dei docenti deve essere salvata. 

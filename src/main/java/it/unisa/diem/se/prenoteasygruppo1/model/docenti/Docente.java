@@ -12,11 +12,11 @@ package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 import it.unisa.diem.se.prenoteasygruppo1.model.persistenza.Scrivibile;
 
 /**
- * @brief Un singolo Docente
+ * @brief Un singolo Docente.
  * 
- * I docenti sono caratterizzati da un nome, un cognome e una email univoca e non modificabile
+ * I docenti sono caratterizzati da un nome, un cognome e una email univoca e non modificabile.
  * 
- * @invariant l'email non è nulla e non è una stringa vuota
+ * @invariant l'email non è nulla e non è una stringa vuota.
  * 
  * @note La email non può essere modificata.
  * Due Docenti sono uguali se le email sono uguali.
@@ -135,7 +135,7 @@ public class Docente implements Scrivibile {
      * 
      * @post Lo stato interno dell'oggetto rimane del tutto inalterato.
      * 
-     * @return @c true se l'oggetto specificato è un'istanza di @ref Docente e ha la stessa email; 
+     * @return @c true se l'oggetto specificato è un'istanza di @ref Docente e ha la stessa email,
      *         @c false altrimenti.
      */
     @Override
