@@ -11,6 +11,8 @@ package it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni;
 import it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.Prenotazione;
 import java.io.IOException;
 import java.net.URL;
+import java.time.format.TextStyle;
+import java.util.Locale;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -231,10 +233,19 @@ public class PrenotazioniCardController implements Initializable {
         docenteNomeCognomeLabel.setText(p.getDocente().getNome()+ " "+p.getDocente().getCognome());
         aulaNomeCodiceLabel.setText(p.getAula().getEtichetta());
         
+        String giorno = p.getData().getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ITALIAN); // prendo il giorno della settimana 
+        giorno = giorno.substring(0, 1).toUpperCase() + giorno.substring(1); // lo scrivo con la prima lettera maiuscola, il resto minuscolo
+        giornoDellaSettimanaLabel.setText(giorno); // imposta la label
+       
         dataLabel.setText(String.valueOf(p.getData()));
         oraLabel.setText(String.valueOf(p.getOraInizio())+" - "+String.valueOf(p.getOraFine()));
        
         if(controller.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(p)){
+            
+            giorno = p.getData().getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ITALIAN); // prendo il giorno della settimana 
+            giorno = giorno.substring(0, 1).toUpperCase() + giorno.substring(1); // lo scrivo con la prima lettera maiuscola, il resto minuscolo
+            giornoDellaSettimanaLabel.setText(giorno); // imposta la label
+            
             ricorrenzaLabel.setText("Ricorrenza\nSettimanale");
             infoRicorrenzaLabel.setText("Dal "+p.getData()+"\nfino al "+controller.getGestoreApplicazione().getGestorePrenotazioni().fineRicorrenza(p));
             ricorrenzaIcon.setContent("M3.1 12V9a3.9 3.9 0 0 1 3.9-3.9h10.83l-1.46-1.46a.9.9 0 1 1 1.27-1.27l3 3a.9.9 0 0 1 0 1.27l-3 3a.9.9 0 1 1-1.27-1.27l1.46-1.46H7a2.1 2.1 0 0 0-2.1 2.1v3a.9.9 0 1 1-1.8 0zM6.52 14.36a.9.9 0 1 1 1.27 1.27l-1.46 1.46h10.83a2.1 2.1 0 0 0 2.1-2.1v-3a.9.9 0 0 1 1.8 0v3a3.9 3.9 0 0 1-3.9 3.9H6.33l1.46 1.46a.9.9 0 1 1-1.27 1.27l-3-3a.9.9 0 0 1 0-1.27z");
