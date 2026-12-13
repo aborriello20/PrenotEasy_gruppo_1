@@ -54,9 +54,9 @@ public class GestoreCaricamenti {
      *          il file con dati parziali o incompleti.
      *
      * @note Ordine di caricamento vincolato all'avvio dell'applicazione:
-     *       -# Docenti @c(GestoreDocenti)
-     *       -# Aule @c(GestoreAule)
-     *       -# Prenotazioni @c(ElencoPrenotazioni)
+     *       -# Docenti (@c GestoreDocenti)
+     *       -# Aule (@c GestoreAule)
+     *       -# Prenotazioni (@c ElencoPrenotazioni)
      *
      * @see Caricabile
      * @see Caricabile::fromRow(String)
