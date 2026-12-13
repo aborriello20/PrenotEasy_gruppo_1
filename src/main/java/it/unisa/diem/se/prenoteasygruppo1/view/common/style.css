@@ -275,7 +275,7 @@ and open the template in the editor.
 .textfield {
     -fx-background-color: -grigio-chiaro;
     -fx-text-fill: -blu-scuro;
-    -fx-prompt-text-fill: -blu-scuro;
+    -fx-prompt-text-fill: grey;
 
     -fx-background-radius: 10;
     -fx-border-radius: 10;

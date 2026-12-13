@@ -152,7 +152,7 @@
                         </SVGPath>
                         <VBox prefHeight="60.0" prefWidth="196.0">
                            <children>
-                              <Label text="Nome">
+                              <Label text="Inserici nome:">
                                  <font>
                                     <Font size="18.0" />
                                  </font>
@@ -179,7 +179,7 @@
                         </SVGPath>
                         <VBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="196.0">
                            <children>
-                              <Label text="Cognome">
+                              <Label text="Inserisci cognome:">
                                  <font>
                                     <Font size="18.0" />
                                  </font>
@@ -206,7 +206,7 @@
                         </SVGPath>
                         <VBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="196.0">
                            <children>
-                              <Label text="Email">
+                              <Label text="Inserisci email:">
                                  <font>
                                     <Font size="18.0" />
                                  </font>
