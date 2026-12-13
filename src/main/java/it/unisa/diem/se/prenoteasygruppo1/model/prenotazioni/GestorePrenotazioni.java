@@ -398,17 +398,22 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
      */
     @Override
     public List<Prenotazione> searchPrenotazione(LocalDate data,
-                                                 LocalTime oraInizio,
-                                                 LocalTime oraFine) {
-        ArrayList<Prenotazione> al = new ArrayList<>(); 
-        for(Prenotazione p: this.getPrenotazioni()){
-            if(p.getData().equals(data) && (oraInizio.isBefore(p.getOraFine()) || oraInizio.equals(p.getOraFine())) && 
-                        (p.getOraInizio().isBefore(oraFine) || p.getOraInizio().equals(oraFine)))
-                al.add(p);
+                                             LocalTime oraInizio,
+                                             LocalTime oraFine) {
+    List<Prenotazione> al = new ArrayList<>();
+    for (Prenotazione p : this.getPrenotazioni()) {
+        boolean match = p.getData().equals(data) && (
+                oraInizio.equals(oraFine)
+                        ? !p.getOraInizio().isAfter(oraInizio) && p.getOraFine().isAfter(oraInizio)
+                        : oraInizio.isBefore(p.getOraFine()) && p.getOraInizio().isBefore(oraFine)
+        );
+        if (match) {
+            al.add(p);
         }
-        al.sort(new PrenotazioneComparator());
-        return al;
     }
+    al.sort(new PrenotazioneComparator());
+    return al;
+}
 
     /** 
      * @copydoc IntGestorePrenotazioni::getPrenotazioni
