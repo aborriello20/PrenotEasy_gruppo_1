@@ -515,18 +515,53 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         
         int piano;
         int capienza;    
-        try{
-            piano = Integer.parseInt(textInputPiano.getText());
-            capienza = Integer.parseInt(textInputCapienza.getText());
-        } catch(NumberFormatException e){
-            errorLabel.setText("Uno o più campi errati");
+        
+        boolean ok;
+        String errorMessage = "";
+
+        if (!modalitaModifica && codice.isEmpty()){
+            errorMessage += " codice;";
+        }
+
+        if(nome.isEmpty()){
+            errorMessage += " nome;";
+        }
+
+        if (edificio.isEmpty()){
+            errorMessage += " edificio;";
+        }
+
+        if (textInputPiano.getText().isEmpty()){
+            errorMessage += " piano;";
+        }
+
+        if (textInputCapienza.getText().isEmpty()){
+            errorMessage += " capienza;";
+        }
+
+        if(!errorMessage.equals("")){
+            errorLabel.setText("campi vuoti:" + errorMessage);
             errorLabel.setVisible(true);
             return;
         }
-        
-        boolean ok;
-        if(nome.isEmpty() || edificio.isEmpty() || capienza <=0 || (!modalitaModifica && codice.isEmpty())){
-            errorLabel.setText("Uno o più campi errati");
+
+        try{
+            piano = Integer.parseInt(textInputPiano.getText());
+        } catch(NumberFormatException e){
+            errorLabel.setText("il piano non è un intero");
+            errorLabel.setVisible(true);
+            return;
+        }
+        try{
+            capienza = Integer.parseInt(textInputCapienza.getText());
+        }catch(NumberFormatException e){
+            errorLabel.setText("la capienza non è un intero");
+            errorLabel.setVisible(true);
+            return;
+        }
+
+        if(capienza<=0){
+            errorLabel.setText("capienza non valida");
             errorLabel.setVisible(true);
             return;
         }
@@ -539,9 +574,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         }
             
         if(!ok){
-             errorLabel.setText("Uno o più campi errati");
+             errorLabel.setText("codice già esistente.");
              errorLabel.setVisible(true);
-             
              return;
         }
             

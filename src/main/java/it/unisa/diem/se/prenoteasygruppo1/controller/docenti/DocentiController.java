@@ -463,20 +463,20 @@ public class DocentiController implements Initializable, IntControllerPrincipale
 
         String errorMessage = "";
         if (nome.isEmpty()){
-            errorMessage += "nome;";
+            errorMessage += " nome;";
         }
 
         if (cognome.isEmpty()){
-            errorMessage += "cognome;";
+            errorMessage += " cognome;";
         }
 
         if (!modalitaModifica && email.isEmpty()){
-            errorMessage += "email;";
+            errorMessage += " email;";
         }
 
         if (!errorMessage.equals("")){
             errorLabel.setVisible(true);
-            errorLabel.setText("campi vuoti: " + errorMessage);
+            errorLabel.setText("campi vuoti:" + errorMessage);
             return;
         }
 
