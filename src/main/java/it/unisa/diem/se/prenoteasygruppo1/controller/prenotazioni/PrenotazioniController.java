@@ -21,6 +21,7 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
+import javafx.beans.binding.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -171,7 +172,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      * caricamento del file FXML. Associa le proprietà @c managed e @c visible
      * degli elementi dinamici, nasconde il pannello laterale e il campo di fine
      * ricorrenza, attiva la ricerca per docente e inizializza gli spinner
-     * orari e il menu delle attività.
+     * orari e il menu delle attività. Il tasto per la ricerca per data è ora 
+     * viene reso utilizzabile solo se i valori nei relativi campi sono valiti.
      *
      * @param[in] url URL per la risoluzione dei percorsi relativi, oppure @c null.
      * @param[in] rb Risorse di localizzazione, oppure @c null.
@@ -214,6 +216,24 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
 
         initSpinners();
         initMenuAttivita();
+        
+        //binding per la ricerca per data e ora
+        NumberBinding inizio = IntegerExpression
+                .integerExpression(inputRicercaOraInizio.valueProperty())
+                .multiply(60)
+                .add(IntegerExpression.integerExpression(inputRicercaMinutoInizio.valueProperty()));
+
+        NumberBinding fine = IntegerExpression
+                .integerExpression(inputRicercaOraFine.valueProperty())
+                .multiply(60)
+                .add(IntegerExpression.integerExpression(inputRicercaMinutoFine.valueProperty()));
+
+        BooleanBinding dataSelezionata = inputRicercaData.valueProperty().isNotNull();
+        BooleanBinding orarioValido = inizio.lessThanOrEqualTo(fine);
+
+        //il bottone è disabilitato se la data non è selezionata o l'orario non è valido
+        searchButton.disableProperty().bind((dataSelezionata.and(orarioValido)).not());
+
     }
 
     /**
