@@ -12,13 +12,21 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane id="AnchorPane" prefHeight="259.0" prefWidth="490.0" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController">
+<AnchorPane id="AnchorPane" prefHeight="259.0" prefWidth="490.0" stylesheets="@../common/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController">
    <children>
-      <VBox alignment="TOP_CENTER" layoutX="-2.0" layoutY="-2.0" prefHeight="255.0" prefWidth="490.0">
+      <VBox alignment="CENTER" layoutX="-2.0" layoutY="-2.0" prefHeight="259.0" prefWidth="490.0">
          <children>
-            <HBox alignment="CENTER_LEFT" prefHeight="29.0" prefWidth="400.0">
+            <HBox alignment="CENTER_LEFT" prefHeight="78.0" prefWidth="490.0">
                <children>
-                  <SVGPath fx:id="rimuoviIcon" content="M40,60 C42,48 44,30 25,32" />
+                  <VBox alignment="CENTER" prefHeight="66.0" prefWidth="69.0">
+                     <children>
+                        <HBox fx:id="boxIconaAggiuntaModifica" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="50.0" prefWidth="50.0" styleClass="redButton">
+                           <children>
+                              <SVGPath fx:id="aggiungiModificaDocenteIcon" content="M11.383 13.644A1.03 1.03 0 0 1 9.928 15.1L6 11.172 2.072 15.1a1.03 1.03 0 1 1-1.455-1.456l3.928-3.928L.617 5.79a1.03 1.03 0 1 1 1.455-1.456L6 8.261l3.928-3.928a1.03 1.03 0 0 1 1.455 1.456L7.455 9.716z" fill="WHITE" scaleX="2.0" scaleY="2.0" stroke="WHITE" strokeWidth="1.5" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
                   <Label fx:id="titoloLabel" text="Rimuovi Docente ">
                      <padding>
                         <Insets left="8.0" />
@@ -27,26 +35,25 @@
                         <Font name="System Bold" size="18.0" />
                      </font>
                      <styleClass>
-                        <String fx:value="font18" />
+                        <String fx:value="font25" />
                         <String fx:value="scrittaBold" />
                      </styleClass>
                   </Label>
                </children>
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
             </HBox>
             <Separator prefWidth="200.0" />
             <HBox alignment="CENTER_LEFT" prefHeight="42.0" prefWidth="490.0">
                <children>
-                  <Label fx:id="domandaLabel" text="Sei sicuro di voler eliminare il docente?">
+                  <Label fx:id="domandaLabel" text="Sei sicuro di voler eliminare il docente?" textFill="#a10707">
                      <padding>
                         <Insets left="15.0" />
                      </padding>
                      <font>
-                        <Font name="System Bold" size="15.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
-                     <styleClass>
-                        <String fx:value="font15" />
-                        <String fx:value="scrittaBold" />
-                     </styleClass>
                   </Label>
                </children>
             </HBox>
@@ -71,7 +78,7 @@
                         <String fx:value="font12" />
                      </styleClass></Button>
                   <Button fx:id="eliminaButton" mnemonicParsing="false" onAction="#eliminaButtonPressed" prefHeight="43.0" prefWidth="90.0" styleClass="redButton" stylesheets="@style.css" text="Elimina" />
-                  <Button fx:id="eliminaRicorrenzeButton" mnemonicParsing="false" onAction="#eliminaRicorrenzeButtonPressed" prefHeight="43.0" prefWidth="176.0" styleClass="redButton" stylesheets="@style.css" text="Elimina tutte \nle ricorrenze" />
+                  <Button fx:id="eliminaRicorrenzeButton" mnemonicParsing="false" onAction="#eliminaRicorrenzeButtonPressed" prefHeight="43.0" prefWidth="176.0" styleClass="redButton" stylesheets="@style.css" text="Elimina anche le ricorrenze" />
                </children>
             </HBox>
          </children>

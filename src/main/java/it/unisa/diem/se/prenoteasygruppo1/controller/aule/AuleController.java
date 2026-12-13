@@ -130,7 +130,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * caricato il file FXML associato al controller. Seleziona il filtro di
      * ricerca per nome, associa le proprietà @c managed alle rispettive
      * proprietà @c visible dei controlli dinamici, nasconde le etichette titolo
-     * e il pannello laterale, rende visibile @c codiceUnivocoBox e imposta
+     * e il pannello laterale, rende visibile @c campoCodiceUnivoco e imposta
      * @c modalitaModifica a @c false.
      *
      * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
@@ -141,11 +141,13 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * @post @c nomeRadioButton risulta selezionato.
      * @post @c edificioTitoloLabel, @c pianoTitoloLabel, @c separatoreLaterale e
      *       @c pannelloLaterale risultano invisibili.
-     * @post @c codiceUnivocoBox risulta visibile.
+     * @post @c campoCodiceUnivoco risulta visibile.
      * @post La modalità di modifica è disattivata (@c modalitaModifica = @c false).
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {  
+        aggiungiButton.setVisible(true);
+        
         nomeRadioButton.setSelected(true);
         
         edificioTitoloLabel.managedProperty().bind(edificioTitoloLabel.visibleProperty());
@@ -154,8 +156,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         pianoTitoloLabel.managedProperty().bind(pianoTitoloLabel.visibleProperty());
         pianoTitoloLabel.setVisible(false);
         
-        codiceUnivocoBox.managedProperty().bind(codiceUnivocoBox.visibleProperty());
-        codiceUnivocoBox.setVisible(true);
+        campoCodiceUnivoco.managedProperty().bind(campoCodiceUnivoco.visibleProperty());
+        campoCodiceUnivoco.setVisible(true);
        
         separatoreLaterale.managedProperty().bind(separatoreLaterale.visibleProperty());
         separatoreLaterale.setVisible(false);
@@ -389,15 +391,15 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * @details Azzera @c aula, imposta lo stile verde su @c confermaButton,
      * @c aggiungiModificaDocenteIcon e @c boxIconaAggiuntaModifica, imposta il
      * titolo su @c "Aggiungi Aula" e il pulsante su @c "Aggiungi", rende visibili
-     * @c separatoreLaterale e @c codiceUnivocoBox e nasconde @c errorLabel.
+     * @c separatoreLaterale e @c campoCodiceUnivoco e nasconde @c errorLabel.
      *
      * @pre I controlli FXML del pannello laterale (@c confermaButton,
      *      @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica, i campi
-     *      di input, @c titoloPannelloLaterale, @c codiceUnivocoBox,
+     *      di input, @c titoloPannelloLaterale, @c campoCodiceUnivoco,
      *      @c errorLabel, @c pannelloLaterale e @c separatoreLaterale) devono
      *      essere inizializzati (non @c null).
      *
-     * @post @c aula è @c null, @c codiceUnivocoBox è visibile ed @c errorLabel
+     * @post @c aula è @c null, @c campoCodiceUnivoco è visibile ed @c errorLabel
      *       è nascosta.
      *
      * @see confermaButtonPressed(ActionEvent)
@@ -406,7 +408,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     @Override
     public void mostraAggiunta() {
         aula=null;
-        
+        aggiungiButton.setVisible(false);
         confermaButton.getStyleClass().remove("yellowButton");
         confermaButton.getStyleClass().add("greenButton");
         
@@ -426,7 +428,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         titoloPannelloLaterale.setText("Aggiungi Aula");
         confermaButton.setText("Aggiungi");
 
-        codiceUnivocoBox.setVisible(true);
+        campoCodiceUnivoco.setVisible(true);
         errorLabel.setVisible(false);
     }
 
@@ -436,17 +438,17 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * @details Salva l'istanza @c Aula in @c aula, imposta lo stile giallo su
      * @c confermaButton, @c aggiungiModificaDocenteIcon e
      * @c boxIconaAggiuntaModifica, imposta il titolo su @c "Modifica Aula" e il
-     * pulsante su @c "Salva", nasconde @c codiceUnivocoBox ed @c errorLabel e
+     * pulsante su @c "Salva", nasconde @c campoCodiceUnivoco ed @c errorLabel e
      * rende visibile @c separatoreLaterale.
      *
      * @pre I controlli FXML del pannello laterale (@c confermaButton,
      *      @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica, i campi
-     *      di input, @c titoloPannelloLaterale, @c codiceUnivocoBox,
+     *      di input, @c titoloPannelloLaterale, @c campoCodiceUnivoco,
      *      @c errorLabel, @c pannelloLaterale e @c separatoreLaterale) devono
      *      essere inizializzati (non @c null).
      *
      * @post Se @p obj è un'istanza di @c Aula, @c aula referenzia l'aula da
-     *       modificare e @c codiceUnivocoBox ed @c errorLabel risultano nascosti.
+     *       modificare e @c campoCodiceUnivoco ed @c errorLabel risultano nascosti.
      *
      * @see confermaButtonPressed(ActionEvent)
      * @see Aula
@@ -455,6 +457,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     public void mostraModifica(Object obj) {
         if(!(obj instanceof Aula)) return;
         Aula daModificare = (Aula) obj;
+        
+        aggiungiButton.setVisible(false);
         
         aggiungiModificaDocenteIcon.setContent("M 27.6,4.4 A 5.02,5.02 0 0 0 20.52,4.4 L 6.72,18.22 L 3.2,25.46 A 2.52,2.52 0 0 0 5.44,29.06 A 2.46,2.46 0 0 0 6.54,28.8 L 13.78,25.28 L 25.78,13.28 L 27.44,11.64 L 27.56,11.52 A 5.04,5.04 0 0 0 27.6,4.4 Z M 25.82,6.18 A 2.5,2.5 0 0 1 25.82,9.72 L 22.28,6.18 A 2.48,2.48 0 0 1 24,5.44 A 2.44,2.44 0 0 1 25.82,6.18 Z M 5.46,26.54 L 8.58,20 L 12,23.42 Z M 13.78,21.74 L 10.26,18.22 L 20.52,8 L 24,11.48 Z");
         boxIconaAggiuntaModifica.setStyle("-fx-background-color: -giallo");
@@ -473,7 +477,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         textInputPiano.setText(String.valueOf(daModificare.getPiano()));
         textInputCapienza.setText(String.valueOf(daModificare.getCapienza()));
         
-        codiceUnivocoBox.setVisible(false);
+        campoCodiceUnivoco.setVisible(false);
         errorLabel.setVisible(false);
         
         pannelloLaterale.setVisible(true);
@@ -539,6 +543,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         if(!ok){
              errorLabel.setText("Uno o più campi errati");
              errorLabel.setVisible(true);
+             
+             return;
         }
             
         treeEdifici.getSelectionModel().clearSelection();
@@ -551,6 +557,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         aggiornaCards();
         pannelloLaterale.setVisible(false);
         separatoreLaterale.setVisible(false);
+        aggiungiButton.setVisible(true);
     }
     
     /**
@@ -572,6 +579,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     private void annullaButtonPressed(ActionEvent event) {
         separatoreLaterale.setVisible(false);
         pannelloLaterale.setVisible(false);
+        aggiungiButton.setVisible(true);
     }
     
     /**
@@ -726,8 +734,20 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      */
     private void ricercaPerCapienza(String capienza){
         tileAule.getChildren().clear();
-        for(Aula a : gestoreApplicazione.getGestoreAule().getAuleConCapienzaMinima(Integer.parseInt(capienza))){
-                aggiungiCard(a);   
+        String testo = capienza.trim();
+
+        if (testo.isEmpty()) {
+            aggiornaCards();
+            return;
+        }
+
+        try {
+            int minCapienza = Integer.parseInt(testo);
+            for (Aula a : gestoreApplicazione.getGestoreAule().getAuleConCapienzaMinima(minCapienza)) {
+                aggiungiCard(a);
+            }
+        } catch (NumberFormatException e) {
+            
         }
     }
     

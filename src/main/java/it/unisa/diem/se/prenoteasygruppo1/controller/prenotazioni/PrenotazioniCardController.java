@@ -25,6 +25,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 import javafx.scene.shape.SVGPath;
+import javafx.scene.Node;
 
 /**
  * @class PrenotazioniCardController
@@ -185,6 +186,9 @@ public class PrenotazioniCardController implements Initializable {
             controllerEliminazione.setView("Rimuovi Prenotazione", "Sei sicuro di voler eliminare la prenotazione?","L'operazione è irreversibile e cancellerà tutti i dati associati a questa prenotazione.", this);
             
             Stage stage = new Stage();
+            Stage owner = (Stage) ((Node) event.getSource()).getScene().getWindow(); 
+            stage.initOwner(owner); 
+            stage.getIcons().addAll(owner.getIcons());
             stage.setTitle("Conferma Eliminazione");
             stage.setScene(new Scene(root));
         
@@ -231,14 +235,14 @@ public class PrenotazioniCardController implements Initializable {
         if(controller.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(p)){
             ricorrenzaLabel.setText("Ricorrenza\nSettimanale");
             infoRicorrenzaLabel.setText("Dal "+p.getData()+"\nfino al "+controller.getGestoreApplicazione().getGestorePrenotazioni().fineRicorrenza(p));
-            //modifica icona
+            ricorrenzaIcon.setContent("M3.1 12V9a3.9 3.9 0 0 1 3.9-3.9h10.83l-1.46-1.46a.9.9 0 1 1 1.27-1.27l3 3a.9.9 0 0 1 0 1.27l-3 3a.9.9 0 1 1-1.27-1.27l1.46-1.46H7a2.1 2.1 0 0 0-2.1 2.1v3a.9.9 0 1 1-1.8 0zM6.52 14.36a.9.9 0 1 1 1.27 1.27l-1.46 1.46h10.83a2.1 2.1 0 0 0 2.1-2.1v-3a.9.9 0 0 1 1.8 0v3a3.9 3.9 0 0 1-3.9 3.9H6.33l1.46 1.46a.9.9 0 1 1-1.27 1.27l-3-3a.9.9 0 0 1 0-1.27z");
             return card;
         }
         
         
         ricorrenzaLabel.setText("Singola");
         infoRicorrenzaLabel.setText("");
-        //modifica icona
+        ricorrenzaIcon.setContent("M12.73,17.27Q12,16.55 12,15.5t0.73-1.78T14.5,13t1.78,0.72T17,15.5t-0.72,1.77T14.5,18t-1.77-0.73ZM5,22q-0.83,0-1.41-0.59T3,20V6Q3,5.18 3.59,4.59T5,4H6V2H8V4h8V2h2V4h1q0.83,0 1.41,0.59Q21,5.18 21,6V20q0,0.82-0.59,1.41T19,22H5Zm0-2H19V10H5V20ZM5,8H19V6H5V8ZM5,8V6V8Z");
         return card;
     }
 }

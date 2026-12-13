@@ -116,15 +116,18 @@
                                     <String fx:value="scrittaBold" />
                                     <String fx:value="font25" />
                                  </styleClass></Label>
-                              <HBox prefHeight="145.0" prefWidth="200.0" />
-                              <Button fx:id="prenotazioniButton" maxHeight="-Infinity" mnemonicParsing="false" onAction="#apriPrenotazioni" prefHeight="53.0" prefWidth="200.0" scaleX="1.5" scaleY="1.5" text="Vai a prenotazioni &gt;" textFill="WHITE">
+                              <HBox prefHeight="27.0" prefWidth="561.0" />
+                              <Button fx:id="prenotazioniButton" maxHeight="-Infinity" mnemonicParsing="false" onAction="#apriPrenotazioni" prefHeight="60.0" prefWidth="200.0" scaleX="1.5" scaleY="1.5" text="Vai a prenotazioni &gt;" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="13.0" />
                                  </font>
                                  <styleClass>
                                     <String fx:value="biancoSuBlu" />
                                     <String fx:value="font18" />
-                                 </styleClass></Button>
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets bottom="15.0" />
+                                 </VBox.margin></Button>
                            </children>
                         </VBox>
                      </children>
@@ -177,15 +180,18 @@
                                     <String fx:value="scrittaBold" />
                                     <String fx:value="font25" />
                                  </styleClass></Label>
-                              <HBox prefHeight="200.0" prefWidth="561.0" />
-                              <Button fx:id="docentiButton" maxHeight="-Infinity" mnemonicParsing="false" onAction="#apriDocenti" prefHeight="60.0" prefWidth="200.0" scaleX="1.3" scaleY="1.3" text="Vai a docenti &gt;" textFill="WHITE">
+                              <HBox prefHeight="91.0" prefWidth="561.0" />
+                              <Button fx:id="docentiButton" maxHeight="-Infinity" mnemonicParsing="false" onAction="#apriDocenti" prefHeight="60.0" prefWidth="200.0" scaleX="1.5" scaleY="1.5" text="Vai a docenti &gt;" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="13.0" />
                                  </font>
                                  <styleClass>
                                     <String fx:value="biancoSuBlu" />
                                     <String fx:value="font18" />
-                                 </styleClass></Button>
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets bottom="15.0" />
+                                 </VBox.margin></Button>
                            </children>
                         </VBox>
                      </children>
@@ -230,20 +236,23 @@
                                     </HBox>
                                  </children>
                               </HBox>
-                              <Label prefHeight="35.0" prefWidth="560.0" text="Gestisci, visualizza e aggiungi nuove aule, laboratori e spazi" textAlignment="CENTER" wrapText="true">
+                              <Label prefHeight="35.0" prefWidth="560.0" text="Gestisci, visualizza e aggiungi nuove aule, laboratori e spazi" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS">
                                  <styleClass>
                                     <String fx:value="scrittaBold" />
                                     <String fx:value="font25" />
                                  </styleClass></Label>
-                              <HBox prefHeight="200.0" prefWidth="200.0" />
-                              <Button fx:id="auleButton" mnemonicParsing="false" onAction="#apriAule" prefHeight="60.0" prefWidth="200.0" scaleX="1.3" scaleY="1.3" text="Vai a aule &gt;" textFill="WHITE">
+                              <HBox prefHeight="86.0" prefWidth="560.0" />
+                              <Button fx:id="auleButton" mnemonicParsing="false" onAction="#apriAule" prefHeight="60.0" prefWidth="200.0" scaleX="1.5" scaleY="1.5" text="Vai a aule &gt;" textFill="WHITE">
                                  <font>
                                     <Font name="System Bold" size="13.0" />
                                  </font>
                                  <styleClass>
                                     <String fx:value="biancoSuBlu" />
                                     <String fx:value="font18" />
-                                 </styleClass></Button>
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets bottom="15.0" />
+                                 </VBox.margin></Button>
                            </children>
                         </VBox>
                      </children>

@@ -315,10 +315,13 @@ public class ToolBarController implements Initializable {
             scene.getStylesheets().addAll(mainBorderPane.getStylesheets());
 
             Stage dialog = new Stage();
-            dialog.initOwner(mainBorderPane.getScene().getWindow());
+            Stage owner = (Stage) mainBorderPane.getScene().getWindow();
+            dialog.initOwner(owner);
+            dialog.getIcons().addAll(owner.getIcons());
             dialog.initModality(Modality.WINDOW_MODAL);
-            dialog.setTitle("Seleziona docente");
+            dialog.setTitle("Seleziona aula");
             dialog.setScene(scene);
+            dialog.setMaximized(true);
             dialog.showAndWait();    
             
             return c.getAulaSelezionata();
@@ -369,10 +372,13 @@ public class ToolBarController implements Initializable {
             scene.getStylesheets().addAll(mainBorderPane.getStylesheets());
 
             Stage dialog = new Stage();
-            dialog.initOwner(mainBorderPane.getScene().getWindow());
+            Stage owner = (Stage) mainBorderPane.getScene().getWindow();
+            dialog.initOwner(owner);
+            dialog.getIcons().addAll(owner.getIcons());
             dialog.initModality(Modality.WINDOW_MODAL);
             dialog.setTitle("Seleziona docente");
             dialog.setScene(scene);
+            dialog.setMaximized(true);
             dialog.showAndWait();                          // si ferma qui finché la finestra non si chiude
 
             return c.getDocenteSelezionato();              // null se l'utente ha chiuso senza scegliere
