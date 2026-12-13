@@ -587,14 +587,31 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         Aula a = aulaSelezionata;
         LocalDate giorno = dateInputDataInizio.getValue();
         LocalDate fineRicorrenza = inputFineRicorrenza.getValue();
-        
+
         LocalTime orarioInizio = LocalTime.of(inputOraInizio.getValue(), inputMinutoInizio.getValue());
         LocalTime orarioFine = LocalTime.of(inputOraFine.getValue(), inputMinutoFine.getValue());
 
-        if (nomeAttivita.isEmpty() || tipoAttivita == null || d == null || a == null || giorno == null
-                || (fineRicorrenza != null && fineRicorrenza.isBefore(giorno))
-                || !orarioFine.isAfter(orarioInizio)) {
-            errorLabel.setText("Errore input");
+        String errorMessage = "";
+        if (nomeAttivita.isEmpty()) errorMessage += " nome attività;";
+        if (tipoAttivita == null) errorMessage += " tipo attività;";
+        if (d == null) errorMessage += " docente;";
+        if (a == null) errorMessage += " aula;";
+        if (giorno == null) errorMessage += " giorno;";
+
+        if (!errorMessage.equals("")){
+            errorLabel.setText("campi vuoti:" + errorMessage);
+            errorLabel.setVisible(true);
+            return;
+        }
+        if (orarioFine.equals(orarioInizio) || orarioFine.isBefore(orarioInizio)){
+            errorLabel.setText("orario di inizio e orario di fine incompatibili.");
+            errorLabel.setVisible(true);
+            return;
+        }
+        
+
+        if (fineRicorrenza != null && fineRicorrenza.isBefore(giorno)) {
+            errorLabel.setText("giorno di inizio e giorno di fine ricorrenza incompatibili.");
             errorLabel.setVisible(true);
             return;
         }
@@ -614,9 +631,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         }
 
         if (!ok) {
-            errorLabel.setText("Errore aggiunta/modifica");
+            errorLabel.setText("Conflitto con un'altra prenotazione: aula o docente già occupato");
             errorLabel.setVisible(true);
-            
             return;
         }
 
