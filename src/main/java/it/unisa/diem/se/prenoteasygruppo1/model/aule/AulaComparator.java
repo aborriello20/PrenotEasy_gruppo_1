@@ -19,11 +19,11 @@ public class AulaComparator implements Comparator<Aula> {
      * capienza (numerico crescente) e codice (alfabetico case-insensitive
      * con spareggio case-sensitive).
      *
-     * @param[in] a1 prima aula da confrontare
-     * @param[in] a2 seconda aula da confrontare
+     * @param[in] a1 prima aula da confrontare.
+     * @param[in] a2 seconda aula da confrontare.
      *
-     * @pre @p a1 != null
-     * @pre @p a2 != null
+     * @pre @p a1 diverso da @c null
+     * @pre @p a2 diverso da @c null
      * @post Lo stato interno degli oggetti confrontati rimane del tutto inalterato.
      *
      * @return valore negativo se @p a1 precede @p a2, @c 0 se equivalenti,

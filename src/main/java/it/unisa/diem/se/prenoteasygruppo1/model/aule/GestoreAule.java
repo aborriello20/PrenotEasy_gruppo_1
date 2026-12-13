@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @brief Gestisce l'insieme delle aule e mantiene la coerenza con l'archivio (senza interagire col file system).
+ * @brief Gestisce l'insieme delle aule e mantiene la coerenza con l'archivio.
  *
  * Le aule sono organizzate in una struttura ad albero (edificio, piano,
  * aula) di cui GestoreAule la classe è proprietaria. Ogni modifica all'albero 
@@ -76,12 +76,15 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
      * e da fromRow(). Se l'edificio o il piano dell'aula non esistono
      * ancora nell'albero, vengono creati.
      *
+     * @param[in] aula aula da inserire.
+     * 
+     * @pre @p aula diverso da @c null.
+     * 
      * @post se il risultato è @c true, l'aula compare nell'albero in
-     *       corrispondenza del suo edificio e del suo piano
-     * @post se il risultato è @c false, lo stato del gestore non è cambiato
-     *
-     * @param aula aula da inserire (non nulla)
-     * @return @c true se l'aula è stata inserita, @c false altrimenti
+     *       corrispondenza del suo edificio e del suo piano.
+     * @post se il risultato è @c false, lo stato del gestore non è cambiato.
+     * 
+     * @return @c true se l'aula è stata inserita, @c false altrimenti.
      */
     private boolean inserisci(Aula aula) {
     if (getAulaConCodice(aula.getCodice()) != null) {
@@ -223,8 +226,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     /**
      * @copydoc IntGestoreAule::modificaAula(Aula, String, String, int, int)
      *
-     * @pre @p aula != null e l'aula è registrata nel gestore
+     * @pre @p aula diverso da @c null e l'aula è registrata nel gestore
      * @pre @p nuovaCapienza > 0
+     * 
      * @post se il risultato è @c true, l'aula ha i nuovi valori ed è
      *       nella posizione corretta dell'albero
      * @post se il risultato è @c false, lo stato del gestore è identico
@@ -297,14 +301,13 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
      * Costruisce un'Aula dai campi della riga e la inserisce nell'albero
      * con inserisci(), senza salvare il file.
      *
-     * @pre @p row != null
      * @post se il risultato è @c true, l'aula descritta dalla riga è
-     *       registrata nel gestore
-     * @post se il risultato è @c false, lo stato del gestore non è cambiato
+     *       registrata nel gestore.
+     * @post se il risultato è @c false, lo stato del gestore non è cambiato.
      *
      * @param[in] row riga del file, nello stesso formato prodotto da Aula::toRow()
      * @return @c true se la riga è valida e l'aula è stata inserita,
-     *         @c false altrimenti
+     *         @c false altrimenti.
      *
      * @see Aula#toRow()
      */
