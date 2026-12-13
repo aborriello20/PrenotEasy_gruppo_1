@@ -60,6 +60,7 @@ public class Main extends Application {
         stage.getIcons().add( new Image(getClass().getResourceAsStream("/it/unisa/diem/se/prenoteasygruppo1/view/immagini/icona.png")) );
         stage.setScene(scene);
         stage.setMaximized(true);
+        stage.setResizable(false);
         stage.show();
     }
 
