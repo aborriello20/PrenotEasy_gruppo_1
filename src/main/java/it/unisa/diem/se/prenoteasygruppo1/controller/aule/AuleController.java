@@ -130,7 +130,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * caricato il file FXML associato al controller. Seleziona il filtro di
      * ricerca per nome, associa le proprietà @c managed alle rispettive
      * proprietà @c visible dei controlli dinamici, nasconde le etichette titolo
-     * e il pannello laterale, rende visibile @c codiceUnivocoBox e imposta
+     * e il pannello laterale, rende visibile @c campoCodiceUnivoco e imposta
      * @c modalitaModifica a @c false.
      *
      * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
@@ -141,7 +141,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * @post @c nomeRadioButton risulta selezionato.
      * @post @c edificioTitoloLabel, @c pianoTitoloLabel, @c separatoreLaterale e
      *       @c pannelloLaterale risultano invisibili.
-     * @post @c codiceUnivocoBox risulta visibile.
+     * @post @c campoCodiceUnivoco risulta visibile.
      * @post La modalità di modifica è disattivata (@c modalitaModifica = @c false).
      */
     @Override
@@ -156,8 +156,8 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         pianoTitoloLabel.managedProperty().bind(pianoTitoloLabel.visibleProperty());
         pianoTitoloLabel.setVisible(false);
         
-        codiceUnivocoBox.managedProperty().bind(codiceUnivocoBox.visibleProperty());
-        codiceUnivocoBox.setVisible(true);
+        campoCodiceUnivoco.managedProperty().bind(campoCodiceUnivoco.visibleProperty());
+        campoCodiceUnivoco.setVisible(true);
        
         separatoreLaterale.managedProperty().bind(separatoreLaterale.visibleProperty());
         separatoreLaterale.setVisible(false);
@@ -391,15 +391,15 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * @details Azzera @c aula, imposta lo stile verde su @c confermaButton,
      * @c aggiungiModificaDocenteIcon e @c boxIconaAggiuntaModifica, imposta il
      * titolo su @c "Aggiungi Aula" e il pulsante su @c "Aggiungi", rende visibili
-     * @c separatoreLaterale e @c codiceUnivocoBox e nasconde @c errorLabel.
+     * @c separatoreLaterale e @c campoCodiceUnivoco e nasconde @c errorLabel.
      *
      * @pre I controlli FXML del pannello laterale (@c confermaButton,
      *      @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica, i campi
-     *      di input, @c titoloPannelloLaterale, @c codiceUnivocoBox,
+     *      di input, @c titoloPannelloLaterale, @c campoCodiceUnivoco,
      *      @c errorLabel, @c pannelloLaterale e @c separatoreLaterale) devono
      *      essere inizializzati (non @c null).
      *
-     * @post @c aula è @c null, @c codiceUnivocoBox è visibile ed @c errorLabel
+     * @post @c aula è @c null, @c campoCodiceUnivoco è visibile ed @c errorLabel
      *       è nascosta.
      *
      * @see confermaButtonPressed(ActionEvent)
@@ -428,7 +428,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         titoloPannelloLaterale.setText("Aggiungi Aula");
         confermaButton.setText("Aggiungi");
 
-        codiceUnivocoBox.setVisible(true);
+        campoCodiceUnivoco.setVisible(true);
         errorLabel.setVisible(false);
     }
 
@@ -438,17 +438,17 @@ public class AuleController implements Initializable, IntControllerPrincipale {
      * @details Salva l'istanza @c Aula in @c aula, imposta lo stile giallo su
      * @c confermaButton, @c aggiungiModificaDocenteIcon e
      * @c boxIconaAggiuntaModifica, imposta il titolo su @c "Modifica Aula" e il
-     * pulsante su @c "Salva", nasconde @c codiceUnivocoBox ed @c errorLabel e
+     * pulsante su @c "Salva", nasconde @c campoCodiceUnivoco ed @c errorLabel e
      * rende visibile @c separatoreLaterale.
      *
      * @pre I controlli FXML del pannello laterale (@c confermaButton,
      *      @c aggiungiModificaDocenteIcon, @c boxIconaAggiuntaModifica, i campi
-     *      di input, @c titoloPannelloLaterale, @c codiceUnivocoBox,
+     *      di input, @c titoloPannelloLaterale, @c campoCodiceUnivoco,
      *      @c errorLabel, @c pannelloLaterale e @c separatoreLaterale) devono
      *      essere inizializzati (non @c null).
      *
      * @post Se @p obj è un'istanza di @c Aula, @c aula referenzia l'aula da
-     *       modificare e @c codiceUnivocoBox ed @c errorLabel risultano nascosti.
+     *       modificare e @c campoCodiceUnivoco ed @c errorLabel risultano nascosti.
      *
      * @see confermaButtonPressed(ActionEvent)
      * @see Aula
@@ -477,7 +477,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
         textInputPiano.setText(String.valueOf(daModificare.getPiano()));
         textInputCapienza.setText(String.valueOf(daModificare.getCapienza()));
         
-        codiceUnivocoBox.setVisible(false);
+        campoCodiceUnivoco.setVisible(false);
         errorLabel.setVisible(false);
         
         pannelloLaterale.setVisible(true);
