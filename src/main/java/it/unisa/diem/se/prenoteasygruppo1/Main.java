@@ -3,7 +3,7 @@
  * @brief Questo file definisce il punto di ingresso dell'applicazione JavaFX PrenotEasy.
  *
  * @details La classe @c Main estende @c Application e si occupa dell'inizializzazione
- * dei gestori di dominio, del caricamento dei dati persistiti su file CSV,
+ * dei gestori di dominio, del caricamento dei dati persistiti da file CSV,
  * della configurazione del contenitore applicativo e dell'avvio dell'interfaccia
  * grafica principale.
  */
