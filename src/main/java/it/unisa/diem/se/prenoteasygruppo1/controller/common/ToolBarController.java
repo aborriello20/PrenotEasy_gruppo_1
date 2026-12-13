@@ -315,12 +315,11 @@ public class ToolBarController implements Initializable {
             scene.getStylesheets().addAll(mainBorderPane.getStylesheets());
 
             Stage dialog = new Stage();
-            Stage owner = (Stage) mainBorderPane.getScene().getWindow(); 
-            dialog.initOwner(owner); 
+            Stage owner = (Stage) mainBorderPane.getScene().getWindow();
+            dialog.initOwner(owner);
             dialog.getIcons().addAll(owner.getIcons());
-            dialog.initOwner(mainBorderPane.getScene().getWindow());
             dialog.initModality(Modality.WINDOW_MODAL);
-            dialog.setTitle("Seleziona docente");
+            dialog.setTitle("Seleziona aula");
             dialog.setScene(scene);
             dialog.setMaximized(true);
             dialog.showAndWait();    
@@ -373,10 +372,9 @@ public class ToolBarController implements Initializable {
             scene.getStylesheets().addAll(mainBorderPane.getStylesheets());
 
             Stage dialog = new Stage();
-            Stage owner = (Stage) mainBorderPane.getScene().getWindow();   
-            dialog.initOwner(owner); 
+            Stage owner = (Stage) mainBorderPane.getScene().getWindow();
+            dialog.initOwner(owner);
             dialog.getIcons().addAll(owner.getIcons());
-            dialog.initOwner(mainBorderPane.getScene().getWindow());
             dialog.initModality(Modality.WINDOW_MODAL);
             dialog.setTitle("Seleziona docente");
             dialog.setScene(scene);
