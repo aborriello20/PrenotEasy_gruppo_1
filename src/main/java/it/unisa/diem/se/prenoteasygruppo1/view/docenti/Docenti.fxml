@@ -71,6 +71,18 @@
                                  </styleClass></RadioButton>
                                 </children>
                             </HBox>
+                        <Button mnemonicParsing="false" onAction="#aggiornaListaButtonPressed" prefHeight="38.0" prefWidth="136.0" text=" Aggiorna lista" textFill="#2b3252">
+                           <graphic>
+                              <SVGPath content="M15,6V1.76l-1.7,1.7A7,7,0,1,0,14.92,9H13.51a5.63,5.63,0,1,1-1.2-4.55L10.76,6Z" fill="#2b3252" scaleX="1.5" scaleY="1.5" strokeWidth="2.0" />
+                           </graphic>
+                           <styleClass>
+                              <String fx:value="annullaButton" />
+                              <String fx:value="font15" />
+                           </styleClass>
+                           <HBox.margin>
+                              <Insets left="25.0" />
+                           </HBox.margin>
+                        </Button>
                         </children>
                     </HBox>
 

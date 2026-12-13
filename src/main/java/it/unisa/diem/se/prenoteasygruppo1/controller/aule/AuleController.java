@@ -924,4 +924,18 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     public void setAulaSelezionata(Aula a){
         this.aulaSelezionata=a;
     }
+
+    
+    /**
+    * @brief Gestisce la pressione del pulsante per aggiornare la lista delle aule.
+    *
+    * @param event evento generato dalla pressione del pulsante.
+    *
+    * @pre Il controller della toolbar deve essere inizializzato.
+    * @post Viene richiamato il metodo {@code apriAule} per visualizzare la schermata delle aule.
+    */
+    @FXML
+    private void aggiornaListaButtonPressed(ActionEvent event) {
+        toolBarController.apriAule(event);
+    }
 }
