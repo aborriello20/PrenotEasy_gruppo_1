@@ -764,10 +764,8 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         LocalTime inizio = LocalTime.of(inputRicercaOraInizio.getValue(), inputRicercaMinutoInizio.getValue());
         LocalTime fine = LocalTime.of(inputRicercaOraFine.getValue(), inputRicercaMinutoFine.getValue());
 
-        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()) {
-            if (p.getData().equals(data) && p.getOraInizio().isBefore(fine) && p.getOraFine().isAfter(inizio)) {
-                aggiungiCard(p);
-            }
+        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().searchPrenotazione(data, inizio,fine)) {
+                aggiungiCard(p);  
         }
     }
 
@@ -782,7 +780,12 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      */
     @FXML
     private void dataRadioButtonPressed(ActionEvent event) {
+        aggiornaCards();
         mostraRicerca(false, false, true);
+        aulaSelezionata=null;
+        docenteSelezionato=null;
+        docenteCercatoLabel.setText("Nessun Docente");
+        aulaCercataLabel.setText("Nessuna Aula");
     }
 
     /**
@@ -796,7 +799,13 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      */
     @FXML
     private void docenteRadioButtonPressed(ActionEvent event) {
+        aggiornaCards();
         mostraRicerca(true, false, false);
+        aulaSelezionata=null;
+        docenteSelezionato=null;
+        docenteCercatoLabel.setText("");
+        docenteCercatoLabel.setText("Nessun Docente");
+        aulaCercataLabel.setText("Nessuna Aula");
     }
 
     /**
@@ -810,7 +819,12 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      */
     @FXML
     private void aulaRadioButtonPressed(ActionEvent event) {
+        aggiornaCards();
         mostraRicerca(false, true, false);
+        aulaSelezionata=null;
+        docenteSelezionato=null;
+        docenteCercatoLabel.setText("Nessun Docente");
+        aulaCercataLabel.setText("Nessuna Aula");
     }
 
     /**
