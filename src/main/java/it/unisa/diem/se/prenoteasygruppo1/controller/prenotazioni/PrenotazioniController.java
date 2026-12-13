@@ -72,10 +72,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private Aula aulaSelezionata = null;
     private Docente docenteSelezionato = null;
 
-    // Dati della ricerca
-    private Docente docenteCercato = null;
-    private Aula aulaCercata = null;
-
     @FXML
     private Button aggiungiButton;
     @FXML
@@ -692,7 +688,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     public void ricercaPerDocente(Docente docente) {
         if (docente == null) return;
         
-        docenteCercato = docente;
         docenteRadioButton.setSelected(true);
         mostraRicerca(true, false, false);
         docenteCercatoLabel.setText(docente.getCognome() + " " + docente.getNome());
@@ -725,7 +720,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     public void ricercaPerAula(Aula aula) {
         if (aula == null) return;
         
-        aulaCercata = aula; 
         aulaRadioButton.setSelected(true); 
         mostraRicerca(false, true, false); 
         aulaCercataLabel.setText(aula.getNome() + " - " + aula.getCodice());
@@ -863,7 +857,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private void cercaDocenteButtonPressed(ActionEvent event) {
         Docente d = toolBarController.selezionaDocente();
         if (d != null) {
-            docenteCercato = d;
             docenteCercatoLabel.setText(d.getCognome() + " " + d.getNome());
             this.tilePrenotazioni.getChildren().clear();
             for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioniConDocente(d)){
@@ -895,7 +888,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     private void cercaAulaButtonPressed(ActionEvent event) {
         Aula a = toolBarController.selezionaAula();
         if (a != null) {
-            aulaCercata = a;
             aulaCercataLabel.setText(a.getNome() + " - " + a.getCodice());
             this.tilePrenotazioni.getChildren().clear();
             for(Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioniConAula(a)){
