@@ -1014,6 +1014,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     */
     @FXML
     private void aggiornaListaButtonPressed(ActionEvent event) {
-        toolBarController.apriAule(event);
+        toolBarController.apriPrenotazioni(event);
     }
 }
