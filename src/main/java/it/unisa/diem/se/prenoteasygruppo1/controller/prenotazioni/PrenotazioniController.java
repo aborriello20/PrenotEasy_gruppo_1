@@ -489,22 +489,34 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
     */
 
     public void ricercaPerDocente(Docente docente) {
+        if (docente == null) return;
+        
+        docenteCercato = docente;
+        docenteRadioButton.setSelected(true);
+        mostraRicerca(true, false, false);
+        docenteCercatoLabel.setText(docente.getCognome() + " " + docente.getNome());
+        
         tilePrenotazioni.getChildren().clear();
 
-        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()) {
-            if (docente.equals(p.getDocente())) {
-                aggiungiCard(p);
-            }
+        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioniConDocente(docente)) {
+            aggiungiCard(p);
         }
     }
 
     public void ricercaPerAula(Aula aula) {
+        if (aula == null) return;
+        
+        aulaCercata = aula; 
+        aulaRadioButton.setSelected(true); 
+        mostraRicerca(false, true, false); 
+        aulaCercataLabel.setText(aula.getNome() + " - " + aula.getCodice());
+        
+        
+        
         tilePrenotazioni.getChildren().clear();
 
-        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioni()) {
-            if (aula.equals(p.getAula())) {
-                aggiungiCard(p);
-            }
+        for (Prenotazione p : gestoreApplicazione.getGestorePrenotazioni().getPrenotazioniConAula(aula)) {
+            aggiungiCard(p);
         }
     }
 
