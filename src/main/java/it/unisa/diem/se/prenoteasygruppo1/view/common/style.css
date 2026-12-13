@@ -480,9 +480,8 @@ and open the template in the editor.
     -fx-stroke-width: 2;
     -fx-stroke-line-cap: round;
     -fx-stroke-line-join: round;
-    -fx-scale-x: 5;
-    -fx-scale-y: 5
-        ;
+    -fx-scale-x: 4.5;
+    -fx-scale-y: 4.5;
 }
 
 .iconaInCardHome{
