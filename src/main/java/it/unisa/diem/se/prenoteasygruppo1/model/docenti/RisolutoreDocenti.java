@@ -1,13 +1,20 @@
-package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
-
 /**
  * @file RisolutoreDocenti.java
  * @brief Questo file contiene la dichiarazione dell'interfaccia RisolutoreDocenti.
+ */
+package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
+
+/**
+ * @interface RisolutoreDocenti
+ * @brief Interfaccia per il recupero di un docente tramite indirizzo email.
  * 
  * @details L'interfaccia RisolutoreDocenti definisce il contratto per la ricerca 
  * di un'istanza della classe @ref Docente a partire dal suo identificatore univoco (email).
+ *
+ * @see Docente
  */
 public interface RisolutoreDocenti {
+   
     /**
      * @brief Restituisce il docente associato all'indirizzo email specificato.
      * 
