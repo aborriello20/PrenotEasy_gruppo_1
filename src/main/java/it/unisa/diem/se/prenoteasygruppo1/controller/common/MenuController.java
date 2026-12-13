@@ -1,7 +1,11 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file MenuController.java
+ * @brief Questo file definisce il controller JavaFX della schermata principale (menu).
+ *
+ * @details La classe @c MenuController gestisce le interazioni utente relative
+ * alla vista @c Menu.fxml, coordinando la navigazione verso le sezioni di
+ * gestione delle prenotazioni, dei docenti e delle aule tramite @c ToolBarController
+ * e l'apertura della finestra modale dei crediti.
  */
 package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 
@@ -20,9 +24,15 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 /**
- * FXML Controller class
+ * @class MenuController
+ * @brief Controller JavaFX per la vista principale del menu dell'applicazione.
  *
- * @author Renyl
+ * @details Implementa @c Initializable per gestire i pulsanti di accesso rapido
+ * alle schermate principali (@c Prenotazioni.fxml, @c Docenti.fxml, @c Aule.fxml)
+ * delegando il cambio vista a @c ToolBarController, oltre alla visualizzazione
+ * della finestra modale @c Crediti.fxml.
+ *
+ * @see ToolBarController
  */
 public class MenuController implements Initializable {
 
@@ -194,7 +204,7 @@ public class MenuController implements Initializable {
      * intercettata l'eccezione @c IOException e ne viene stampata la traccia
      * dello stack
      * 
-     * @param[i] event Evento generato dalla pressione del tasto Credit nel Menu.
+     * @param[in] event Evento generato dalla pressione del tasto Credit nel Menu.
      * 
      * @post Se il caricamento avviene correttamente, viene creata e visualizzata una 
      *  nuova finestra modale contenente la schermata dei crediti.
