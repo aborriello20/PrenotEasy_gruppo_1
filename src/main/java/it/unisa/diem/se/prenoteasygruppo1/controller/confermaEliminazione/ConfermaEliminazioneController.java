@@ -24,8 +24,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
@@ -67,8 +65,6 @@ public class ConfermaEliminazioneController implements Initializable {
     private Text descrizioneLabel;
     @FXML
     private Button eliminaButton;
-    @FXML
-    private SVGPath rimuoviIcon;
     @FXML
     private Button eliminaRicorrenzeButton;
 
@@ -213,7 +209,6 @@ public class ConfermaEliminazioneController implements Initializable {
     public void setView(String titolo, String domanda, String descrizione, Object controller){
         eliminaRicorrenzeButton.setVisible(false);
         if(controller instanceof PrenotazioniCardController){
-            PrenotazioniCardController pcc = (PrenotazioniCardController) controller;
             if(prenotazioniController.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(prenotazione)){
                 eliminaRicorrenzeButton.setVisible(true);
             }
