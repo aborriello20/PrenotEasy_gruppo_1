@@ -8,14 +8,12 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.controller.aule;
 
-import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleCardController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Edificio;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.NodoAlberoAule;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Piano;
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;

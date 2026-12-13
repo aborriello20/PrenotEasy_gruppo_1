@@ -674,16 +674,6 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
         aggiornaCards();
     }
 
-    /*RICERCA*/
-    /*
-    private void cercaPrenotazione(ActionEvent event) {
-        if (docenteRadioButton.isSelected() && docenteCercato != null) {
-            ricercaPerDocente(docenteCercato);
-        } else if (aulaRadioButton.isSelected() && aulaCercata != null) {
-            ricercaPerAula(aulaCercata);
-        }
-    }
-    */
 
     /**
      * @brief Filtra e visualizza le prenotazioni associate al docente specificato.

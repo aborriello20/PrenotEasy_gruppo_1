@@ -10,19 +10,14 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 
-import it.unisa.diem.se.prenoteasygruppo1.controller.common.GestoreApplicazione;
 import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
-import it.unisa.diem.se.prenoteasygruppo1.controller.common.MenuController;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.util.Set;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -30,8 +25,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.shape.SVGPath;
 import javafx.stage.Modality;
@@ -66,8 +59,6 @@ public class ToolBarController implements Initializable {
     private Button docentiButton;
     @FXML
     private Button auleButton;
-    @FXML
-    private SVGPath logoIconToolBar;
     @FXML
     private SVGPath prenotazioniIconToolBar;
     @FXML

@@ -21,8 +21,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -42,7 +40,6 @@ import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.Confer
  * @see ConfermaEliminazioneController
  */
 public class DocentiCardController implements Initializable {
-    private boolean modalitaSelezione;
     private DocentiController docentiController;
     private Docente docente;
 
@@ -69,8 +66,7 @@ public class DocentiCardController implements Initializable {
      * @brief Inizializza il controller della card docente.
      *
      * @details Il metodo viene invocato automaticamente da JavaFX dopo il
-     * caricamento del file @c DocentiCard.fxml. Imposta @c modalitaSelezione a
-     * @c false, associa le proprietà @c managed alle rispettive proprietà
+     * caricamento del file @c DocentiCard.fxml. Associa le proprietà @c managed alle rispettive proprietà
      * @c visible dei pulsanti della card e rende inizialmente invisibile
      * @c selezionatoButton.
      *
@@ -79,12 +75,10 @@ public class DocentiCardController implements Initializable {
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,
      *               oppure @c null se non specificate.
      *
-     * @post @c modalitaSelezione è impostata a @c false e @c selezionatoButton
-     *       risulta invisibile.
+     * @post @c selezionatoButton risulta invisibile.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        modalitaSelezione=false;
         selezionatoButton.managedProperty().bind(selezionatoButton.visibleProperty());
         selezionatoButton.setVisible(false); 
         
