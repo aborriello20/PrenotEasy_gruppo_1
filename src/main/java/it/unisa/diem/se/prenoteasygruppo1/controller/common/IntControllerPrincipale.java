@@ -1,3 +1,13 @@
+/**
+ * @file IntControllerPrincipale.java
+ * @brief Questo file definisce l'interfaccia comune per i controller principali delle viste.
+ *
+ * @details L'interfaccia @c IntControllerPrincipale stabilisce il contratto
+ * condiviso dai controller delle schermate operative dell'applicazione (aule,
+ * docenti e prenotazioni) per il collegamento alla toolbar e al gestore
+ * applicativo e per la gestione uniforme delle operazioni CRUD e delle card.
+ */
+
 package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 
 /**

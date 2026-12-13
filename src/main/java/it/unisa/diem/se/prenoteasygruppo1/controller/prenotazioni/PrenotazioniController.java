@@ -838,7 +838,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      * @brief Apre il selettore dei docenti e filtra le prenotazioni per il docente scelto.
      *
      * @details Invoca @ref ToolBarController::selezionaDocente(); se viene
-     * selezionato un docente non @c null, aggiorna @c docenteCercato e
+     * selezionato un docente non @c null, aggiorna
      * @c docenteCercatoLabel e popola @c tilePrenotazioni con le prenotazioni
      * associate al docente.
      *
@@ -847,7 +847,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      * @pre @c toolBarController, @c gestoreApplicazione, @c docenteCercatoLabel e
      *      @c tilePrenotazioni devono essere inizializzati (non @c null).
      *
-     * @post Se viene selezionato un docente, @c docenteCercato è aggiornato e
+     * @post Se viene selezionato un docente
      *       @c tilePrenotazioni mostra le sue prenotazioni.
      *
      * @see ToolBarController::selezionaDocente()
@@ -869,7 +869,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      * @brief Apre il selettore delle aule e filtra le prenotazioni per l'aula scelta.
      *
      * @details Invoca @ref ToolBarController::selezionaAula(); se viene
-     * selezionata un'aula non @c null, aggiorna @c aulaCercata e
+     * selezionata un'aula non @c null aggiorna
      * @c aulaCercataLabel e popola @c tilePrenotazioni con le prenotazioni
      * associate all'aula.
      *
@@ -878,7 +878,7 @@ public class PrenotazioniController implements Initializable, IntControllerPrinc
      * @pre @c toolBarController, @c gestoreApplicazione, @c aulaCercataLabel e
      *      @c tilePrenotazioni devono essere inizializzati (non @c null).
      *
-     * @post Se viene selezionata un'aula, @c aulaCercata è aggiornato e
+     * @post Se viene selezionata un'aula
      *       @c tilePrenotazioni mostra le sue prenotazioni.
      *
      * @see ToolBarController::selezionaAula()
