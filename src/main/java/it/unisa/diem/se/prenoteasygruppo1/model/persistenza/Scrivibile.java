@@ -1,13 +1,20 @@
+/**
+ * @file Scrivibile.java
+ * @brief Questo file contiene la dichiarazione dell'interfaccia Scrivibile.
+ */
 package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;
 
 /**
-* @file Scrivibile.java 
-* @brief Questo file contiene la dichiarazione dell'interfaccia Scrivibile. 
-* 
-* @details L'interfaccia Scrivibile definisce il contratto per le classi di entità di dominio (come Aula, Docente, Prenotazione) che 
-* supportano il salvataggio dello stato in memoria tramite righe di testo in formato CSV. 
-*/
-
+ * @interface Scrivibile
+ * @brief Interfaccia per le entità serializzabili in formato CSV.
+ * 
+ * @details L'interfaccia Scrivibile definisce il contratto per le classi di entità di dominio
+ * (come @c Aula, @c Docente e @c Prenotazione) che supportano il salvataggio dello stato in
+ * memoria tramite righe di testo in formato CSV.
+ *
+ * @see Caricabile
+ * @see GestoreSalvataggi
+ */
 public interface Scrivibile {
 
     /**

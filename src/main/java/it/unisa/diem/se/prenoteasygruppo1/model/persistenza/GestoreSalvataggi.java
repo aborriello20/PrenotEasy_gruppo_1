@@ -18,16 +18,14 @@ import java.util.List;
  */
 public class GestoreSalvataggi {
 
-
     /**
      * @brief Salva gli elementi specificati su un file di testo.
      *
-     * Crea il file se non presente, altrimenti lo sovrascrive.
-     * viene invocato il metodo 
-     * @ref Scrivibile::getIntestazione() per scrivere la prima riga (intestazione CSV) e viene invocato il metodo 
-     * @ref Scrivibile::toRow "toRow()" su ogni elemento per salvarne lo stato.
-     * In caso di errori durante la scrittura di una singola riga, il processo di scrittura 
-     * prosegue con le righe rimanenti, ma il risultato complessivo segnerà l'esito come non valido.
+     * @details Crea il file se non presente, altrimenti lo sovrascrive. Se la lista
+     * @p elementi non è vuota, invoca @ref Scrivibile::getIntestazione() per scrivere
+     * la prima riga (intestazione CSV) e @ref Scrivibile::toRow() su ogni elemento
+     * per salvarne lo stato. Se si verifica una @c IOException durante l'apertura o la
+     * scrittura del file, l'operazione viene interrotta e restituisce @c false.
      * 
      * @param[in] nomeFile Il percorso o il nome del file (esistente o da creare) su cui scrivere.
      * @param[in] elementi La lista degli elementi che implementano @ref Scrivibile da salvare.
@@ -36,14 +34,15 @@ public class GestoreSalvataggi {
      * @pre @p elementi non deve essere @c null.
      * 
      * @post Se restituisce @c true, il file di salvataggio è stato generato e popolato correttamente.
-     * @post Se restituisce @c false, si sono verificati errori di I/O; il file potrebbe contenere un salvataggio parziale o corrotto.     
+     * @post Se restituisce @c false, si sono verificati errori di I/O; il file potrebbe essere incompleto o non aggiornato.
      * @post Il file specificato da @p nomeFile viene creato o sovrascritto.
      * 
-     * @return @c true se tutti gli elementi sono stati salvati correttamente; 
+     * @return @c true se tutti gli elementi sono stati salvati correttamente,
      *         @c false se si sono verificati errori di I/O o di scrittura.
      *
-     * @warning Se il metodo restituisce @c false la scrittura del file sarà parziale o corrotta. Per evitare problemi al momento del
-     * riavvio del sistema, è necessario effettuare un nuovo salvataggio
+     * @warning Se il metodo restituisce @c false la scrittura del file potrebbe essere
+     *          incompleta. Per evitare perdita di dati al riavvio del sistema, è necessario
+     *          ripetere il salvataggio.
      *
      * @see Scrivibile
      * @see Scrivibile::getIntestazione()

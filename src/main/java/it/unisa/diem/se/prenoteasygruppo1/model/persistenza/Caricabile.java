@@ -1,14 +1,20 @@
+/**
+ * @file Caricabile.java
+ * @brief Questo file contiene la dichiarazione dell'interfaccia Caricabile.
+ */
 package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;
 
 /**
- * @file Caricabile.java 
- * @brief Questo file contiene la dichiarazione dell'interfaccia Caricabile. 
+ * @interface Caricabile
+ * @brief Interfaccia per gli oggetti che supportano il caricamento da righe CSV.
  * 
  * @details L'interfaccia Caricabile definisce il contratto per le classi applicative 
- * e di gestione (come GestoreDocenti, GestoreAule ed ElencoPrenotazioni) che 
- * supportano il popolamento dello stato in memoria a partire da righe di testo in formato CSV. 
-*/
-
+ * e di gestione (come @c GestoreDocenti, @c GestoreAule e @c GestorePrenotazioni) che 
+ * supportano il popolamento dello stato in memoria a partire da righe di testo in formato CSV.
+ *
+ * @see Scrivibile
+ * @see GestoreCaricamenti
+ */
 public interface Caricabile {
     /**
     * @brief Converte una riga di testo formattata in CSV nello stato di un oggetto o elemento in memoria.
