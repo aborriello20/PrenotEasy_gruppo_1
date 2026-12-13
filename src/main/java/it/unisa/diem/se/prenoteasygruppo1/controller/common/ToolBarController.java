@@ -13,6 +13,7 @@ package it.unisa.diem.se.prenoteasygruppo1.controller.common;
 import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione.ConfermaEliminazioneController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 import java.io.IOException;
@@ -22,6 +23,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -441,5 +443,35 @@ public class ToolBarController implements Initializable {
      */
     public void setGestoreApplicazione(GestoreApplicazione gestoreApplicazione){
         this.gestoreApplicazione=gestoreApplicazione;
+    }
+
+    
+    
+    @FXML
+    private void esciButtonPressed(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/se/prenoteasygruppo1/view/confermaEliminazione/ConfermaEliminazione.fxml"));
+            Parent root = loader.load();
+            
+            ConfermaEliminazioneController controllerEliminazione = loader.getController();
+            
+            controllerEliminazione.setView("Esci dall'app", "Sei sicuro di voler uscire dall'app?","Stai per chiudere PrenotEasy. Vuoi procedere con l'uscita dall'applicazione?", this);
+            
+            controllerEliminazione.setAula(null);
+            controllerEliminazione.setDocente(null);
+            controllerEliminazione.setPrenotazione(null);
+            
+            Stage stage = new Stage();
+            Stage owner = (Stage) ((Node) event.getSource()).getScene().getWindow(); 
+            stage.initOwner(owner); 
+            stage.getIcons().addAll(owner.getIcons());
+            stage.setTitle("Conferma uscita");
+            stage.setScene(new Scene(root));
+        
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
     }
 }

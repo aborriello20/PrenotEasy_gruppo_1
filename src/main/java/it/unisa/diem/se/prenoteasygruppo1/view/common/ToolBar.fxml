@@ -11,7 +11,7 @@
 
 <BorderPane fx:id="mainBorderPane" prefHeight="1080.0" prefWidth="1920.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController">
    <top>
-      <StackPane prefHeight="89.0" prefWidth="1920.0" styleClass="toolBar" BorderPane.alignment="CENTER">
+      <StackPane alignment="CENTER_RIGHT" prefHeight="89.0" prefWidth="1920.0" styleClass="toolBar" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="5.0" left="14.0" right="14.0" top="5.0" />
          </padding>
@@ -66,6 +66,20 @@
                      <graphic>
                         <SVGPath fx:id="auleIconToolBar" content="M11.063,2.46883 C11.5716714,2.06187429 12.2791765,2.03280602 12.8162528,2.3816252 L12.937,2.46883 L17.2494,5.91871 C17.67636,6.260305 17.942778,6.7599067 17.991792,7.29932962 L18,7.48045 L18,18.9999 L19,18.9999 L19,10.4999 C19,10.2543889 19.1769086,10.0502644 19.4101355,10.0079345 L19.5,9.99988 L20,9.99988 C21.0543909,9.99988 21.9181678,10.8157482 21.9945144,11.8506337 L22,11.9999 L22,19.8999 C22,20.4669 21.5709778,20.9337222 21.0198548,20.9934452 L20.9,20.9999 L3.1,20.9999 C2.53299067,20.9999 2.06617653,20.5708778 2.00645469,20.0197548 L2,19.8999 L2,11.9999 C2,10.9455091 2.81587733,10.081714 3.85073759,10.0053657 L4,9.99988 L4.5,9.99988 C4.74545778,9.99988 4.9496079,10.1767254 4.99194425,10.4100085 L5,10.4999 L5,18.9999 L6,18.9999 L6,7.48045 C6,6.933637 6.2237058,6.4135135 6.61430643,6.03826498 L6.75061,5.91871 L11.063,2.46883 Z M12,8.99988 C10.8954,8.99988 10,9.89531 10,10.9999 C10,12.1044 10.8954,12.9999 12,12.9999 C13.1046,12.9999 14,12.1044 14,10.9999 C14,9.89531 13.1046,8.99988 12,8.99988 Z" fill="TRANSPARENT" scaleX="3.0" scaleY="3.0" stroke="#2b3252" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="2.0" styleClass="toolbar-icon" />
                      </graphic>
+                     <padding>
+                        <Insets bottom="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button alignment="CENTER" mnemonicParsing="false" onAction="#esciButtonPressed" prefHeight="79.0" prefWidth="181.0" text="    Esci">
+                     <styleClass>
+                        <String fx:value="toolbar-button" />
+                        <String fx:value="scrittaBold" />
+                        <String fx:value="font25" />
+                     </styleClass>
                      <padding>
                         <Insets bottom="10.0" top="10.0" />
                      </padding>

@@ -12,6 +12,7 @@ package it.unisa.diem.se.prenoteasygruppo1.controller.confermaEliminazione;
 import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.aule.AuleController;
+import it.unisa.diem.se.prenoteasygruppo1.controller.common.ToolBarController;
 import it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniCardController;
 import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
@@ -26,6 +27,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.application.Platform;
 
 /**
  * @class ConfermaEliminazioneController
@@ -73,15 +75,15 @@ public class ConfermaEliminazioneController implements Initializable {
      *
      * @details Il metodo viene invocato automaticamente da JavaFX dopo il
      * caricamento del file @c ConfermaEliminazione.fxml. Associa la proprietà
-     * @c managed del pulsante @c eliminaRicorrenzeButton alla sua proprietà
-     * @c visible e lo rende inizialmente invisibile.
+     * @c managed di @c eliminaRicorrenzeButton alla proprietà
+     * @c visible e rende @c eliminaRicorrenzeButton inizialmente invisibile.
      *
      * @param[in] url URL utilizzato per la risoluzione dei percorsi relativi
      *                alla classe radice, oppure @c null se non specificato.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice,
      *               oppure @c null se non specificate.
      *
-     * @post @c eliminaRicorrenzeButton risulta invisibile e non occupa spazio
+     * @post @c eliminaRicorrenzeButton  e descrizione label risultano invisibile e non occupano spazio
      *       nel layout.
      */
     @Override
@@ -200,18 +202,23 @@ public class ConfermaEliminazioneController implements Initializable {
      *      @c prenotazioniController e i relativi gestori devono essere inizializzati.
      *
      * @post Il testo di @c titoloLabel, @c domandaLabel e @c descrizioneLabel viene
-     *       aggiornato con i valori passati e @c eliminaRicorrenzeButton è visibile
-     *       solo se la prenotazione associata risulta ricorrente.
+     *       aggiornato con i valori passati, @c eliminaRicorrenzeButton è visibile
+     *       solo se la prenotazione associata risulta ricorrente e il pulsante di conferma è "Esci" solo se il metodo è chiamato da ToolBarController.
      *
      * @see PrenotazioniCardController
      * @see PrenotazioniController
      */
     public void setView(String titolo, String domanda, String descrizione, Object controller){
+        eliminaButton.setText("Elimina");
         eliminaRicorrenzeButton.setVisible(false);
+        
         if(controller instanceof PrenotazioniCardController){
             if(prenotazioniController.getGestoreApplicazione().getGestorePrenotazioni().isRicorrente(prenotazione)){
                 eliminaRicorrenzeButton.setVisible(true);
             }
+        }
+        if(controller instanceof ToolBarController){
+            eliminaButton.setText("Esci");
         }
         titoloLabel.setText(titolo);
         domandaLabel.setText(domanda);
@@ -254,7 +261,7 @@ public class ConfermaEliminazioneController implements Initializable {
      *      inizializzato (non @c null).
      *
      * @post L'entità impostata viene rimossa tramite il relativo controller e la
-     *       finestra modale viene chiusa.
+     *       finestra modale viene chiusa. Se non sono stati passati né un docente, né un'aula, né una prenotazione, chiude l'applicazione.
      *
      * @see DocentiController::rimuovi(Object)
      * @see AuleController::rimuovi(Object)
@@ -274,6 +281,10 @@ public class ConfermaEliminazioneController implements Initializable {
         if(prenotazione != null){
             prenotazioniController.rimuovi(prenotazione);
             
+        }
+        
+        if(docente==null && aula == null && prenotazione==null){
+            Platform.exit();
         }
         chiudiFinestra(event);
         
