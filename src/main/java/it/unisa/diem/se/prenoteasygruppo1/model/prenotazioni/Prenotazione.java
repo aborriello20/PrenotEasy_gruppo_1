@@ -207,11 +207,10 @@ public class Prenotazione implements Scrivibile {
     }
 
     /** 
-     * @copydoc Scrivibile::getIntestazione
+     * @copydoc Scrivibile::toRow
      */
     @Override
     public String toRow() {
-        // TODO: salvare solo codice aula ed email docente
         return docente.getEmail()+";"+aula.getCodice()+";"+tipoAttivita+";"+nomeAttivita+";"+data+";"+oraInizio+";"+oraFine;
     }
 
