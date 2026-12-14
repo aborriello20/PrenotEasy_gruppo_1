@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @see IntPrenotazioniAule
  */
 public class GestoreAuleTest {
-
+    /** Cartella temporanea creata per i file CSV di test*/
     @TempDir
     File cartella;
 

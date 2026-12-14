@@ -446,7 +446,15 @@ public class ToolBarController implements Initializable {
     }
 
     
-    
+    /**
+    * @brief Gestisce l'uscita dall'applicazione.
+    *
+    * @details Carica la finestra modale di conferma (@c ConfermaEliminazione.fxml),
+    * la configura con i testi di conferma uscita dall'applicazione e la mostra
+    * bloccando la finestra principale.
+    *
+    * @param[in] event Evento di azione generato dal clic sul pulsante di uscita.
+    */
     @FXML
     private void esciButtonPressed(ActionEvent event) {
         try {

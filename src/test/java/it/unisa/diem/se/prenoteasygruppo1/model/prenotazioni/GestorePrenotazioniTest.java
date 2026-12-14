@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @see Prenotazione
  */
 public class GestorePrenotazioniTest {
-
+    /** Cartella temporanea creata per i file CSV di test*/
     @TempDir
     File cartella;
 
@@ -52,6 +52,9 @@ public class GestorePrenotazioniTest {
     private final LocalTime INIZIO_1 = LocalTime.of(9, 0);
     private final LocalTime FINE_1 = LocalTime.of(11, 0);
 
+    /** 
+     * @brief costruttore di default.
+     */
     public GestorePrenotazioniTest() {
     }
 

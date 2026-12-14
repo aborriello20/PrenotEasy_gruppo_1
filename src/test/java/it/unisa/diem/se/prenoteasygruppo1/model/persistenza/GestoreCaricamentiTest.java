@@ -81,7 +81,13 @@ public class GestoreCaricamentiTest {
         accettaTutteRighe = true;
     }
 
-    
+    /**
+    * @brief Scrive nel file CSV temporaneo le righe specificate per il test.
+    *
+    * @param[in] righe Sequenza di righe da scrivere nel file, una per linea.
+    *
+    * @throws IOException Se si verifica un errore durante la scrittura del file.
+    */
     private void scriviRighe(String... righe) throws IOException {
         try (PrintWriter pw = new PrintWriter(file)) {
             for (String riga : righe) {

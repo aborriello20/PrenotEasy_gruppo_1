@@ -144,7 +144,7 @@ public class Prenotazione implements Scrivibile {
 
     /** 
      * @brief Imposta o aggiorna il tipo di attività associato alla prenotazione.
-     * @param[in] tipoAttivita Il nuovo @ref tipoAttività da associare.
+     * @param[in] tipoAttivita Il nuovo @ref tipoAttivita da associare.
      * @pre @p tipoAttivita non deve essere @c null.
      */ 
     void setTipoAttivita(TipoAttivita tipoAttivita) {

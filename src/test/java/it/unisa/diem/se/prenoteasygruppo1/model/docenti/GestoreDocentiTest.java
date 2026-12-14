@@ -27,6 +27,7 @@ import org.junit.jupiter.api.io.TempDir;
  */
 public class GestoreDocentiTest {
 
+    /** Cartella temporanea creata per i file CSV di test*/
     @TempDir
     File cartella;
 
@@ -95,6 +96,13 @@ public class GestoreDocentiTest {
         prenotazioniRimosseCount = 0;
     }
 
+    /**
+    * @brief Legge tutte le righe del file CSV temporaneo usato nei test.
+    *
+    * @return Lista delle righe lette dal file di test.
+    *
+    * @throws IOException Se si verifica un errore durante la lettura del file.
+    */
     private List<String> leggiRighe() throws IOException {
         List<String> righe = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {

@@ -292,6 +292,18 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
         return this.salva();
     }
     
+    /**
+    * @brief Rimuove una prenotazione dalla mappa in memoria senza salvare su file.
+    *
+    * @details Calcola la chiave di bucket tramite @ref calcolaChiave(Prenotazione)
+    * e rimuove l'elemento dalla lista associata; se il bucket rimane vuoto,
+    * elimina anche la chiave dalla mappa.
+    *
+    * @param[in] prenotazione Prenotazione da rimuovere.
+    *
+    * @return @c true se la prenotazione era presente ed è stata rimossa;
+    *         @c false altrimenti.
+    */
     private boolean rimuovi(Prenotazione prenotazione) {
         int chiave = this.calcolaChiave(prenotazione);
         List<Prenotazione> bucket = this.prenotazioni.get(chiave);
