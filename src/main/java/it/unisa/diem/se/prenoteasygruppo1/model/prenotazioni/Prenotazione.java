@@ -220,7 +220,7 @@ public class Prenotazione implements Scrivibile {
      * 
      * @post Lo stato interno di @p obj rimane del tutto inalterato.
      * 
-     * @returns @c true se la prenotazione e @p obj sono uguali,
+     * @return @c true se la prenotazione e @p obj sono uguali,
      *          @c false altrimenti
      * 
      */

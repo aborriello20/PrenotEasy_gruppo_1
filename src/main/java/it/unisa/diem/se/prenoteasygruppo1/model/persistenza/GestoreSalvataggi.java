@@ -3,7 +3,7 @@
  * @brief Questo file contiene l'implementazione della classe GestoreSalvataggi
  * 
  * GestoreSalvataggi è una Classe Utility: Fornisce il metodo statico
- * salva(nomeFile: String, elementi: List<Scrivibile>): boolean per la scrittura 
+ * salva(nomeFile: String, elementi: `List<Scrivibile>`): boolean per la scrittura 
  * sequenziale su file locale.
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.persistenza;

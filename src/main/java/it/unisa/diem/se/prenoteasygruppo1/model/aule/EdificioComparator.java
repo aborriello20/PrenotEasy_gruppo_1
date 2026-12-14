@@ -9,7 +9,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.aule;
 import java.util.Comparator;
 
 /**
- * @brief Classe che implementa l'interfaccia Comparator<Edificio>
+ * @brief Classe che implementa l'interfaccia `Comparator<Edificio>`
  * 
  * @see Edificio
  * @see Piano
