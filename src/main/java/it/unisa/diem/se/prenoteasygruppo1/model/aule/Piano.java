@@ -109,6 +109,14 @@ public class Piano implements NodoAlberoAule {
         return new LinkedList<NodoAlberoAule>(aule);
     }
     
+    
+     /**
+     * @brief Restituisce una stringa rappresentativa del piano.
+     *
+     * 
+     *
+     * @return l'etichetta del piano.
+     */
     @Override
     public String toString(){
         return getEtichetta();

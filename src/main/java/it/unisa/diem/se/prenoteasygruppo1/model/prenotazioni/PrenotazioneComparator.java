@@ -9,7 +9,11 @@ import it.unisa.diem.se.prenoteasygruppo1.model.aule.AulaComparator;
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.DocenteComparator;
 import java.util.Comparator;
 
-
+/**
+ * @brief Classe che implementa l'interfaccia Comparator\<Prenotazione\>
+ * 
+ * @see Aula
+ */
 public class PrenotazioneComparator implements Comparator<Prenotazione> {
     
     private final AulaComparator aulaComparator = new AulaComparator();

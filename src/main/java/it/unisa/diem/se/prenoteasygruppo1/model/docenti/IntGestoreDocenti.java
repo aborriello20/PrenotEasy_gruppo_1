@@ -1,5 +1,5 @@
 /**
- * @file RisolutoreDocenti.java
+ * @file IntGestoreDocenti.java
  * @brief Questo file contiene la dichiarazione dell'interfaccia RisolutoreDocenti.
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
@@ -7,7 +7,7 @@ package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 import java.util.List;
 
 /**
- * @interface RisolutoreDocenti
+ * @interface IntGestoreDocenti
  * @brief Interfaccia per il recupero di un docente tramite indirizzo email.
  * 
  * @details L'interfaccia RisolutoreDocenti definisce il contratto per la ricerca 

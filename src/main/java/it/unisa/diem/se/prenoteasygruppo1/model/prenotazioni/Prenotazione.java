@@ -153,7 +153,7 @@ public class Prenotazione implements Scrivibile {
 
     /** 
      * @brief Imposta o aggiorna il nome dell'attività associata alla prenotazione.
-     * @param[in] nomeattività Il nuovo nome dell'attività da associare.
+     * @param[in] nomeAttivita Il nuovo nome dell'attività da associare.
      * @pre @p nomeAttivita non deve essere @c null.
      */ 
     void setNomeAttivita(String nomeAttivita) {
@@ -185,7 +185,7 @@ public class Prenotazione implements Scrivibile {
 
     /**
      * @brief Imposta o aggiorna l'ora di fine associata alla prenotazione.
-     * @param[in] oraInizio Il nuovo orario di fine (@c LocalTime) da associare.
+     * @param[in] oraFine Il nuovo orario di fine (@c LocalTime) da associare.
      * @pre @p oraFine non deve essere @c null.
      * @pre L'ora di inizio deve essere strettamente precedente all'ora di fine (@c oraInizio < @p oraFine).
      */

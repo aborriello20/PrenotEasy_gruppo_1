@@ -7,6 +7,11 @@ package it.unisa.diem.se.prenoteasygruppo1.model.docenti;
 
 import java.util.Comparator;
 
+/**
+ * @brief Classe che implementa l'interfaccia Comparator\<Docente\>
+ * 
+ * @see Aula
+ */
 public class DocenteComparator implements Comparator<Docente> {
 
     /**

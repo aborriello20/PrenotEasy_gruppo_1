@@ -4,6 +4,11 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 
+
+import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
 /**
  * @brief Interfaccia per le operazioni sulle prenotazioni di cui ha bisogno il gestore delle aule.
  *
@@ -20,11 +25,6 @@ package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
  * @see Aula
  * @see IntGestorePrenotazioni
  */
-import it.unisa.diem.se.prenoteasygruppo1.model.aule.Aula;
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.List;
-
 public interface IntPrenotazioniAule {
     /**
      * @brief Restituisce le aule occupate in una data fascia oraria.

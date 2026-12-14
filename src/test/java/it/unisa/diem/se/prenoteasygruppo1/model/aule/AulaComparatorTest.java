@@ -29,6 +29,11 @@ public class AulaComparatorTest {
     public AulaComparatorTest() {
     }
     
+    /** 
+     * @brief 
+     * 
+     * 
+     */
     @BeforeEach
     public void setUp() {
         comparatore = new AulaComparator();

@@ -966,7 +966,7 @@ public class AuleController implements Initializable, IntControllerPrincipale {
     * @param event evento generato dalla pressione del pulsante.
     *
     * @pre Il controller della toolbar deve essere inizializzato.
-    * @post Viene richiamato il metodo {@code apriAule} per visualizzare la schermata delle aule.
+    * @post Viene richiamato il metodo @c apriAule per visualizzare la schermata delle aule.
     */
     @FXML
     private void aggiornaListaButtonPressed(ActionEvent event) {

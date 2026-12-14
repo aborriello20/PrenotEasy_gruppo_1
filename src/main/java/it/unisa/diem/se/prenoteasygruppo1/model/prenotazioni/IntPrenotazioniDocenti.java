@@ -5,22 +5,7 @@
  */
 package it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni;
 
-/**
- * @brief Operazioni sulle prenotazioni di cui ha bisogno il gestore dei docenti.
- *
- * Espone soltanto la parte delle prenotazioni che deve essere usata nella gestione dei docenti.
- * @ref IntGestorePrenotazioni. È l'analogo, lato docenti, di
- * @ref IntPrenotazioniAule.
- *
- * Viene usata per:
- * - ottenere le prenotazioni di un docente;
- * - eliminare le prenotazioni di un docente quando questo viene rimosso.
- *
- * @see Docente
- * @see Prenotazione
- * @see IntGestorePrenotazioni
- * @see IntPrenotazioniAule
- */
+
 import it.unisa.diem.se.prenoteasygruppo1.model.docenti.Docente;
 
 /**

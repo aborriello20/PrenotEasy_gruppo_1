@@ -205,6 +205,13 @@ public class Edificio implements NodoAlberoAule {
         return nome.hashCode();
     }
     
+    /**
+     * @brief Restituisce una stringa rappresentativa dell'edificio.
+     *
+     * 
+     *
+     * @return l'etichetta dell'edificio.
+     */
     @Override
     public String toString(){
         return getEtichetta();
