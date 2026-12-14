@@ -76,6 +76,9 @@ public class GestoreAuleTest {
     /** Aule che lo stub restituisce come occupate. */
     private List<Aula> auleOccupateStub;
 
+    /**
+    * @brief Costruttore di default per la classe di test GestoreAuleTest.
+    */
     public GestoreAuleTest() {
     }
 
@@ -251,7 +254,7 @@ public class GestoreAuleTest {
      *            getAuleIn(String, int),
      *            getAuleDisponibili(LocalDate, LocalTime, LocalTime).
      * Input: gestore.getAuleConNome("_"),
-     *        List<Aula> perNomeSorted = perNome,
+     *        List\<Aula\> perNomeSorted = perNome,
      *        perNomeSorted.sort(new AulaComparator(),
      *        gestore.getAuleConNome("aula_1"),
      *        gestore.getAuleConNome("inesistente"),

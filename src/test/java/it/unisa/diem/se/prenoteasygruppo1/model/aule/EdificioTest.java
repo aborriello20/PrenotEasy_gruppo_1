@@ -25,9 +25,15 @@ public class EdificioTest {
     private Aula aula2Piano1;
     private Aula aula1Piano2;
 
+    /**
+    * @brief Costruttore di default per la classe di test EdificioTest.
+    */
     public EdificioTest() {
     }
 
+    /**
+    * @brief Inizializza l'istanza di Edificio prima di ogni test.
+    */
     @BeforeEach
     public void setUp() {
         NOME = "F2";
@@ -37,6 +43,9 @@ public class EdificioTest {
         aula1Piano2 = new Aula("CODICE3", "NOME3", NOME, 2, 80);
     }
 
+    /**
+    * @brief Ripulisce il riferimento all'istanza di Edificio al termine di ogni test.
+    */
     @AfterEach
     public void tearDown() {
         edificio = null;

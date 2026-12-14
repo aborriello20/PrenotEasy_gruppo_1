@@ -29,9 +29,15 @@ public class DocenteComparatorTest {
     private final String COGNOME = "Carducci";
     private final String EMAIL = "g22.carducci@unisa.it";
 
+    /**
+    * @brief Costruttore di default per la classe di test DocenteComparatorTest.
+    */
     public DocenteComparatorTest() {
     }
 
+    /**
+     * @brief Prepara il comparatore e il docente base prima di ogni test. 
+     */
     @BeforeEach
     public void setUp() {
         comparatore = new DocenteComparator();

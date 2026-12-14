@@ -25,9 +25,15 @@ public class PianoTest {
     private Aula AULA2;
     private Aula AULA3;
 
+    /**
+    * @brief Costruttore di default per la classe di test PianoTest.
+    */
     public PianoTest() {
     }
 
+    /**
+    * @brief Inizializza l'istanza di Piano prima di ogni test.
+    */
     @BeforeEach
     public void setUp() {
         NUMERO = 1;
@@ -41,6 +47,9 @@ public class PianoTest {
         PIANO.addAula(AULA3);
     }
 
+    /**
+    * @brief Ripulisce il riferimento all'istanza di Piano al termine di ogni test.
+    */
     @AfterEach
     public void tearDown() {
         NUMERO = 0;

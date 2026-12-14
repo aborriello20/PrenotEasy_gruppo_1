@@ -23,12 +23,16 @@ public class DocenteTest {
     /**email di default*/
     private String EMAIL="g.vanni@unisa.it";
     
-    
+    /**
+     * @brief Costruttore di default. 
+     */
     public DocenteTest() {
     }
     
     
-    
+    /**
+     * @brief Istanzia l'oggetto Docente prima di ciascun test. 
+     */
     @BeforeEach
     public void setUp() {
         docente= new Docente(NOME,COGNOME,EMAIL);

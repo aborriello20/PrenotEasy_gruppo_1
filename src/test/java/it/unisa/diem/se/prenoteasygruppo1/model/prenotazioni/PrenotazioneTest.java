@@ -35,9 +35,15 @@ public class PrenotazioneTest {
     /**ora di fine di default*/
     private final LocalTime ORA_FINE = LocalTime.of(12, 30);
 
+    /** 
+     * @brief Costruttore di default.
+     */
     public PrenotazioneTest() {
     }
     
+    /** 
+     * @brief Crea docente, aula e prenotazione di default prima di ogni test. 
+     */
     @BeforeEach
     public void setUp() {
         DOCENTE = new Docente("Giorgio", "Van Ni", "g.vanni@unisa.it");

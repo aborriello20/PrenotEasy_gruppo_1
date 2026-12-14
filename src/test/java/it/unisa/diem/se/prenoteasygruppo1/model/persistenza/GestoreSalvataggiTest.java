@@ -37,7 +37,9 @@ public class GestoreSalvataggiTest {
     private List<String> oracolo;
     
 
-    
+    /** 
+     * @brief Inizializza l'ambiente e i dati di prova per i test di salvataggio. 
+     */
     @BeforeEach
     public void setUp() {
         new GestoreSalvataggi();

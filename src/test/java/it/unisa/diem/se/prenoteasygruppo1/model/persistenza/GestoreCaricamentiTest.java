@@ -32,10 +32,16 @@ public class GestoreCaricamentiTest {
     private List<String> righeCaricate;
     private boolean accettaTutteRighe;
     private Caricabile destinazioneStub;
-
+     
+    /** 
+     * @brief Costruttore di default.
+     */
     public GestoreCaricamentiTest() {
     }
 
+    /** 
+     * @brief Prepara il file CSV temporaneo e lo stub Caricabile prima di ogni test. 
+     */
     @BeforeEach
     public void setUp() {
         new GestoreCaricamenti();
@@ -63,6 +69,9 @@ public class GestoreCaricamentiTest {
         }
     }
 
+    /** 
+     * @brief Ripulisce le strutture di supporto al termine del test di caricamento. 
+     */
     @AfterEach
     public void tearDown() {
         file.delete();
@@ -72,6 +81,7 @@ public class GestoreCaricamentiTest {
         accettaTutteRighe = true;
     }
 
+    
     private void scriviRighe(String... righe) throws IOException {
         try (PrintWriter pw = new PrintWriter(file)) {
             for (String riga : righe) {

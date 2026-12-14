@@ -50,9 +50,15 @@ public class PrenotazioneComparatorTest {
     private final TipoAttivita TIPO_BASE = TipoAttivita.LEZIONE;
     private final String NOME_ATTIVITA_BASE = "Macchine Universali e Computabilità";
 
+    /** 
+     * @brief Costruttore di default.
+     */
     public PrenotazioneComparatorTest() {
     }
 
+    /** 
+     * @brief Prepara il comparatore, i docenti, le aule e la prenotazione base. 
+     */
     @BeforeEach
     public void setUp() {
         comparatore = new PrenotazioneComparator();

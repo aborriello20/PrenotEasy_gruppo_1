@@ -24,12 +24,18 @@ public class PianoComparatorTest {
 
     private final int NUMERO = 1;
     
+    /**
+    * @brief Inizializza il comparatore e l'istanza base di Piano prima di ogni test.
+    */
     @BeforeEach
     public void setUp(){
         comparatore = new PianoComparator();
         base = new Piano(NUMERO);
     }
 
+    /**
+    * @brief Ripulisce i riferimenti al comparatore e all'istanza di Piano dopo ogni test.
+    */
     @AfterEach
     public void tearDown(){
         comparatore = null;

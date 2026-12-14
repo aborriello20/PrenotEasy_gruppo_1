@@ -48,9 +48,15 @@ public class GestoreDocentiTest {
     private int prenotazioniRimosseCount;
     private Docente ultimoDocenteRimosso;
 
+    /**
+     * @brief Costruttore di default. 
+     */
     public GestoreDocentiTest() {
     }
 
+    /**
+     * @brief Configura il file temporaneo, lo stub delle prenotazioni e il gestore dei docenti. 
+     */
     @BeforeEach
     public void setUp() {
         prenotazioniRimosseCount = 0;
@@ -74,6 +80,9 @@ public class GestoreDocentiTest {
         docente3 = new Docente(NOME_3, COGNOME_3, EMAIL_3);
     }
 
+    /**
+     * @brief Ripulisce i riferimenti creati per il test del gestore docenti. 
+     */
     @AfterEach
     public void tearDown() {
         file = null;

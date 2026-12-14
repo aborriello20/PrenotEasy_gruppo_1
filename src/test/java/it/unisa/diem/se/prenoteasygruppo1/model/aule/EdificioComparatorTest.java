@@ -24,12 +24,18 @@ public class EdificioComparatorTest {
 
     private final String NOME = "E1";
     
+    /**
+    * @brief Inizializza il comparatore e l'istanza base di Edificio prima di ogni test.
+    */
     @BeforeEach
     public void setUp(){
         comparatore = new EdificioComparator();
         base = new Edificio(NOME);
     }
 
+    /**
+    * @brief Ripulisce i riferimenti al comparatore e all'istanza di Edificio dopo ogni test.
+    */
     @AfterEach
     public void tearDown(){
         comparatore = null;

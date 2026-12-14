@@ -26,14 +26,15 @@ public class AulaComparatorTest {
     private int PIANO = 1;
     private int CAPIENZA = 100;
     
+    /**
+    * @brief Costruttore di default per la classe di test AulaComparatorTest.
+    */
     public AulaComparatorTest() {
     }
     
-    /** 
-     * @brief 
-     * 
-     * 
-     */
+    /**
+    * @brief Inizializza il comparatore e l'istanza base di Aula prima di ogni test.
+    */
     @BeforeEach
     public void setUp() {
         comparatore = new AulaComparator();

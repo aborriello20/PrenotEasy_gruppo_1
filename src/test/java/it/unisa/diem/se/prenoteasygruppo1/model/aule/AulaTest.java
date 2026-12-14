@@ -30,14 +30,23 @@ public class AulaTest {
     private int PIANO = 0;
     private int CAPIENZA = 100;
 
+    /**
+    * @brief Costruttore di default per la classe di test AulaTest.
+    */
     public AulaTest() {
     }
     
+    /**
+    * @brief Inizializza l'istanza di Aula prima di ogni test.
+    */
     @BeforeEach
     public void setUp() {
         aula = new Aula(CODICE, NOME, EDIFICIO, PIANO, CAPIENZA);
     }
     
+    /**
+    * @brief Ripulisce il riferimento all'istanza di Aula al termine di ogni test.
+    */
     @AfterEach
     public void tearDown() {
         aula = null;
