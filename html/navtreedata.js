@@ -45,8 +45,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_aula_8java.html",
-"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_test.html#a4b689c763d1bbd7ac6a80345407429e6",
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#ab2d8d912af266ec8627ac9d34bae1207"
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano.html#a21377e93ea2fb48f01f1cc634ae06085",
+"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1persistenza_1_1_scrivibile.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

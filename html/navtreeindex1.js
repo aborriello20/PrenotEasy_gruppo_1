@@ -1,5 +1,17 @@
 var NAVTREEINDEX1 =
 {
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano.html#a21377e93ea2fb48f01f1cc634ae06085":[1,0,0,0,0,0,0,1,0,12,3],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano.html#a7e78c69dc9714ad2f28532fde09c8f92":[1,0,0,0,0,0,0,1,0,12,1],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano.html#a942252fba2dd3a62dd6a866f8433a539":[1,0,0,0,0,0,0,1,0,12,6],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano.html#aabe51a3076ea7120a728cc373dfdbfd0":[1,0,0,0,0,0,0,1,0,12,4],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_comparator.html":[1,0,0,0,0,0,0,1,0,13],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_comparator.html#adc59816cbc14f426c61eab8517839264":[1,0,0,0,0,0,0,1,0,13,0],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_comparator_test.html":[1,0,0,0,0,0,0,1,0,14],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_comparator_test.html#a001cf8d72c269a1ee1fe6fd9caf39c48":[1,0,0,0,0,0,0,1,0,14,2],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_comparator_test.html#a10fb074f9ce4554e2d91d64021c434f0":[1,0,0,0,0,0,0,1,0,14,1],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_comparator_test.html#a8e915a1c3e1aedccc7c1f5c43919a895":[1,0,0,0,0,0,0,1,0,14,0],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_test.html":[1,0,0,0,0,0,0,1,0,15],
+"classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_test.html#a082ec3e60b294311fd84c04cd68fb705":[1,0,0,0,0,0,0,1,0,15,1],
 "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_test.html#a4b689c763d1bbd7ac6a80345407429e6":[1,0,0,0,0,0,0,1,0,15,0],
 "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_test.html#a57758c4781558f7de1ef48704f5dd4ac":[1,0,0,0,0,0,0,1,0,15,6],
 "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_piano_test.html#a632f4c6ef8fb3f747ae6863729f6168b":[1,0,0,0,0,0,0,1,0,15,4],
@@ -237,17 +249,5 @@ var NAVTREEINDEX1 =
 "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1docenti_1_1_risolutore_docenti.html":[1,0,0,0,0,0,0,1,1,7],
 "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1docenti_1_1_risolutore_docenti.html#ac4d3c513c470137ef9f12205bae16ca0":[1,0,0,0,0,0,0,1,1,7,0],
 "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1persistenza_1_1_caricabile.html":[1,0,0,0,0,0,0,1,2,0],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1persistenza_1_1_caricabile.html#ae1ece76f1d9fd04d4545c5b2a9083d55":[1,0,0,0,0,0,0,1,2,0,0],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1persistenza_1_1_scrivibile.html":[1,0,0,0,0,0,0,1,2,5],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1persistenza_1_1_scrivibile.html#a3724140ab02d27d802ef99083aa512fd":[1,0,0,0,0,0,0,1,2,5,1],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1persistenza_1_1_scrivibile.html#aaefafbb1861f1cf8aeba2b68c59a200c":[1,0,0,0,0,0,0,1,2,5,0],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html":[1,0,0,0,0,0,0,1,3,2],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a1576f009d660dc35e19c0d105a4fe96d":[1,0,0,0,0,0,0,1,3,2,3],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a28308264f962d76cd2c047f866d46862":[1,0,0,0,0,0,0,1,3,2,10],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a349e2a9c67434ca09487d5a2073e85a0":[1,0,0,0,0,0,0,1,3,2,11],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a3c7d8dd7c049fe09a862418f1cfffea8":[1,0,0,0,0,0,0,1,3,2,8],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a6ec26b4b2aea44db2df96a417cfa91f4":[1,0,0,0,0,0,0,1,3,2,2],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a78022ef58935005405fc4f8347ee3b85":[1,0,0,0,0,0,0,1,3,2,13],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a809032868262e3cfaad4f619241f9d26":[1,0,0,0,0,0,0,1,3,2,1],
-"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html#a9bf5d9fe618d4c285408606162ea5bc3":[1,0,0,0,0,0,0,1,3,2,0]
+"interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1persistenza_1_1_caricabile.html#ae1ece76f1d9fd04d4545c5b2a9083d55":[1,0,0,0,0,0,0,1,2,0,0]
 };

@@ -45,6 +45,7 @@ var hierarchy =
       [ "it.unisa.diem.se.prenoteasygruppo1.controller.docenti.DocentiController", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1docenti_1_1_docenti_controller.html", null ],
       [ "it.unisa.diem.se.prenoteasygruppo1.controller.prenotazioni.PrenotazioniController", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1prenotazioni_1_1_prenotazioni_controller.html", null ]
     ] ],
+    [ "it.unisa.diem.se.prenoteasygruppo1.model.IntegrazioneDelModelloTest", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1_integrazione_del_modello_test.html", null ],
     [ "it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.IntGestorePrenotazioni", "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_gestore_prenotazioni.html", [
       [ "it.unisa.diem.se.prenoteasygruppo1.model.prenotazioni.GestorePrenotazioni", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_gestore_prenotazioni.html", null ]
     ] ],

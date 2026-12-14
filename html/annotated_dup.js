@@ -77,7 +77,8 @@ var annotated_dup =
                   [ "PrenotazioneComparatorTest", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test" ],
                   [ "PrenotazioneTest", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_test.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_test" ],
                   [ "TipoAttivita", "enumit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_tipo_attivita.html", "enumit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_tipo_attivita" ]
-                ] ]
+                ] ],
+                [ "IntegrazioneDelModelloTest", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1_integrazione_del_modello_test.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1_integrazione_del_modello_test" ]
               ] ],
               [ "Main", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1_main.html", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1_main" ]
             ] ]
