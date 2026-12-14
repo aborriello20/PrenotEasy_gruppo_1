@@ -114,6 +114,15 @@ public class Piano implements NodoAlberoAule {
         return getEtichetta();
     }
 
+    /**
+     * @brief Confronta questo piano con un altro oggetto.
+     *
+     * Due piani sono uguali se hanno lo stesso numero.
+     *
+     * @param[in] obj oggetto da confrontare
+     * @return @c true se @p obj è un piano con lo stesso numero,
+     *         @c false altrimenti
+     */
     @Override
     public boolean equals(Object obj) {
         if (obj == null || !obj.getClass().equals(getClass())) return false;
@@ -122,6 +131,13 @@ public class Piano implements NodoAlberoAule {
         return getNumero() == temp.getNumero();
     }
 
+    /**
+     * @brief Calcola l'hash del piano.
+     *
+     * Due piani generano lo stesso hashCode se hanno lo stesso numero.
+     *
+     * @return il valore hash del piano
+     */
     @Override
     public int hashCode() {
         return Integer.hashCode(getNumero());

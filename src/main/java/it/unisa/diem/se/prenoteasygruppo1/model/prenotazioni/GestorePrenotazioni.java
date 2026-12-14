@@ -356,7 +356,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
  
 
     /**   
-     * @copydoc IntGestorePrenotazioni::removePrenotazioni
+     * @copydoc IntGestorePrenotazioni::removePrenotazioni(Docente)
      */
     @Override
     public boolean removePrenotazioni(Docente docente) {
@@ -368,7 +368,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     }
 
     /**
-     * @copydoc IntGestorePrenotazioni::removePrenotazioni
+     * @copydoc IntGestorePrenotazioni::removePrenotazioni(Aula)
      */
     @Override
     public boolean removePrenotazioni(Aula aula) {
@@ -394,7 +394,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     }
 
     /**    
-     * @copydoc IntGestorePrenotazioni::searchPrenotazioni(LocalDate, LocalTime, LocalTime)
+     * @copydoc IntGestorePrenotazioni::searchPrenotazione(LocalDate, LocalTime, LocalTime)
      */
     @Override
     public List<Prenotazione> searchPrenotazione(LocalDate data,
@@ -429,7 +429,7 @@ public class GestorePrenotazioni implements IntGestorePrenotazioni,IntPrenotazio
     }
 
     /**  
-     * @copydoc IntPrenotazioniAule::getAuleOccupate(LocalDate, oraInizio, oraFine)
+     * @copydoc IntPrenotazioniAule::getAuleOccupate(LocalDate, LocalTime, LocalTime)
      */
     @Override
     public List<Aula> getAuleOccupate(LocalDate data, LocalTime oraInizio,

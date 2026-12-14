@@ -176,6 +176,15 @@ public class Edificio implements NodoAlberoAule {
         return new ArrayList<NodoAlberoAule>(this.piani.values());
     }
     
+    /**
+     * @brief Confronta questo edificio con un altro oggetto.
+     *
+     * Due edifici sono uguali se hanno lo stesso nome.
+     *
+     * @param[in] obj oggetto da confrontare
+     * @return @c true se @p obj è un edificio con lo stesso nome,
+     *         @c false altrimenti
+     */
     @Override
     public boolean equals(Object obj) {
         if (obj == null || !obj.getClass().equals(getClass())) return false;
@@ -184,6 +193,13 @@ public class Edificio implements NodoAlberoAule {
         return nome.equals(temp.nome);
     }
 
+    /**
+     * @brief Calcola l'hash dell'edificio.
+     *
+     * Due edifici generano lo stesso hashCode se hanno lo stesso nome.
+     *
+     * @return il valore hash dell'edificio
+     */
     @Override
     public int hashCode() {
         return nome.hashCode();

@@ -118,8 +118,10 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     private boolean salva() {
         return GestoreSalvataggi.salva(nomeFile, getAule());
     }
-
-    // metodi RisolutoreAule
+    
+    /**
+     * @copydoc RisolutoreAule::getAulaConCodice(String)
+     */
     @Override
     public Aula getAulaConCodice(String codice) {
         for (Edificio e: edifici) {
@@ -134,6 +136,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     }
 
     // metodi IntGestoreAule
+    /**
+     * @copydoc IntGestoreAule::getAule()
+     */
     @Override
     public List<Aula> getAule() {
         List<Aula> aule = new ArrayList<>();
@@ -144,6 +149,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return aule;
     }
 
+    /**
+     * @copydoc IntGestoreAule::getAuleConNome(String)
+     */
     @Override
     public List<Aula> getAuleConNome(String nome) {
         List<Aula> auleConNome = new ArrayList<>();
@@ -157,6 +165,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return auleConNome;
     }
 
+    /**
+     * @copydoc IntGestoreAule::getAuleConCapienzaMinima(int)
+     */
     @Override
     public List<Aula> getAuleConCapienzaMinima(int capienza) {
         List<Aula> auleConCapienza = new ArrayList<>();
@@ -171,6 +182,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return auleConCapienza;
     }
 
+    /**
+     * @copydoc IntGestoreAule::getAuleIn(String)
+     */
     @Override
     public List<Aula> getAuleIn(String edificio) {
         for (Edificio e: edifici) {
@@ -183,6 +197,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return new ArrayList<>();
     }
 
+    /**
+     * @copydoc IntGestoreAule::getAuleIn(String,int)
+     */
     @Override
     public List<Aula> getAuleIn(String edificio, int piano) {
         for (Edificio e : edifici) {
@@ -199,6 +216,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
             return new ArrayList<>();
     }
 
+    /**
+     * @copydoc IntGestoreAule::getAuleDisponibili(LocalDate,LocalTime,LocalTime)
+     */
     @Override
     public List<Aula> getAuleDisponibili(LocalDate data, LocalTime oraInizio,
                                          LocalTime oraFine) {
@@ -208,6 +228,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return disponibili;
     }
 
+    /**
+     * @copydoc IntGestoreAule::getEdifici()
+     */
     @Override
     public List<Edificio> getEdifici() {
         List<Edificio> edificiSorted = edifici;
@@ -215,6 +238,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
         return edificiSorted;
     }
 
+    /**
+     * @copydoc IntGestoreAule::addAula(Aula)
+     */
     @Override
     public boolean addAula(Aula aula) {
         if (inserisci(aula)) {
@@ -271,7 +297,9 @@ public class GestoreAule implements IntGestoreAule, Caricabile {
     }
         
         
-    
+    /**
+     * @copydoc IntGestoreAule::removeAula(Aula)
+     */
     @Override
     public boolean removeAula(Aula aula) {
         if (!getAule().contains(aula)) {
