@@ -1,0 +1,6 @@
+var classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1prenotazioni_1_1_prenotazioni_card_controller =
+[
+    [ "initialize", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1prenotazioni_1_1_prenotazioni_card_controller.html#a26e2ffedaaf188fb6e5cd3ae59c4ba95", null ],
+    [ "setCardPrenotazione", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1prenotazioni_1_1_prenotazioni_card_controller.html#ab42d1925c86bf280c4a9d6e6c15f54f5", null ],
+    [ "setController", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1prenotazioni_1_1_prenotazioni_card_controller.html#ab26ad57e4a0fdb36be070f182d2dfc36", null ]
+];

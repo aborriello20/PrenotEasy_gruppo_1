@@ -1,0 +1,14 @@
+var classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test =
+[
+    [ "PrenotazioneComparatorTest", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#a20759b732f0c62845b33cdbbddced279", null ],
+    [ "setUp", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#ac508e762957434bd358c82232e285211", null ],
+    [ "testCompareAulaDiversa", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#a85605cf7b015fc6a5334d77a3addfda8", null ],
+    [ "testCompareDataDiversa", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#aec7b14a196cab9ebc60a651a66cce391", null ],
+    [ "testCompareNomeAttivitaDiversoCaseInsensitive", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#a4f57ffe42af4538c06bfb98a8b0a2881", null ],
+    [ "testCompareOraInizioDiversa", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#ada641921766db21a6b396eccbcf76378", null ],
+    [ "testComparePrenotazioniEquivalentiERiflessivita", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#a9b6242e3e5cfba2d4d893045af712d68", null ],
+    [ "testCompareSpareggioDocente", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#a35c1f7153a52cf7085316a24b479843b", null ],
+    [ "testCompareTipoAttivitaDiverso", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#a4fd1ccc285db6d78d6455946e5197287", null ],
+    [ "testContrattoPostcondizioniEInputNull", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#a3acb726766911a851d7d3b44d3d20848", null ],
+    [ "testRiordinoPalinsestoSimposioCompleto", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_prenotazione_comparator_test.html#aa6d0e41ad0d1b79fccbe772bc4138a64", null ]
+];

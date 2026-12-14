@@ -1,0 +1,4 @@
+var interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_prenotazioni_docenti =
+[
+    [ "removePrenotazioni", "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_prenotazioni_docenti.html#a71a8f21998dd46288ed522d35320f393", null ]
+];

@@ -1,0 +1,4 @@
+var interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_risolutore_aule =
+[
+    [ "getAulaConCodice", "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1aule_1_1_risolutore_aule.html#a6e5ff7c8bdaca564d2cf65439e45016e", null ]
+];

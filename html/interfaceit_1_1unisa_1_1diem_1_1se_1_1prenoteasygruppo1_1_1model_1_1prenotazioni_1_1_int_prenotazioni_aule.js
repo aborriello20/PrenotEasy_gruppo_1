@@ -1,0 +1,5 @@
+var interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_prenotazioni_aule =
+[
+    [ "getAuleOccupate", "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_prenotazioni_aule.html#ac91a80ff78ca7ce9ebd5970528e4cd23", null ],
+    [ "removePrenotazioni", "interfaceit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1model_1_1prenotazioni_1_1_int_prenotazioni_aule.html#a06740a08f877636918335a511a50e72f", null ]
+];

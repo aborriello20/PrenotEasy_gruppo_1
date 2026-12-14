@@ -1,0 +1,11 @@
+var classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller =
+[
+    [ "initialize", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#ae0a67c9a84080043c1d89031980f244b", null ],
+    [ "setAula", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#aad93c035b950ac93d555effe9d70db9f", null ],
+    [ "setAuleController", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#a0ed7bfdf64f06205dfa02e569823695b", null ],
+    [ "setDocente", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#ab35640806ae6df176b41b957c49cff8b", null ],
+    [ "setDocentiController", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#a2da9d5107fbfb27ba5ee8856a5cfc5d4", null ],
+    [ "setPrenotazione", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#a4ac2fb31bce01d1206c4a8a888c7df39", null ],
+    [ "setPrenotazioniController", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#abe761e632097ebf6775b85c7b016ba12", null ],
+    [ "setView", "classit_1_1unisa_1_1diem_1_1se_1_1prenoteasygruppo1_1_1controller_1_1conferma_eliminazione_1_1_conferma_eliminazione_controller.html#ad24599e655404e53e852cbaaccd4b69d", null ]
+];
